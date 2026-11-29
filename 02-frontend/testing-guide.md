@@ -23,6 +23,26 @@ Implementation handoff: [`fe09-10-closure-report.md`](fe09-10-closure-report.md)
 - Verification after this style pass: typecheck, lint, Vitest **181/181**, mock-preview build, Astryx Doctor **17/0/0/12**, and default four-worker Playwright **60/60** PASS. Full output and remaining build warning are in the current final handoff.
 - Backend/API proposals remain unapproved and unimplemented. No historical fixture edits or unrelated-workstream changes.
 
+## Customer identity and checkout proposal test plan — pending decisions
+
+The proposed customer journey is **not implemented and these are acceptance criteria, not passing tests**. Do not replace the existing unavailable/disabled auth and checkout states until policy and contracts receive a separate approval.
+
+| Area | Required verification after authorization |
+|---|---|
+| Guest | Browse/chat/catalog and same-store shared draft cart work without login; no order, reservation, payment or revenue event. Verify the approved persistence lifetime and no cross-store merge. |
+| Customer auth | Customer session cannot access staff routes/APIs; expired/revoked/invalid session recovers without privilege escalation, email claim, or account-existence leak. |
+| Ownership | Two customer identities cannot read/edit each other's profile, cart, order, pickup status or receipt by IDs, code, query or route guessing. Customer DTO hides internal CRM/fulfillment notes and private fields. |
+| Cart merge | Merge prompt appears only when same-store guest and account carts coexist; no silent merge; approved duplicate quantity policy is deterministic; availability/price changes are re-reviewed. |
+| Quote | Server revalidates current published store, sellability, integer quantities, price and stock; expired/changed/insufficient quotes produce safe conflicts and no partial order/reservation. |
+| Create order | Explicit valid confirmation atomically creates one `NEW` unpaid own order, immutable line snapshots, pickup credential and one reservation per line; creates no sale, revenue, cash, physical decrement, or settled receipt. |
+| Idempotency | Same key + same canonical request returns original order/result after timeout/retry; same key + different request conflicts; concurrent final-unit submissions cannot oversell; all-or-none rollback leaves no partial reservation. |
+| Fulfillment | Operations prepare/ready is authoritative and does not decrement physical stock twice. Invalid/competing state transitions do not mutate. |
+| Pickup settlement | Only authorized cashier + correct store + active shift can settle READY order. Code alone is insufficient. Success updates paid sale, cash, stock/reservation, ledger, receipt and revenue exactly once; uncertain result can be queried/retried safely. |
+| Cancellation | Approved customer cancellation from NEW releases reservation once, leaves physical stock unchanged and posts no sale/refund. Race with prepare resolves to one valid transition. Post-prepare/no-show/expiry remain unavailable until policy approval. |
+| Recovery/accessibility | Loading/error/empty/conflict/recovery are tied to real response state; keyboard, focus restoration, reduced motion and mobile forms work without relying on a fake success delay. |
+
+Any later suite must use deterministic test-only credentials issued under an approved mock identity contract; it must not use CRM IDs or staff credentials as authentication, edit historical seeds, or treat mock checks as backend security proof. Decision source: [`../00-product/customer-auth-checkout-decision.md`](../00-product/customer-auth-checkout-decision.md).
+
 ---
 
 # FE-08 Reports, Settings & Audit Verification — 29 November 2026
@@ -152,6 +172,24 @@ npx @astryxdesign/cli doctor --built dist
 npx playwright install chromium
 npm run test:e2e
 ```
+
+## Latest frozen verification — customer auth/checkout decision handoff (29 Nov 2026)
+
+This batch adds documentation proposals and lazy route loading only. It does not implement customer authentication, order history, or checkout. The frozen `mock-preview` build and its verification were run after the source edits; documentation edits followed without changing the build.
+
+| Check | Result |
+|---|---|
+| `npm run typecheck` | PASS |
+| `npm run lint` | PASS, zero warnings |
+| `npm test -- --run` | PASS, 30 files / 181 tests |
+| `npm run build` | PASS, 2,553 modules; entry 659.34 kB minified / 209.32 kB gzip; 500 kB warning remains |
+| `npx vite build` | Rejected as required: `Only the mock-preview build is available in this stage.` |
+| `npx @astryxdesign/cli doctor --built dist` | PASS, 17 pass / 0 warn / 0 fail / 12 info |
+| `npm run test:e2e -- --workers=4` | PASS, 60/60 against the frozen build |
+
+The performance report documents local Chromium cold/warm navigation samples and all four coverage metrics. They are synthetic single-run measurements, not production Web Vitals or coverage completeness. The visual reconciliation report reuses existing responsive captures and interaction evidence; no new capture suite or historical RC 1.1 claim is made. See [`performance-architecture-continuation.md`](performance-architecture-continuation.md), [`final-visual-interaction-audit.md`](final-visual-interaction-audit.md), and [`stage02-final-handoff.md`](stage02-final-handoff.md).
+
+Customer auth, account ownership, guest-cart persistence/merge, quote TTL, order creation/idempotency, reservation expiry, post-prepare cancellation/no-show, pickup-code lifecycle and recovery are pending decisions in [`../00-product/customer-auth-checkout-decision.md`](../00-product/customer-auth-checkout-decision.md). Candidate contract shapes remain documentation only.
 
 Untuk review lokal, jalankan `npm run dev`. Halaman masuk staf tersedia di `/staff/login`. Kata sandi semua akun simulasi adalah `Ritel-Demo-2026`.
 

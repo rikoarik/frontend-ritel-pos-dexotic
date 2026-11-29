@@ -11,8 +11,8 @@ import { suppliersCopy } from '../copy/suppliers'
 import { MessagePage } from './AuthPages'
 import { platformLinks, platformMobileLinks, accountLabel, getWorkspaceLinks } from './navigation'
 import type { PageProps } from './types'
-import { PlatformShell } from '../features/platform/shell/PlatformShell'
 
+const PlatformShell = lazy(() => import('../features/platform/shell/PlatformShell').then(({ PlatformShell }) => ({ default: PlatformShell })))
 const PlatformScreens = lazy(() => import('../features/PlatformScreens').then(({ PlatformScreens }) => ({ default: PlatformScreens })))
 const AdminScreens = lazy(() => import('../features/AdminScreens').then(({ AdminScreens }) => ({ default: AdminScreens })))
 const CrmScreens = lazy(() => import('../features/CrmScreens').then(({ CrmScreens }) => ({ default: CrmScreens })))
@@ -38,12 +38,12 @@ export function PlatformPage({ api, session, onSignOut }: PageProps) {
   if (session.role !== 'superadmin') return <MessagePage forbidden session={session} />
   const section = (params['*'] ?? '').replace(/\/+$/, '')
   return (
-    <PlatformShell data={api.platform(session)} session={session} section={section}
-      items={platformLinks} mobileItems={platformMobileLinks} onSignOut={onSignOut}>
-      <Suspense fallback={<LoadingScreen />}>
+    <Suspense fallback={<LoadingScreen />}>
+      <PlatformShell data={api.platform(session)} session={session} section={section}
+        items={platformLinks} mobileItems={platformMobileLinks} onSignOut={onSignOut}>
         <PlatformScreens api={api} session={session} section={section} />
-      </Suspense>
-    </PlatformShell>
+      </PlatformShell>
+    </Suspense>
   )
 }
 

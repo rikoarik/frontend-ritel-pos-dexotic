@@ -88,3 +88,18 @@ Login platform → daftar organisasi → buat organisasi → buat gerai → unda
 
 ## Batas perubahan UX (v0.7)
 Alur ini menetapkan fungsi, status dan aturan bisnis, bukan urutan klik atau layout final. Designer boleh mengonsolidasikan route, mengubah navigasi, mengurangi langkah dan memilih modal/drawer/page berdasarkan kebutuhan. Perubahan yang menyentuh BR, scope atau izin memerlukan persetujuan PRD/TRD. Rute dan state teknis bukan teks layar. Handoff UX wajib memperbarui mapping route final.
+
+## Customer identity & checkout decision addendum — usulan untuk review
+
+**Status: belum disetujui; tidak mengubah PRD/TRD atau mengaktifkan checkout.** Rincian keputusan ada di [customer-auth-checkout-decision.md](customer-auth-checkout-decision.md). Bagian ini merekam alur yang perlu ditinjau pemilik produk:
+
+1. Tamu dapat membuka katalog, memakai chat belanja, dan mengelola satu draft cart per gerai. Cart dan quote tidak memesan atau mengurangi stok. Lama penyimpanan cart tamu dan lokasi penyimpanannya belum diputuskan.
+2. Jika aturan login wajib checkout disetujui (PD-03), konfirmasi checkout meminta autentikasi customer khusus. Staf login dan grant staf tidak dapat digunakan sebagai identitas customer.
+3. Cart tamu dan cart akun pada gerai yang sama tidak digabung diam-diam. Customer memilih hasil merge; kebijakan kuantitas baris sama dan revalidasi ketersediaan masih perlu keputusan.
+4. Server memperbarui harga dan ketersediaan, lalu customer memeriksa ulang jumlah, harga, total, gerai pickup dan pembayaran tunai. Harga/stok berubah atau quote kedaluwarsa: tidak ada order/reservasi; customer harus meninjau quote baru. TTL belum diputuskan.
+5. Konfirmasi yang valid membuat satu order `NEW` dan belum dibayar, lalu menahan stok satu kali. Tidak ada pendapatan, transaksi kasir, pengurangan stok fisik, atau baris penjualan pada tahap ini.
+6. Petugas menyiapkan dan menandai siap. Kasir memverifikasi pickup di gerai dan menerima tunai. Penyelesaian kasir yang berhasil menutup order dan memposting sale, kas, ledger, receipt serta revenue tepat satu kali.
+7. Pembatalan sebelum persiapan dapat melepas reservasi satu kali jika PD-07 disetujui. Hak setelah persiapan, batas pickup, no-show dan pelepasan otomatis tetap menunggu keputusan pengurus/operasional.
+8. Riwayat, status dan struk hanya dapat dibaca pemilik order. Kode pickup tidak menjadi izin transaksi kasir dengan sendirinya.
+
+Aturan ini selaras dengan PRD PR-05/06/07/09/19 serta TRD R05/R06/R07/R08/R18 dan BR-02/03/04/05/06/09, tetapi login wajib, quote TTL, guest-cart retention/merge, pickup-code lifecycle dan cancel/expiry policy tetap belum final. Sampai keputusan tersebut disetujui, pertahankan login/checkout/history sebagai unavailable dan jangan simulasi keberhasilan order.

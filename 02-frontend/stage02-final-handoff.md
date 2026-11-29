@@ -89,3 +89,55 @@ Carry forward the unresolved product/data/visual items without fixture edits: SJ
 Added the shared rule in `01-ui-ux/DESIGN.md`: focused input controls must show one visible accent boundary. Standalone fields use their existing border. Bordered wrappers use `.rp-input-shell:focus-within` to color that single border and avoid a second child outline. Applied across the staff stock lookup, report date filters, storefront search/store lookup, customer chat composer, and admin command palette; the general rule also covers standalone fields. Button, link, checkbox, radio and switch focus behavior is preserved.
 
 Playwright checks focus computed styles for catalog search, chat composer, store lookup, report dates, inventory lookup, and command palette. Updated stock lookup capture shows the single blue border at 390×844. Post-change verification: typecheck/lint PASS, Vitest **181/181**, mock-preview build PASS (existing main-chunk warning), Astryx Doctor **17/0/0/12**, and final four-worker Playwright **60/60**. This styling update does not change permissions, data, product behavior, or delivery gates.
+
+---
+
+## Stage 02 decision and performance continuation — authoritative latest results (29 Nov 2026)
+
+This addendum supersedes earlier bundle/runtime/coverage and final-suite figures above for the latest continuation. Scope began from requested `fbf19e9767f34c82db03f9c07db4b014960cab70` and preserves the existing `049bbe7` focused-input fix. No delivery gate, business fixture, role grant, or backend file changed.
+
+### Customer identity and checkout decision handoff
+
+[`00-product/customer-auth-checkout-decision.md`](../00-product/customer-auth-checkout-decision.md) is a decision-ready proposal covering proposed business rules, state transitions, authentication/ownership requirements, candidate idempotency semantics, inventory/revenue/audit invariants, acceptance criteria, and product-owner decisions. Related non-normative addenda were placed in app-flow, candidate API contract handoff, testing guide, and implementation plan. The approved PRD/TRD were not edited while policy remains unsettled. Their current rules align with the core proposal: carts and quotes do not mutate stock; order confirmation may reserve stock but remains unpaid/non-revenue; cashier settlement owns sale/revenue; existing customer cancellation is limited to `NEW` before preparation. Conflicts were not silently resolved.
+
+Product-owner review is still required for mandatory login and enrollment/verification, customer session/recovery and privacy, guest cart storage/retention/merge, quote TTL and price/stock changes, reservation release on closure/expiry, cancellation after preparation/no-show, pickup-code format/lifecycle/verification, history projection, and idempotency retention/replay. Until decisions and separate contract authorization, customer auth, account/profile writes, order history, membership actions, checkout confirmation and customer-originated checkout-to-cashier E2E remain unavailable. No deterministic credentials were invented.
+
+### Parallel workstream outcomes
+
+- **Customer Identity & Checkout Specification:** completed document-only reconciliation; candidate endpoints and payload semantics remain proposals. Existing TRD lifecycle and POS ownership are preserved.
+- **Performance & Architecture:** lazy-loaded staff/platform route entry modules and platform shell; reviewed >500-line files, dependency boundaries, unused-code checks, duplication risk, coverage gaps, and runtime methodology. No dependency or feature abstraction was added.
+- **Visual & Interaction Quality:** reconciled Platform, Admin, CRM, POS, Orders, Inventory, Supplier, Reports/Settings/Audit, Storefront, AI Chat, and staff mobile evidence. No new reproducible in-scope defect found, so no UI redesign or extra source edits. The pre-existing single-border fix is retained. Historical RC 1.1 parity remains unverified; current references/evidence and exceptions are in [`final-visual-interaction-audit.md`](final-visual-interaction-audit.md).
+- **Coordinator:** integrated the two route-loading changes, ran the frozen full verification suite, and updated handoff/checkpoint/task/testing records.
+
+### Performance and architecture measurements
+
+- Main JS chunk decreased from **729.92 kB minified / 230.34 kB gzip** to **659.34 / 209.32 kB** (−70.58 / −21.02 kB). `WorkspacePages` is 41.55/13.80 kB gzip; PlatformShell is 22.21/6.40; feature chunks remain separately emitted. The entry still exceeds Vite's 500 kB warning threshold.
+- Runtime sample: Node 26.13.0, Playwright 1.65.1 / Chromium 159.0.8154.6, 1440×900, local Vite preview, reduced motion. The report contains cold/warm navigation timings and raw JS resource sizes. This is one synthetic localhost run, not production field performance, mobile hardware, or statistical evidence.
+- Coverage via ephemeral `@vitest/coverage-v8@5.1.2` before restoring dependencies: **statements 78.69%, branches 71.90%, functions 77.90%, lines 82.78%** (30 files / 181 tests). No package or lock change. Lower-coverage areas and policy-locked/unmounted paths are documented; no arbitrary target was set.
+- Reviewed files above 500 lines: `PlatformShell.tsx` 811, `Organizations.tsx` 689, `Access.tsx` 563, and `raut-icons.ts` 543. Responsibilities were coherent enough that no incidental decomposition was justified. Existing architecture boundary tests passed 6/6.
+
+### Final frozen verification
+
+| Check | Result |
+|---|---|
+| Typecheck | PASS |
+| Lint | PASS, zero warnings |
+| Vitest | PASS, 30 files / 181 tests |
+| Mock-preview build | PASS, 2,553 modules; 659.34 kB entry; large-chunk warning retained |
+| Default-build stage guard | Correctly rejected default `vite build` |
+| Astryx Doctor | PASS, 17 pass / 0 warn / 0 fail / 12 info |
+| Playwright E2E, default four workers | PASS, 60/60 against the frozen build |
+| Visual/interaction reconciliation | Existing captures/reports reviewed; no new capture suite; no new defect confirmed; prior responsive, keyboard, focus, reduced-motion, and motion playback evidence retained |
+
+The E2E run exercises the protected CRM, POS, Orders, Inventory, Supplier, Reports/Settings/Audit, Storefront, Platform/Admin and UX-12 flows, plus one-border input behavior. No implementation files in protected modules or fixtures changed. Detailed per-module evidence, limitations and source list are in [`final-visual-interaction-audit.md`](final-visual-interaction-audit.md) and [`performance-architecture-continuation.md`](performance-architecture-continuation.md).
+
+### Changed files in this continuation
+
+- Product and contracts: `00-product/customer-auth-checkout-decision.md`, `00-product/app-flow.md`, `04-integration/contract-handoff.md`.
+- Frontend plans and verification: `02-frontend/implementation-plan.md`, `02-frontend/testing-guide.md`, `02-frontend/final-visual-interaction-audit.md`, `02-frontend/performance-architecture-continuation.md`, `02-frontend/stage02-final-handoff.md`, `CHECKPOINT.md`, `PROGRESS.md`, `TASKS.md`.
+- Route loading: `frontend/src/App.tsx`, `frontend/src/app/WorkspacePages.tsx`.
+- No changes to `delivery-gates.md`, PRD, TRD, fixtures, mock adapter, role grants, protected feature UI, package manifests/lock, or `03-backend/`.
+
+### Review boundary
+
+**Stop for explicit review of customer authentication and checkout decisions.** G1/G2/G3/G4 state is unchanged. Do not implement customer auth/checkout contracts, start backend integration, or claim the full customer-to-retail transaction chain is complete. Historical RC 1.1 parity and known fixture/design discrepancies remain as documented.

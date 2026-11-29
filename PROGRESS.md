@@ -1,3 +1,14 @@
+# Stage 02 — customer auth/checkout decision handoff & performance continuation — 29 November 2026
+
+Decision-ready customer authentication and checkout requirements are documented for review; no executable contracts or customer auth/checkout flows were added. The proposed high-level lifecycle aligns with existing PRD/TRD invariants: guest draft cart and quote do not reserve; confirmation can create an unpaid order/reservation only under separately approved identity/quote rules; cashier settlement owns sale/revenue. PRD/TRD remain unchanged because product choices are still pending. See [`00-product/customer-auth-checkout-decision.md`](00-product/customer-auth-checkout-decision.md).
+
+- Updated app-flow, candidate contract handoff, testing guide, and implementation plan with explicit proposed status and acceptance checks; auth, order history, membership actions, and checkout remain unavailable.
+- Route-based lazy imports reduce initial entry bundle from 729.92 kB / 230.34 kB gzip to 659.34 / 209.32; Vite's 500 kB warning remains. Reproducible method and single-run local Chromium samples are recorded in [`02-frontend/performance-architecture-continuation.md`](02-frontend/performance-architecture-continuation.md).
+- Mock frontend coverage measured with an ephemeral V8 provider: statements 78.69%, branches 71.90%, functions 77.90%, lines 82.78% (30 files, 181 tests); no provider or dependency was persisted. Oversized files and meaningful coverage gaps are documented.
+- Visual audit reconciled existing module captures and interaction reports without repeating refinement; no new reproducible defect found. Historical RC 1.1 parity is not verified.
+- Frozen verification: typecheck/lint PASS; Vitest 181/181; mock-preview build PASS; default build correctly blocked; Astryx Doctor 17/0/0/12; default four-worker Playwright 60/60. Full handoff: [`02-frontend/stage02-final-handoff.md`](02-frontend/stage02-final-handoff.md).
+- No gate changed. Stop for product-owner review of authentication and checkout decisions. No backend integration.
+
 # Stage 02 UX-10/11/12 Progress — Customer Preview & Responsive Consolidation — 29 November 2026
 
 UX-10 public storefront/cart/chat preview is implemented; UX-11 authenticated customer journeys and the full customer-to-retail chain are **not complete** because no customer identity/session/order-ownership/checkout contract is approved. UX-12 customer responsiveness and staff mobile hub/stock lookup screens are implemented within existing permissions. This review follows commit `a8a9007`; scoped changes add customer/staff lazy loading, staff mobile presentation, and evidence/docs. Audit reports: [`customer-journey-audit.md`](02-frontend/customer-journey-audit.md), [`refinement-backlog-audit.md`](02-frontend/refinement-backlog-audit.md), and [`architecture-performance-audit.md`](02-frontend/architecture-performance-audit.md). No G1/G2/G3/G4 status changed and backend integration remains unstarted.

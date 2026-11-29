@@ -43,6 +43,23 @@ FE-07 (`UI-SU-01`–`UI-SU-08`) is closed and has scoped G1 approval for verifie
 
 ---
 
+# Current batch — Stage 02 customer identity/checkout decisions and final integration
+
+| Owner | Responsibility | Status |
+|---|---|---|
+| Subagent 01 | Reconcile customer auth, guest cart, ownership, quote, order/reservation, pickup, history, errors and recovery against PRD/TRD/app-flow/handoffs/contracts; document decisions only | Complete; product review pending |
+| Subagent 02 | Route splitting, bundle/runtime measurement, coverage, architecture/cycle/unused/duplication review | Complete; initial bundle reduced; >500 kB warning remains |
+| Subagent 03 | Reconcile existing visual/interaction evidence across all modules; fix only reproduced defects | Complete; no new defect found; no redesign repeated |
+| Main | Integrate, freeze build, run complete suite, update handoff/checkpoint, commit and push | Verification complete; docs integrated; commit/push pending |
+
+- [x] Preserve baseline and existing one-border fix; change no delivery gates or historical fixtures.
+- [x] Document proposed auth/checkout semantics and acceptance criteria as non-approved; keep runtime auth/order/checkout unavailable.
+- [x] Lazy-load route entry modules and platform shell; document chunk and synthetic runtime measurements.
+- [x] Reuse existing responsive/interaction captures and record historical RC 1.1 parity limitation.
+- [x] Run typecheck/lint, Vitest 181/181, frozen mock-preview build, default-build guard, Astryx Doctor and four-worker Playwright 60/60.
+- [ ] Commit and push the verified documentation and route-loading changes through existing `main`/`origin` workflow.
+- [ ] Stop for explicit product-owner review. Do not advance G1/G2 or implement the Golang backend.
+
 # Current batch — CRM & Membership Refinement (`UI-CR-01`–`UI-CR-12` / UX-03)
 
 | Owner | Files/responsibility | State |
