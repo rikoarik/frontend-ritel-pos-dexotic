@@ -357,7 +357,7 @@ export function AppShell({
           onClose={() => { setPaletteOpen(false); paletteTrigger.current?.focus({ preventScroll: true }) }}
           onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); closePalette() } }}
           onClick={(event) => { if (event.target === event.currentTarget) closePalette() }}>
-          <div className="rp-workspace-palette-input">
+          <div className="rp-workspace-palette-input rp-input-shell">
             <Search size={18} strokeWidth={1.5} aria-hidden="true" />
             <input aria-label={commonCopy.shell.commandSearchInput} autoFocus placeholder={commonCopy.shell.commandSearchPlaceholder}
               value={query} onChange={(event) => { setQuery(event.target.value); setResultIndex(0) }}

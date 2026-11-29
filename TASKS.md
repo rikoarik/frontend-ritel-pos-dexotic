@@ -8,6 +8,7 @@ The UX-10 public storefront/chat/cart and customer-responsive preview are implem
 - [x] Add focused storefront, cross-route cart, checkout boundary, private-order, closed-store, mobile, focus and reduced-motion coverage.
 - [x] Capture responsive desktop/mobile evidence and inspect live Figma composition; document unavailable product assets and historical RC 1.1 limits.
 - [x] Implement `UI-MB-ST-01/02`; Operations/Admin stock lookup only, Cashier denied, HPP omitted; add focused component and Playwright tests plus mobile captures.
+- [x] Document and apply the single-border active-input rule across standalone fields, bordered search/date shells, customer chat, and the workspace command palette; verify focus styling in the browser.
 - [x] Re-run complete frozen-build verification; typecheck/lint, 181/181 Vitest, mock-preview build, Astryx Doctor 17/0/0/12, default-build stage guard, and four-worker Playwright 58/58 PASS.
 - [x] Document transaction chain blockers, proposed contracts, known fixture mismatches, architecture/performance findings, and G2 readiness.
 - [x] Commit and push the reviewed follow-up using existing `main`/`origin` workflow; stop at G2 frontend handoff review. Do not advance G1/G2 or start backend integration.

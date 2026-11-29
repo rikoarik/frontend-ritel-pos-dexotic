@@ -11,6 +11,7 @@
 - **Verification:** typecheck/lint PASS; Vitest **30 files/181 tests**; mock-preview build PASS (2,553 modules); Astryx Doctor **17/0/0/12**; full four-worker Playwright **58/58**; default-build stage guard correctly rejected; focused UX-12 captures reviewed. Protected source comparison since `a8a9007` found no existing CRM/POS/orders/supplier/fixture paths changed; only new read-only UX-12 inventory presentation is added.
 - **G2:** NOT READY. Stop for explicit frontend handoff review. Do not advance G1/G2, implement backend, or simulate the missing transaction chain.
 - **Commit/push:** done on the existing `main` → `origin/main` workflow. This remains a review checkpoint, not an approval-gate change.
+- **Input focus polish:** added a shared single-border rule to `DESIGN.md` and `.rp-input-shell`; active inputs across storefront, chat, reports, and stock lookup now highlight one boundary. Typecheck/lint, 181 unit tests, build, and 60 four-worker E2E pass. No delivery gate changed.
 
 ---
 

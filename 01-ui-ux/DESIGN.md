@@ -35,6 +35,10 @@ Referensi lokal tersedia di [references/](references/README.md). Semua token/lay
 
 ## 2. Foundations (kandidat, bukan token final Figma)
 
+### Focus state untuk field
+
+Field input aktif hanya boleh menampilkan satu garis fokus. Input tunggal memakai border kontrol berwarna aksen; input di dalam wadah berbingkai memindahkan warna fokus ke border wadah melalui `.rp-input-shell`. Jangan menumpuk outline pada input dengan border wadah, ring `focus-within`, atau bayangan kedua. Fokus keyboard tetap harus terlihat; aturan ini tidak menghapus indikator fokus tombol, tautan, checkbox, radio, atau switch.
+
 | Token | Nilai awal |
 |---|---|
 | Brand/action | #3455EB; hover #2845CE |

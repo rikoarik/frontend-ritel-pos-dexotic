@@ -3,7 +3,6 @@
 .staff-stock-lookup>header p{margin:8px 0 18px;color:var(--rp-text-secondary);font-size:14px}
 .staff-stock-lookup__search{display:flex;min-height:48px;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--rp-border);border-radius:11px;background:var(--rp-surface);color:var(--rp-text-secondary)}
 .staff-stock-lookup__search input{width:100%;min-height:46px;border:0;outline:0;background:transparent;color:var(--rp-text-primary);font:inherit}
-.staff-stock-lookup__search:focus-within{outline:2px solid var(--rp-accent);outline-offset:2px}
 .staff-stock-lookup__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .staff-stock-lookup__results{display:grid;gap:12px;margin:16px 0;padding:0;list-style:none}
 .staff-stock-lookup__card{padding:16px;border:1px solid var(--rp-border);border-radius:14px;background:var(--rp-surface)}

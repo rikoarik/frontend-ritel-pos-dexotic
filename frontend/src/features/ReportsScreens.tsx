@@ -45,11 +45,11 @@ function DateFilters({ data, onFilterChange }: Pick<ReportsScreenProps, 'data' |
   return <form className="report-filter" aria-label={reportsCopy.filterLegend} onSubmit={(event) => { event.preventDefault(); apply() }}>
     <label className="rp-field report-filter-date">
       <span>{reportsCopy.fromDate}</span>
-      <span className="report-date-control"><CalendarDays size={16} aria-hidden="true" /><input type="date" value={fromDate} onChange={(event) => setFromDate(event.currentTarget.value)} required aria-invalid={submitted && (!fromDate || invalidRange) || undefined} /></span>
+      <span className="report-date-control rp-input-shell"><CalendarDays size={16} aria-hidden="true" /><input type="date" value={fromDate} onChange={(event) => setFromDate(event.currentTarget.value)} required aria-invalid={submitted && (!fromDate || invalidRange) || undefined} /></span>
     </label>
     <label className="rp-field report-filter-date">
       <span>{reportsCopy.toDate}</span>
-      <span className="report-date-control"><CalendarDays size={16} aria-hidden="true" /><input type="date" value={toDate} onChange={(event) => setToDate(event.currentTarget.value)} required aria-invalid={submitted && (!toDate || invalidRange) || undefined} /></span>
+      <span className="report-date-control rp-input-shell"><CalendarDays size={16} aria-hidden="true" /><input type="date" value={toDate} onChange={(event) => setToDate(event.currentTarget.value)} required aria-invalid={submitted && (!toDate || invalidRange) || undefined} /></span>
     </label>
     {options.length > 1 && <label className="rp-field report-filter-store"><span>{reportsCopy.store}</span><Select options={options} value={storeId} onChange={setStoreId} aria-label={reportsCopy.store} /></label>}
     {options.length === 1 && <p className="report-filter-scope"><span>{reportsCopy.store}</span><strong>{options[0]?.label}</strong></p>}

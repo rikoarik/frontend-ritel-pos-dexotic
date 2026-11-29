@@ -110,7 +110,7 @@ export function StoreCatalogScreen({ store, products, cart, actions }: Storefron
     <main className="storefront-catalog-layout">
       <section className="storefront-catalog" aria-labelledby="storefront-catalog-title">
         <div className="storefront-catalog-heading"><div><h1 id="storefront-catalog-title">{copy.catalogTitle(store.name)}</h1><p>{copy.catalogSummary(products.length)}</p></div>
-          <label className="storefront-search"><Search size={16} aria-hidden="true" /><span className="storefront-sr">{copy.productSearch}</span><input type="search" aria-label={copy.productSearch} placeholder={copy.productSearchPlaceholder} value={query} onChange={(event) => setQuery(event.currentTarget.value)} /></label>
+          <label className="storefront-search rp-input-shell"><Search size={16} aria-hidden="true" /><span className="storefront-sr">{copy.productSearch}</span><input type="search" aria-label={copy.productSearch} placeholder={copy.productSearchPlaceholder} value={query} onChange={(event) => setQuery(event.currentTarget.value)} /></label>
         </div>
         <div className="storefront-category-list" role="group" aria-label={copy.productCategories}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}{item === 'Semua' ? ` (${products.length})` : ''}</button>)}</div>
         {visibleProducts.length ? <div className="storefront-product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={actions.onAddToCart} onOpen={actions.onOpenProduct} />)}</div>
@@ -130,7 +130,7 @@ export function StoreLookupScreen({ stores, onOpenStore }: Readonly<{ stores: re
   return <main className="storefront-simple-page">
     <header className="storefront-simple-heading"><span className="customer-brand-mark"><Store size={18} aria-hidden="true" /></span><h1>{copy.storeLookup}</h1><p>{copy.storeLookupHint}</p></header>
     <form className="storefront-lookup-form" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); if (target) onOpenStore(target.slug) }}>
-      <label htmlFor="storefront-slug">{copy.storeLink}</label><div><span aria-hidden="true">/s/</span><input id="storefront-slug" value={slug} onChange={(event) => { setSlug(event.currentTarget.value); setSubmitted(false) }} placeholder={copy.storeSlugPlaceholder} required autoComplete="url" /></div>
+      <label htmlFor="storefront-slug">{copy.storeLink}</label><div className="rp-input-shell"><span aria-hidden="true">/s/</span><input id="storefront-slug" value={slug} onChange={(event) => { setSlug(event.currentTarget.value); setSubmitted(false) }} placeholder={copy.storeSlugPlaceholder} required autoComplete="url" /></div>
       <Button variant="primary" type="submit">{copy.openStore} <ArrowRight size={15} aria-hidden="true" /></Button>
       {submitted && !target && <p className="storefront-inline-error" role="status">{copy.storeNotFound}</p>}
     </form>

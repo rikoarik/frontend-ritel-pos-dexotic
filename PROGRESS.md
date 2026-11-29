@@ -9,6 +9,7 @@ UX-10 public storefront/cart/chat preview is implemented; UX-11 authenticated cu
 - Latest verification: typecheck/lint PASS; Vitest 30 files / 181 tests PASS; mock-preview build PASS (2,553 modules); Astryx Doctor PASS (17/0/0/12); four-worker Playwright 58/58 PASS; default-build stage guard rejected the non-mock build as expected. Build emits 729.90 kB main chunk / 230.32 kB gzip, CustomerWorkspace 43.32/11.05 kB, and separate 1.24 kB hub + 2.51 kB stock lookup chunks. The >500 kB warning remains; no runtime performance or coverage percentage was measured.
 - Protected comparison since `a8a9007`: no existing CRM, POS, orders, suppliers, or fixture paths changed. New inventory presentation is limited to the staff read-only lookup and its copy/tests; existing inventory screens, mock adapter and seeds are unchanged. Expanded module E2E passed. No backend or dependency files changed.
 - G2 readiness: NOT READY. Customer auth/order contracts and unresolved decisions block a truthful end-to-end transaction. Stop for explicit frontend handoff review; do not advance gates or implement backend.
+- Follow-up consistency fix: documented and applied one-border focus behavior to all bordered input shells and standalone field focus states. Focus assertions cover public search/chat/store lookup, report date range, and stock lookup. Latest suite: 181 Vitest tests and 60 four-worker Playwright cases pass.
 
 ---
 

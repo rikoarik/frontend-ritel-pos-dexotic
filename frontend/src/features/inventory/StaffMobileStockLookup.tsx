@@ -39,7 +39,7 @@ export function StaffMobileStockLookup({
         <h1 id="staff-stock-lookup-title">{inventoryCopy.mobileLookup.title}</h1>
         <p>{inventoryCopy.mobileLookup.description}</p>
       </header>
-      <label className="staff-stock-lookup__search">
+      <label className="staff-stock-lookup__search rp-input-shell">
         <Search size={18} aria-hidden="true" />
         <span className="staff-stock-lookup__sr">{inventoryCopy.mobileLookup.searchLabel}</span>
         <input type="search" aria-label={inventoryCopy.mobileLookup.searchLabel} placeholder={inventoryCopy.mobileLookup.searchPlaceholder} value={query} onChange={(event) => setQuery(event.currentTarget.value)} />

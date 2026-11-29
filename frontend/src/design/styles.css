@@ -70,6 +70,8 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 :where(a, button, summary, input[type='checkbox'], input[type='radio'], input[type='range'], input[type='file']):focus-visible { outline: var(--rp-focus); outline-offset: 2px; }
 :where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='button'], [type='submit'], [type='reset']), select, textarea):is(:focus, :focus-visible) { outline: none; border-color: var(--rp-accent); }
 :where(input, select, textarea)[aria-invalid='true']:is(:focus, :focus-visible) { border-color: var(--rp-danger); }
+.rp-input-shell:focus-within { border-color: var(--rp-accent); }
+.rp-input-shell :is(input, select, textarea):focus-visible { outline: none; }
 .rp-muted { color: var(--rp-muted); }
 .rp-numeric { font-variant-numeric: tabular-nums; }
 .rp-mono { font-family: var(--rp-mono); font-variant-numeric: tabular-nums; }

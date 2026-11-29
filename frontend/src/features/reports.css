@@ -57,7 +57,6 @@
   background: var(--rp-surface);
 }
 
-.report-date-control:focus-within { border-color: var(--rp-accent); }
 .report-date-control input { min-width: 0; width: 100%; border: 0; outline: 0; color: var(--rp-text); background: transparent; }
 .report-filter-scope { display: grid; gap: 5px; min-width: 160px; margin: 0; color: var(--rp-muted); }
 .report-filter-scope strong { color: var(--rp-text); font-weight: 600; }

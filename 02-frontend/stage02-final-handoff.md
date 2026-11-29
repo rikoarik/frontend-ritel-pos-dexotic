@@ -83,3 +83,9 @@ Carry forward the unresolved product/data/visual items without fixture edits: SJ
 - **G1:** no change made. This work does not grant or claim global or scoped approval.
 - **G2:** **NOT READY** for complete customer-to-retail flow because identity, ownership and order-creation policies/contracts are absent, and historical RC 1.1 plus noted source/fixture decisions remain for review. The isolated mock surfaces and prior authorized modules are verified as documented.
 - **Review boundary:** stop here for explicit frontend handoff review at G2. Do not start FE-09 successor work, advance approval gates, or implement the Go backend.
+
+## UI consistency follow-up — single-border focused inputs
+
+Added the shared rule in `01-ui-ux/DESIGN.md`: focused input controls must show one visible accent boundary. Standalone fields use their existing border. Bordered wrappers use `.rp-input-shell:focus-within` to color that single border and avoid a second child outline. Applied across the staff stock lookup, report date filters, storefront search/store lookup, customer chat composer, and admin command palette; the general rule also covers standalone fields. Button, link, checkbox, radio and switch focus behavior is preserved.
+
+Playwright checks focus computed styles for catalog search, chat composer, store lookup, report dates, inventory lookup, and command palette. Updated stock lookup capture shows the single blue border at 390×844. Post-change verification: typecheck/lint PASS, Vitest **181/181**, mock-preview build PASS (existing main-chunk warning), Astryx Doctor **17/0/0/12**, and final four-worker Playwright **60/60**. This styling update does not change permissions, data, product behavior, or delivery gates.

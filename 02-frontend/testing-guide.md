@@ -15,6 +15,12 @@ Implementation handoff: [`fe09-10-closure-report.md`](fe09-10-closure-report.md)
 - Operations/Admin use existing workspace links and inventory route permissions. Beras Pandan Wangi 5 kg displays 100 physical-ready, 3 reserved, 97 sellable, and 2 damaged sacks from shared inventory state. HPP is absent. Cashier sees POS/pickup tasks only; direct stock lookup is denied.
 - Focused component coverage includes role states and HPP redaction; focused UX-12 Playwright is **2/2 PASS**, covering 390×844 and overflow. Controls use native search/link keyboard semantics. No full WCAG conformance claim is made.
 - Integrated results are in [`stage02-final-handoff.md`](stage02-final-handoff.md); earlier FE-09 counts do not include this follow-up.
+
+## Single-border input focus follow-up
+
+- Rule: active text/date/search fields show one accent boundary. Standalone controls use their own focus border; bordered shells use `.rp-input-shell:focus-within` and suppress the inner input outline. Buttons, links, checkboxes, radios and switches retain their separate focus indicators.
+- Browser assertions exercise storefront search, store lookup, customer chat composer, report date fields, Operations stock search, and the admin command palette. Each focused child has no outline while its shell border changes; the 390×844 stock capture shows the corrected single outline.
+- Verification after this style pass: typecheck, lint, Vitest **181/181**, mock-preview build, Astryx Doctor **17/0/0/12**, and default four-worker Playwright **60/60** PASS. Full output and remaining build warning are in the current final handoff.
 - Backend/API proposals remain unapproved and unimplemented. No historical fixture edits or unrelated-workstream changes.
 
 ---
