@@ -1,6 +1,6 @@
 # FE-08 Execution Plan — Reports, Settings & Audit
 
-**Status:** Prepared for review only. FE-08 implementation is not authorized and has not started. UX-08 and UX-09 handoffs remain `DRAFT / PENDING REVIEW`; this plan does not approve those designs or advance global G1. No backend integration is included.
+**Status:** FE-08 mock frontend execution was explicitly authorized by the product owner on 29 November 2026, completed against this plan, and stopped for review. UX-08 and UX-09 handoffs remain `DRAFT / PENDING REVIEW`; implementation does not approve those designs or advance global G1. No backend integration is included. See [`fe08-closure-report.md`](fe08-closure-report.md) for evidence and remaining gaps.
 
 ## Scope from the roadmap
 
@@ -8,7 +8,7 @@ The actual FE-08 row in [`implementation-plan.md`](implementation-plan.md) is �
 
 ### UX-08 reports — Section 24 (`25:41039`), `UI-RP-01`–`04`, `UI-RP-11`–`23`
 
-Design source: [`handoff-ux08.md`](../01-ui-ux/handoff-ux08.md), Figma file `e7EEYLU4Z3V6CxIwEXPoXw`; 31 frames, 406 prototype triggers. Registry/routes: [`screen-registry.md`](../01-ui-ux/screen-registry.md) and [`screen-route-map.md`](../01-ui-ux/screen-route-map.md). Workspace routes include `/reports`, `/sales`, `/shifts`, `/inventory`, `/products`, `/returns`, `/customers`, `/receiving`, `/stores`, `/trends`, and `/stock-movements`. RP-20..23 are states/dialogs/drilldown attached to the relevant report routes, not additional dashboards.
+Design source: [`handoff-ux08.md`](../01-ui-ux/handoff-ux08.md), Figma file `e7EEYLU4Z3V6CxIwEXPoXw`; 31 frames, 406 prototype triggers. Registry/routes: [`screen-registry.md`](../01-ui-ux/screen-registry.md) and [`screen-route-map.md`](../01-ui-ux/screen-route-map.md). Canonical UX-08 paths from the registry are `/reports`, `/reports/sales`, `/reports/shifts`, `/reports/inventory`, `/reports/products`, `/reports/returns`, `/reports/customers`, `/reports/receiving`, `/reports/stores`, `/reports/trends`, and `/reports/stock-movements`. The route-map's flat legacy aliases are not added as duplicate routes. RP-20..23 are states/dialogs/drilldown attached to the relevant report routes, not additional dashboards.
 
 | IDs | Scope and key Figma refs |
 |---|---|
@@ -19,7 +19,7 @@ Design source: [`handoff-ux08.md`](../01-ui-ux/handoff-ux08.md), Figma file `e7E
 
 ### UX-09 settings and organization audit — Section 25 (`25:41040`)
 
-Design source: [`handoff-ux09.md`](../01-ui-ux/handoff-ux09.md), same Figma file; 33 frames, 214 links. `UI-ST-01`–`16` includes settings index, POS/receipt preview, pickup/inventory and membership policy views, notification preferences, organization audit, safety guards, account security, chatbot configuration and denied state. `UI-AD-03..11`, `UI-CR-06..09`, and the relevant profile/team/role screens are canonical reused surfaces. Route mapping: `/settings`, `/settings/pos`, `/policies`, `/membership`, `/settings/notifications`, `/audit`, `/audit/:id`, `/account/security`, `/settings/chat`; safety states are overlays. Keep Platform Superadmin audit separate.
+Design source: [`handoff-ux09.md`](../01-ui-ux/handoff-ux09.md), same Figma file; 33 frames, 214 links. `UI-ST-01`–`16` includes settings index, POS/receipt preview, pickup/inventory and membership policy views, notification preferences, organization audit, safety guards, account security, chatbot configuration and denied state. `UI-AD-03..11`, `UI-CR-06..09`, and the relevant profile/team/role screens are canonical reused surfaces. Use registry/handoff paths `/settings`, `/settings/pos`, `/settings/policies`, `/settings/membership`, `/settings/notifications`, `/audit`, `/audit/:id`, `/account/security`, `/settings/chat`; safety states are overlays. The route map has legacy flat aliases (`/pos`, `/policies`, `/membership`, `/notifications`) that collide with existing workspace areas or differ from the screen registry; do not add duplicate/colliding aliases. `/account/security` is an alias to the existing read-only Account screen only; session revoke/password mutation stays unavailable. Keep Platform Superadmin audit separate.
 
 Figma anchors: index `25:41158`; POS config `25:41344` and save failure `25:58112`; policies `25:41526`; membership `25:41711`; notifications `25:42290`/saved `25:57953`; audit `25:47411`/detail `25:47611`; safety `25:47873`, `25:48118`, `25:48262`, `25:48389`; security `25:48459`; chat `25:50508`; denied `25:50644`. Mobile/tablet variants are listed in the handoff and registry; use those exact node IDs.
 
@@ -42,7 +42,7 @@ Use synthetic design data only from [`fixture-ux07-ux09.md`](../01-ui-ux/fixture
 - Read [`product-decision-log.md`](../01-ui-ux/product-decision-log.md), [`unresolved-issues.md`](../01-ui-ux/unresolved-issues.md), UX-08/09 handoffs and [`contract-handoff.md`](../04-integration/contract-handoff.md) before coding. Metrical gross/net return treatment, shift tolerance, report costs, exports, custom roles and policy mutations remain unresolved. Keep API/DTO shapes as proposals until FE/BE review; do not implement server contracts.
 - Existing reporting routes are in route map, but feature source discovery currently finds no `frontend/src/features/reports` or organization-settings/audit feature. Confirm actual route/access wiring at implementation start; add only FE-08-owned modules, not unrelated platform/admin refactors.
 
-## Proposed implementation sequence (only after separate authorization)
+## Execution sequence followed
 
 1. Reconcile the requested role/action matrix against current `access.ts`, adapter policy, UX-13 candidate matrix and unresolved decisions. Record each existing grant and denial; default deny. Escalate unresolved choices for review and keep corresponding UI actions unavailable.
 2. Map every approved RP/ST screen ID to route, Figma frame, fixture fields, role/scope and allowed action. Mark handoff states tied to unresolved policy as locked/read-only. Reuse shared tables, filters, drawers/dialogs, tokens, copy, icons and motion primitives.
@@ -50,7 +50,7 @@ Use synthetic design data only from [`fixture-ux07-ux09.md`](../01-ui-ux/fixture
 4. Implement reports and read-only drilldowns/filters first; then approved settings/preferences and organization audit. Add route and adapter access checks, permission-revocation safe state, scoped redaction, and guarded draft/error/last-admin behaviors. Leave blocked policy toggles and external export/actions disabled.
 5. Integrate routes/navigation with no duplicated UX-02/03 pages. Keep unrelated CRM, FE-07, platform, and backend files protected.
 
-## Acceptance criteria for a future authorized FE-08 batch
+## Acceptance criteria reviewed for FE-08
 
 - Every implemented RP/ST ID has a route/state mapping, reference frame, role/scope, exact fixture, and explicit pass/locked criterion. Consolidated IDs map to one canonical route/component.
 - Totals reproduce the approved synthetic fixture exactly, including Snapshot A/B distinction, pending/unpaid separation, dates/timezone boundaries, store scope and unit safety. No fake production values or metrics.
@@ -62,4 +62,4 @@ Use synthetic design data only from [`fixture-ux07-ux09.md`](../01-ui-ux/fixture
 
 ## Open items and stop condition
 
-Unresolved policy/design includes UX-08's gross/net refund treatment, PD-11 shift variance/returns, report cost grants, export data/format/backend support; UX-09's custom role engine, special member tariff, expiry automation and post-prepare cancellation. Verify other unresolved decisions in source before implementation. Both UX handoffs currently say G1 Pending, so this document is a plan for review, not authorization. **Stop here: no FE-08 implementation, no gate advancement, and no backend integration.**
+Unresolved policy/design includes UX-08's gross/net refund treatment, PD-11 shift variance/returns, report cost grants, export data/format/backend support; UX-09's custom role engine, special member tariff, expiry automation and post-prepare cancellation. UX-08/09 handoffs remain G1 Pending. This mock implementation does not imply sign-off or approval. **Stop here for review: do not advance global gates, start FE-09, or implement backend integration.**

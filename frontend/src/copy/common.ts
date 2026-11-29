@@ -120,6 +120,7 @@ export const commonCopy = {
     inventoryBalances: 'Saldo Inventori',
     stocktakes: 'Opname Stok',
     suppliers: 'Pemasok',
+    reports: 'Laporan',
     settings: 'Pengaturan',
     teamAndStaff: 'Tim & Staf',
     account: 'Akun',

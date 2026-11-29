@@ -1,6 +1,7 @@
 export const adminCopy = {
   settingsNavAria: 'Pengaturan gerai',
   settingsLabels: {
+    home: 'Pusat Pengaturan',
     store: 'Profil & Jam Gerai',
     organization: 'Organisasi & Daftar Gerai',
     team: 'Tim & Staf',

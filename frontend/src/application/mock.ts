@@ -6,6 +6,7 @@ import { createSalesApi } from './mock/sales'
 import { createOrdersApi } from './mock/orders'
 import { createInventoryApi } from './mock/inventory'
 import { createSuppliersApi } from './mock/suppliers'
+import { createReportsApi } from './mock/reports'
 
 export function createMockApi(): CandidateApi {
   const context = createMockContext()
@@ -16,5 +17,6 @@ export function createMockApi(): CandidateApi {
     ...createOrdersApi(context),
     ...createInventoryApi(context),
     ...createSuppliersApi(context),
+    ...createReportsApi(context),
   }
 }

@@ -1,6 +1,6 @@
 # Frontend architecture
 
-The current implementation is the Stage 02 mock frontend through FE-07. FE-07 adds a supplier domain and UI-SU-01–UI-SU-08 only; Go services, persistence, HTTP integration, and production security remain outside scope. Figma RC 1.1 (`2426561221763865012`) remains the named visual baseline; live-frame review does not establish historical-version parity or design approval.
+The current implementation is the Stage 02 mock frontend through FE-08. FE-07 supplies UI-SU-01–UI-SU-08; FE-08 supplies the mock-only Reports and Settings & Audit scope. FE-09, Go services, persistence, HTTP integration, and production security remain outside this batch. Figma RC 1.1 (`2426561221763865012`) remains the named visual baseline; live-frame review does not establish historical-version parity or design approval.
 
 ## Composition and dependency direction
 
@@ -10,7 +10,8 @@ app/                            auth pages, guarded workspace composition, navig
 features/{platform,admin,crm,
           pos,orders,inventory,
           suppliers,receiving,
-          supplierReturns} task pages, forms, dialogs, feature hooks and presentation
+          supplierReturns,reports,
+          settings} task pages, forms, dialogs, feature hooks and presentation
 features/ui.tsx                 existing shared feature UI and formatting
 application/contracts/          typed domain DTOs and CandidateApi interface
 application/mock/               scoped domain operations over one injected context
@@ -20,6 +21,8 @@ copy/                           centralized Indonesian UI copy
 ```
 
 FE-07's supplier, receiving and supplier-return feature folders own their screens; domain types, deterministic seeds and adapter operations live in the corresponding `application/contracts/suppliers.ts`, `application/fixtures/suppliers.ts` and `application/mock/suppliers.ts`. These operations share the existing mock context and inventory state. Operations reads suppliers and may save receipt drafts; existing inventory HPP grants govern cost visibility; supplier writes and posting stay admin-only; post-posting returns remain policy-locked. This records current mock behavior, not a backend permission decision.
+
+FE-08 reports presentation is owned by `features/ReportsScreens.tsx`, `features/reports/` and centralized `copy/reports.ts`; its report contract, seed and adapter method live in `application/contracts/reports.ts`, `application/fixtures/reports.ts` and `application/mock/reports.ts`. It reads the same injected mock context used by POS, CRM, inventory and supplier operations. Organization reports are admin-only in both route access and mock adapter. Settings/audit presentation is owned by `features/settings/` and `copy/settings.ts`; it reads existing scoped `AdminData.activity` and does not add settings mutations, policy grants, external actions, export delivery, or fabricated audit events. Existing Admin store-profile routes remain available, with a link to the new settings hub. These are mock-preview boundaries, not backend authorization decisions.
 
 Features depend on typed contracts, shared UI, design primitives and copy. They receive `api`, `session`, and `scope` from application composition. Features do not instantiate adapters or import fixture seeds. Domain contracts do not depend on React, navigation, design, features, or mock implementation. Mock operations depend on contracts, fixture seeds and their shared context; they never import presentation. Shared design and copy must not reach up into pages. Cross-feature imports and cycles are prohibited.
 
@@ -55,4 +58,4 @@ Existing Astryx interaction controllers remain authoritative for their controls.
 
 Synchronous mock calls stay synchronous: no artificial pending period, skeleton timer or success delay. Suspense loading decoration is rendered only while a real lazy import is pending. Response/error/value feedback is immediate and animation never blocks a financial, quantity or navigation action. Reduced-motion tokens remove travel and scale. Test state and focus during animation, including rapid interruption and invalid payment recovery.
 
-The permanent operational standards are in AGENTS.md and 01-ui-ux/DESIGN.md. Dynamic evidence and actual verification are recorded in 02-frontend/interaction-motion-report.md; that report also lists nonimplemented interaction patterns and existing Figma differences.
+The permanent operational standards are in AGENTS.md and 01-ui-ux/DESIGN.md. FE-08 implementation scope, actual verification, Figma comparison, and remaining gaps are recorded in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Dynamic motion evidence and the earlier FE-00–FE-06 verification remain in [`02-frontend/interaction-motion-report.md`](02-frontend/interaction-motion-report.md).

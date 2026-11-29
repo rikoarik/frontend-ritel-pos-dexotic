@@ -57,11 +57,12 @@ export function getWorkspaceLinks(session: Session, base: string): NavItem[] {
         activePrefixes: [`${base}/products`, `${base}/inventory`],
       },
       { label: commonCopy.navLabels.suppliers, to: `${base}/suppliers`, group: commonCopy.navGroups.operations, activePrefixes: [`${base}/suppliers`, `${base}/receipts`, `${base}/supplier-returns`] },
+      { label: commonCopy.navLabels.reports, to: `${base}/reports`, group: commonCopy.navGroups.reportsAndControl, activePrefixes: [`${base}/reports`] },
       {
         label: commonCopy.navLabels.settings,
         to: `${base}/settings/store`,
         group: commonCopy.navGroups.reportsAndControl,
-        activePrefixes: [`${base}/settings`],
+        activePrefixes: [`${base}/settings`, `${base}/audit`],
       },
       account,
     ]

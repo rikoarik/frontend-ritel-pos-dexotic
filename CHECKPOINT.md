@@ -1,10 +1,12 @@
-# Session Checkpoint — FE-07 scoped G1 recorded; FE-08 plan awaits review — 29 November 2026
+# Session Checkpoint — FE-08 mock implementation complete; stopped for review — 29 November 2026
 
 - **FE-07 approval:** Product owner approved scoped G1 for verified mock frontend `UI-SU-01`–`UI-SU-08`; implementation/evidence at `c1d8d04` is preserved and FE-07 is not reopened. Global G1 and G2–G4 are unchanged.
 - **Unresolved FE-07:** SJ-2026-041 20-sack design/supplier fixture vs `+40` ledger discrepancy; supplier action-level permissions and separate cost grants; hidden-cost state for authorized supplier readers without HPP; proposed API/backend integration; historical RC 1.1 visual parity. No historical fixtures were changed.
-- **FE-08:** Roadmap-based plan for UX-08 reports and UX-09 settings/audit prepared at [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md). Both handoffs remain draft/pending review. This is not implementation authorization.
-- **Review boundary:** Stop here. Do not start FE-08 implementation, advance global gates, or integrate backend. Await a separate review/authorization.
-- **Evidence:** [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md) and [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/); prior verification results remain at the preserved FE-07 commit.
+- **FE-08:** User authorized mock frontend execution from the plan. Implementation and verification for UX-08/09 are complete; closure handoff: [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Both design handoffs remain draft/pending review. This does not grant G1 or change global gates.
+- **Review boundary:** Stop here. Do not start FE-09, advance global gates, or integrate backend.
+- **Evidence:** [`02-frontend/fe08-parity/captures/`](02-frontend/fe08-parity/captures/) (30 responsive reduced-motion screenshots + result manifest), [`02-frontend/testing-guide.md`](02-frontend/testing-guide.md), and FE-08 implementation in `frontend/src/features/{ReportsScreens.tsx,reports/,settings/}` with typed mock adapter.
+- **Verification:** typecheck/lint PASS; Vitest 25 files/163 tests; mock-preview build PASS; default build correctly blocked; Doctor 17/0/0/12; default 4-worker Playwright 50/50; protected CRM/inventory/POS/supplier source baseline unchanged against `c08bfb9`.
+- **Limits:** SHF-080 design/fixture count differs (48 vs 45); audit uses 3 real seeded activities vs 24 design rows; Snapshot B is not a separate report selector; unresolved report/settings policies, export/backend, and RC 1.1 parity remain pending. No historical fixture edits.
 
 ---
 

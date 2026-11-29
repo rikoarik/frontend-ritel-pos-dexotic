@@ -1,10 +1,13 @@
-# FE-08 Planning Checkpoint — Reports, Settings & Audit — 29 November 2026
+# FE-08 Closure Progress — Reports, Settings & Audit — 29 November 2026
 
-FE-07 (`UI-SU-01`–`UI-SU-08`) received scoped G1 approval for its verified mock frontend only; implementation/evidence at `c1d8d04` is preserved and FE-07 is closed. Global G1 and G2–G4 remain unchanged. The FE-08 execution plan is prepared for review at [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md); UX-08 and UX-09 handoffs remain draft/pending review. **FE-08 implementation has not started and is not authorized.** Backend integration remains out of scope.
+FE-08 (`UX-08 Reports`, `UX-09 Settings & Audit`) implementation and mock verification are complete and stopped for review. User authorization was limited to this frontend scope. **No G1/G2/G3/G4 status changed; do not start FE-09 or backend integration.** UX-08 and UX-09 remain `DRAFT / PENDING REVIEW`.
 
-- FE-07 verification and evidence remain recorded in [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md) and [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/).
-- FE-07 known unresolved items: SJ-2026-041's 20-sack design/supplier fixture vs `+40` inventory ledger discrepancy; supplier action-level grants and separate cost grants; hidden-cost variant for an authorized supplier reader without HPP; proposed API contracts/backend integration; historical RC 1.1 parity. No historical fixtures changed.
-- FE-08 planning is grounded in `implementation-plan.md`, UX-08/09 handoffs, registry/routes, shared UX-07..09 fixtures and policy decision sources. Scope, dependencies and review blockers are in the prepared plan.
+- Implemented source-backed reports and settings/audit views, default-deny Admin access, filters, read-only details, truthful empty/unavailable states, and policy-disabled actions. Export and settings persistence remain disabled/unavailable.
+- Verified: typecheck/lint PASS; Vitest 25 files / 163 tests; `mock-preview` build PASS (2,541 modules; existing large-chunk warning); default build rejected by stage guard; Astryx Doctor 17/0/0/12; four-worker Playwright 50/50.
+- Visual/interaction evidence: 30 reduced-motion captures at 1440×900, 1024×768, 768×1024, 390×844 and 360×800; 0 page errors, overflow, unlabeled controls, or unnamed actions. Figma live-frame comparison and limits are recorded in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md).
+- Known discrepancies/limits: SHF-080 design says 48 while current source fixture yields 45; audit has 3 real mock activities vs 24 in design; Snapshot B is not a separately selectable report period; gross/net return, shift tolerance, export, cost grants and settings policies remain unresolved. No historical fixtures changed.
+- Protected baseline `c08bfb9`: no CRM, inventory, POS, or supplier feature files/fixtures changed; full E2E preserved all those workstreams. Existing Admin profile navigation was preserved alongside an explicit route to the new settings hub.
+- FE-07 remains closed at preserved commit `c1d8d04`; unresolved SJ-2026-041, supplier grants/cost separation/hidden-cost variant, proposed contracts/backend integration, and historical RC 1.1 parity remain unchanged.
 
 ---
 

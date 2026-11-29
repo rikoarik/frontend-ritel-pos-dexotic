@@ -22,6 +22,7 @@ export const apiErrorCopy = {
   insufficientPickupCash: "Uang tunai diterima kurang dari total tagihan pesanan.",
   insufficientStock: (name: string, sellable: number, unit: string, reserved: number) => `Stok tersedia ${name} hanya ${sellable} ${unit} (${reserved} ${unit} direservasi pesanan).`,
   invalidCredentials: "Email atau kata sandi belum sesuai.",
+  invalidDateRange: "Tanggal awal harus sebelum tanggal akhir.",
   invalidMinimumStock: "Batas stok minimum tidak boleh negatif.",
   invalidOpeningCash: "Modal awal laci harus berupa bilangan bulat minimal Rp 0.",
   invalidPhysicalCount: "Hasil hitung fisik harus bilangan bulat non-negatif.",

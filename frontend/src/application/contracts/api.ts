@@ -16,6 +16,7 @@ import type {
   InventoryData,
 } from './retail'
 import type { SupplierData, ReceivingDocument, Supplier } from './suppliers'
+import type { ReportData, ReportQuery } from './reports'
 
 export type CandidateApi = Readonly<{
   authenticate(email: string, password: string): Session
@@ -71,6 +72,7 @@ export type CandidateApi = Readonly<{
   deleteProductCategory(session: Session, scope: StoreScope, categoryId: string): void
   createStocktakeDraft(session: Session, scope: StoreScope, values: { productId: string; countedPhysical: number; note: string }): StocktakeDocument
   suppliers(session: Session, scope: StoreScope): SupplierData
+  reports(session: Session, scope: StoreScope, query: ReportQuery): ReportData
   saveSupplier(session: Session, scope: StoreScope, values: Omit<Supplier, 'id'> & { id?: string }): Supplier
   deactivateSupplier(session: Session, scope: StoreScope, supplierId: string): Supplier
   saveReceivingDraft(session: Session, scope: StoreScope, values: Omit<ReceivingDocument, 'id' | 'status' | 'createdBy' | 'idempotencyKey'> & { id?: string }): ReceivingDocument

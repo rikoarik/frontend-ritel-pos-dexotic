@@ -19,6 +19,8 @@ const PosScreens = lazy(() => import('../features/PosScreens').then(({ PosScreen
 const OrdersScreens = lazy(() => import('../features/OrdersScreens').then(({ OrdersScreens }) => ({ default: OrdersScreens })))
 const InventoryScreens = lazy(() => import('../features/InventoryScreens').then(({ InventoryScreens }) => ({ default: InventoryScreens })))
 const SupplierScreens = lazy(() => import('../features/SupplierScreens').then(({ SupplierScreens }) => ({ default: SupplierScreens })))
+const ReportsScreens = lazy(() => import('../features/ReportsScreens').then(({ ReportsWorkspace }) => ({ default: ReportsWorkspace })))
+const SettingsAuditScreens = lazy(() => import('../features/settings/SettingsAuditScreens').then(({ SettingsAuditScreens }) => ({ default: SettingsAuditScreens })))
 
 function LoadingScreen() {
   return <Panel className="rp-loading-state" aria-busy="true">
@@ -164,17 +166,17 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
   const area = getWorkspaceArea(section)
   if (!area) return <MessagePage session={session} />
   if (!canOpenArea(session.role, area)) return <MessagePage forbidden session={session} />
-  if (section === 'settings') return <Navigate replace to={`${base}/settings/store`} />
-
   const props = { api, scope: { organizationId: store.organizationId, storeId: store.id }, session, section }
   let content: ReactNode
   const screenKey = `${store.organizationId}/${store.id}/${section}`
-  if (area === 'crm') content = <CrmScreens key={screenKey} {...props} />
+  if (area === 'reports') content = <ReportsScreens key={screenKey} {...props} />
+  else if (area === 'settings') content = <SettingsAuditScreens key={screenKey} section={section} data={api.admin(session, props.scope)} storeId={store.id} />
+  else if (area === 'crm') content = <CrmScreens key={screenKey} {...props} />
   else if (area === 'pos') content = <PosScreens key={screenKey} {...props} />
   else if (area === 'orders') content = <OrdersScreens key={screenKey} {...props} />
   else if (area === 'inventory') content = <InventoryScreens key={screenKey} {...props} />
   else if (area === 'suppliers') content = <SupplierScreens key={screenKey} {...props} />
-  else if (session.role === 'admin') content = <AdminScreens key={screenKey} {...props} />
+  else if (session.role === 'admin') content = <AdminScreens key={screenKey} {...props} section={section === 'account/security' ? 'account' : section} />
   else {
     content = (
       <Panel>
@@ -190,9 +192,9 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
     ? [
         { label: commonCopy.navLabels.overview, to: `${base}/overview` },
         { label: commonCopy.navLabels.approvals, to: `${base}/approvals` },
+        { label: commonCopy.navLabels.reports, to: `${base}/reports` },
         { label: commonCopy.navLabels.suppliers, to: `${base}/suppliers` },
-        { label: commonCopy.navLabels.teamAndStaff, to: `${base}/settings/team` },
-        { label: commonCopy.navLabels.stores, to: `${base}/settings/store` },
+        { label: commonCopy.navLabels.settings, to: `${base}/settings/store` },
       ]
     : items
   const adminData = session.role === 'admin' ? api.admin(session, props.scope) : undefined

@@ -1,16 +1,19 @@
-# Current review boundary — FE-08 plan prepared; implementation not authorized
+# Current review boundary — FE-08 complete; stopped for review
 
 FE-07 (`UI-SU-01`–`UI-SU-08`) is closed and has scoped G1 approval for verified mock frontend only (29 Nov 2026). Its implementation and evidence at `c1d8d04` are preserved; no FE-07 reopening or historical fixture edit is authorized.
 
 | Workstream | Status |
 |---|---|
 | FE-07 supplier/receiving/returns | Closed; scoped G1 approved; evidence in `02-frontend/supplier-refinement-report.md` |
-| FE-08 reports/settings/audit | Execution plan prepared for review in `02-frontend/fe08-execution-plan.md`; implementation not started/authorized |
+| FE-08 reports/settings/audit | Implemented and verified in mock frontend; closure handoff in `02-frontend/fe08-closure-report.md`; awaiting review, no gate advanced |
 | Backend integration | Not started; out of scope |
 
 - [x] Record FE-07 scoped G1 and unresolved policy/data/visual items without changing global gates.
 - [x] Inspect roadmap, UX-08/09 handoffs, route/screen mappings, shared fixtures and permissions; prepare a source-grounded FE-08 plan.
-- [ ] Review/authorize FE-08 separately. Do not begin implementation before explicit authorization; do not advance global gates or start backend.
+- [x] Execute FE-08 from the approved execution plan; preserve fixtures, access decisions, locked actions, and protected workstreams.
+- [x] Verify typecheck, lint, unit/integration, mock-preview guard/build, Doctor, 4-worker Playwright, responsive visual/interaction/accessibility/reduced-motion evidence, and protected baseline `c08bfb9`.
+- [x] Update closure report, test guide, progress, tasks, checkpoint, plan and delivery-gate record; stop for review.
+- [ ] Review FE-08 implementation and unresolved policy/fixture limitations. Do not advance global gates, start FE-09, or start backend integration.
 
 ---
 

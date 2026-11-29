@@ -1,3 +1,17 @@
+# FE-08 Reports, Settings & Audit Verification — 29 November 2026
+
+Implementation handoff: [`fe08-closure-report.md`](fe08-closure-report.md). Run from `frontend/` against a frozen `mock-preview` build.
+
+- `npm run typecheck`: PASS; `npm run lint`: PASS; `npm test`: **25 files / 163 tests PASS**.
+- `npm run build`: PASS (2,541 modules; existing >500 kB main-chunk warning); default `npx vite build` correctly rejected by the stage guard; Astryx Doctor: **17 pass / 0 warn / 0 fail / 12 info**.
+- `npm run test:e2e -- --workers=4`: **50/50 PASS** on the frozen build.
+- `FE08_BASE=http://127.0.0.1:4184 node 02-frontend/fe08-parity/capture.mjs`: **30/30** screenshots over `1440×900`, `1024×768`, `768×1024`, `390×844`, `360×800`; reduced motion enabled; **0 page errors, overflow, unlabeled form controls, or unnamed actions**. Live Figma references are listed in the closure report.
+- Focused interactions cover report supported/unsupported date filters, read-only detail/Escape/focus restoration, denied role routes, disabled exports and policy switches, audit filter/reset/detail, mobile bounds, and reduced motion. DOM-name checks and screenshots do not constitute complete WCAG/screen-reader certification.
+- Protected source baseline `c08bfb9`: no CRM, inventory, POS, supplier feature files or related historical fixtures changed. Existing Admin/profile and all completed-workstream E2E scenarios pass.
+- UX-08/09 remain `DRAFT / PENDING REVIEW`; no gate was advanced. API/backend contracts are proposals only; FE-09/backend implementation remains out of scope.
+
+---
+
 # CRM & Membership Refinement Verification — 28 November 2026
 
 ## FE-07 Supplier & Goods Receiving — 29 November 2026
