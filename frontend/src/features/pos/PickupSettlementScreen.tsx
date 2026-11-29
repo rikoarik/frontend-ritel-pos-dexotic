@@ -277,10 +277,16 @@ export function PickupSettlementScreen({
                   {posCopy.paymentDialog.cashTenderedLabel}
                   <input
                     className="feature-input rp-numeric"
+                    type="number"
+                    min={0}
+                    step={1}
                     inputMode="numeric"
                     value={cashText}
                     placeholder={posCopy.paymentDialog.cashTenderedPlaceholder}
-                    onChange={(event) => setCashText(event.currentTarget.value)}
+                    onChange={(event) => {
+                      const value = event.currentTarget.valueAsNumber
+                      setCashText(Number.isFinite(value) ? String(Math.max(0, Math.trunc(value))) : '')
+                    }}
                   />
                 </label>
 

@@ -19,6 +19,11 @@ export function parseNonNegativeInt(raw: string): number | null {
   return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null
 }
 
+export function integerInputText(input: HTMLInputElement): string {
+  const value = input.valueAsNumber
+  return Number.isFinite(value) ? String(Math.max(0, Math.trunc(value))) : ''
+}
+
 export function productInitials(name: string): string {
   const parts = name.trim().split(/\s+/)
   return parts

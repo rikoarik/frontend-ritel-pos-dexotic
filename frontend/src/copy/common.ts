@@ -87,6 +87,13 @@ export const commonCopy = {
   },
   staffAccount: {
     title: 'Akun Staf',
+    description: 'Informasi akun dan ruang kerja yang sedang digunakan.',
+    identityHeading: 'Identitas akun',
+    accessHeading: 'Akses ruang kerja',
+    nameLabel: 'Nama',
+    roleLabel: 'Peran aktif',
+    emailLabel: 'Email masuk',
+    readOnlyNote: 'Informasi ini ditampilkan sesuai sesi aktif.',
   },
   navGroups: {
     main: 'Utama',

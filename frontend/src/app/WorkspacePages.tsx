@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Check, ChevronDown, Store as StoreIcon } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { AppShell, Panel } from '../design'
+import { AppShell, PageHeader, Panel } from '../design'
 import type { CandidateApi, Session } from '../application/contracts'
 import { canOpenArea, getWorkspaceArea, workspaceHome } from '../application/access'
 import type { Store } from '../application/contracts'
@@ -198,12 +198,30 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
   else if (area === 'suppliers') content = <SupplierScreens key={screenKey} {...props} />
   else if (session.role === 'admin') content = <AdminScreens key={screenKey} {...props} section={section === 'account/security' ? 'account' : section} />
   else {
+    const initials = session.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('')
     content = (
-      <Panel>
-        <h1>{commonCopy.staffAccount.title}</h1>
-        <p>{session.name} · {session.roleLabel}</p>
-        <p>{session.email}</p>
-      </Panel>
+      <section className="staff-account-page">
+        <PageHeader title={commonCopy.staffAccount.title} description={commonCopy.staffAccount.description} />
+        <div className="staff-account-grid">
+          <Panel className="staff-account-identity">
+            <div className="staff-account-hero">
+              <span className="feature-avatar staff-account-avatar" aria-hidden="true">{initials}</span>
+              <div><strong>{session.name}</strong><span>{session.roleLabel}</span></div>
+            </div>
+            <h2>{commonCopy.staffAccount.identityHeading}</h2>
+            <dl className="staff-account-facts">
+              <div><dt>{commonCopy.staffAccount.nameLabel}</dt><dd>{session.name}</dd></div>
+              <div><dt>{commonCopy.staffAccount.roleLabel}</dt><dd>{session.roleLabel}</dd></div>
+              <div><dt>{commonCopy.staffAccount.emailLabel}</dt><dd>{session.email}</dd></div>
+            </dl>
+          </Panel>
+          <Panel className="staff-account-access">
+            <h2>{commonCopy.staffAccount.accessHeading}</h2>
+            <div className="staff-account-store"><StoreIcon size={18} aria-hidden="true" /><strong>{store.name}</strong></div>
+            <p>{commonCopy.staffAccount.readOnlyNote}</p>
+          </Panel>
+        </div>
+      </section>
     )
   }
 

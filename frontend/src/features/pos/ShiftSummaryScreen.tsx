@@ -3,7 +3,7 @@ import { type PosData, type StoreScope } from '../../application/contracts'
 import { posCopy } from '../../copy/pos'
 import { Badge, Button, LinkButton, Notice, Page, Panel, rupiah, workspace } from '../ui'
 import { POSShiftTopBar } from './PosShiftTopBar'
-import { parseNonNegativeInt } from './presentation'
+import { integerInputText, parseNonNegativeInt } from './presentation'
 
 export function ShiftSummaryScreen({
   data,
@@ -94,10 +94,13 @@ export function ShiftSummaryScreen({
               {posCopy.shiftSummary.countedCashLabel}
               <input
                 className="feature-input rp-numeric"
+                type="number"
+                min={0}
+                step={1}
                 inputMode="numeric"
                 value={countedText}
                 placeholder={posCopy.shiftSummary.countedCashPlaceholder}
-                onChange={(event) => setCountedText(event.currentTarget.value)}
+                onChange={(event) => setCountedText(integerInputText(event.currentTarget))}
               />
             </label>
 

@@ -5,7 +5,7 @@ import { ApiError } from '../../application/contracts'
 import { commonCopy } from '../../copy/common'
 import { posCopy } from '../../copy/pos'
 import { Badge, Button, Notice, rupiah } from '../ui'
-import { FIXED_CASH_DENOMS, parseNonNegativeInt } from './presentation'
+import { FIXED_CASH_DENOMS, integerInputText, parseNonNegativeInt } from './presentation'
 
 export function CashPaymentDialog({
   totalAmount,
@@ -146,10 +146,13 @@ export function CashPaymentDialog({
                 {posCopy.paymentDialog.cashTenderedLabel}
                 <input
                   className="feature-input rp-numeric"
+                  type="number"
+                  min={0}
+                  step={1}
                   inputMode="numeric"
                   value={cashText}
                   placeholder={posCopy.paymentDialog.cashTenderedPlaceholder}
-                  onChange={(event) => setCashText(event.currentTarget.value)}
+                  onChange={(event) => setCashText(integerInputText(event.currentTarget))}
                   autoFocus data-rp-autofocus
                 />
               </label>

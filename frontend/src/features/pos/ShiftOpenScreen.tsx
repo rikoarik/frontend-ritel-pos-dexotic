@@ -4,7 +4,7 @@ import { ApiError, type CandidateApi, type PosData, type Session, type StoreScop
 import { commonCopy } from '../../copy/common'
 import { posCopy } from '../../copy/pos'
 import { Button, LinkButton, Metrics, Notice, Page, Panel, rupiah, workspace } from '../ui'
-import { parseNonNegativeInt, QUICK_OPENING_CASH } from './presentation'
+import { integerInputText, parseNonNegativeInt, QUICK_OPENING_CASH } from './presentation'
 
 export function ShiftOpenScreen({
   data,
@@ -92,10 +92,13 @@ export function ShiftOpenScreen({
                 {posCopy.shiftOpen.openingCashLabel}
                 <input
                   className="feature-input rp-numeric"
+                  type="number"
+                  min={0}
+                  step={1}
                   inputMode="numeric"
                   value={openingCashText}
                   placeholder={posCopy.shiftOpen.openingCashPlaceholder}
-                  onChange={(event) => setOpeningCashText(event.currentTarget.value)}
+                  onChange={(event) => setOpeningCashText(integerInputText(event.currentTarget))}
                 />
               </label>
 

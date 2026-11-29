@@ -33,7 +33,8 @@
 
 /* Retain native top-layer ownership through close; no delayed JS unmounting. */
 dialog.feature-dialog,
-dialog.rp-drawer {
+dialog.rp-drawer,
+dialog.rp-workspace-layer {
   opacity: 0;
   transform: translateY(var(--rp-motion-distance));
   transition: opacity var(--rp-motion-exit) var(--rp-motion-ease-exit),
@@ -43,21 +44,24 @@ dialog.rp-drawer {
 }
 dialog.rp-drawer { transform: translateX(calc(-1 * var(--rp-motion-distance))); }
 dialog.feature-dialog[open],
-dialog.rp-drawer[open] {
+dialog.rp-drawer[open],
+dialog.rp-workspace-layer[open] {
   opacity: 1;
   transform: none;
   transition-duration: var(--rp-motion-enter);
   transition-timing-function: var(--rp-motion-ease);
 }
 dialog.feature-dialog::backdrop,
-dialog.rp-drawer::backdrop {
+dialog.rp-drawer::backdrop,
+dialog.rp-workspace-layer::backdrop {
   opacity: 0;
   transition: opacity var(--rp-motion-exit) var(--rp-motion-ease-exit),
     display var(--rp-motion-exit) allow-discrete,
     overlay var(--rp-motion-exit) allow-discrete;
 }
 dialog.feature-dialog[open]::backdrop,
-dialog.rp-drawer[open]::backdrop {
+dialog.rp-drawer[open]::backdrop,
+dialog.rp-workspace-layer[open]::backdrop {
   opacity: 1;
   transition-duration: var(--rp-motion-enter);
 }
@@ -66,8 +70,10 @@ dialog.rp-drawer[open]::backdrop {
   .rp-account[open]::details-content { opacity: 0; transform: translateY(calc(-1 * var(--rp-motion-distance))); }
   dialog.feature-dialog[open] { opacity: 0; transform: translateY(var(--rp-motion-distance)); }
   dialog.rp-drawer[open] { opacity: 0; transform: translateX(calc(-1 * var(--rp-motion-distance))); }
+  dialog.rp-workspace-layer[open] { opacity: 0; transform: translateY(calc(-1 * var(--rp-motion-distance))); }
   dialog.feature-dialog[open]::backdrop,
-  dialog.rp-drawer[open]::backdrop { opacity: 0; }
+  dialog.rp-drawer[open]::backdrop,
+  dialog.rp-workspace-layer[open]::backdrop { opacity: 0; }
 }
 
 /* Existing custom POS overlays unmount immediately; entrance only, no stale focusable exit nodes. */
@@ -87,6 +93,7 @@ html:has(dialog:modal) { overflow: hidden; }
   .rp-account-chevron { transition: none; }
   dialog.feature-dialog,
   dialog.rp-drawer,
+  dialog.rp-workspace-layer,
   .rp-account::details-content,
   .rp-account[open]::details-content { transform: none; }
   .pos-overlay-backdrop,
