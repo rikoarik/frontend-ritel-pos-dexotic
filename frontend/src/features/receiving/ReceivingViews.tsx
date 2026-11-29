@@ -144,11 +144,21 @@ export function ReceivingDetail({ document, data, api, session, scope, onMutate 
     {uncertain && <Notice tone="warning">{feedback}</Notice>}
     {feedback && !uncertain && <p role="status" className="receiving-feedback">{feedback}</p>}
     <Panel title={receivingCopy.detail.linesTitle}>
-      <Table columns={['SKU', 'Barang', 'Diperiksa', 'Layak', 'Ditolak', 'Saldo fisik']} rows={document.lines.map((line) => {
+      <Table columns={isPosted ? receivingCopy.detail.postedStockColumns : receivingCopy.detail.draftStockColumns} rows={document.lines.map((line) => {
         const product = data.products.find(({ id }) => id === line.productId)
-        const before = (product?.physical ?? 0) - (isPosted ? line.acceptedQty : 0)
-        const after = product?.physical ?? 0
-        return { id: line.productId, cells: [<span key="sku" className="rp-mono">{line.sku}</span>, line.productName, `${line.inspectedQty} ${line.unit}`, `${line.acceptedQty} ${line.unit}`, `${line.rejectedQty} ${line.unit}`, isPosted ? `${before} → ${after}` : `${after}`] }
+        const sku = <span key="sku" className="rp-mono">{line.sku}</span>
+        if (isPosted) {
+          const physicalAfter = product?.physical ?? '—'
+          const reserved = product?.reserved ?? '—'
+          const sellableAfter = product?.sellable ?? '—'
+          const damaged = product?.damaged ?? '—'
+          return { id: line.productId, cells: [sku, line.productName,
+            receivingCopy.detail.bucketChange(typeof physicalAfter === 'number' ? physicalAfter - line.acceptedQty : physicalAfter, physicalAfter, line.unit),
+            receivingCopy.detail.bucketChange(reserved, reserved, line.unit),
+            receivingCopy.detail.bucketChange(typeof sellableAfter === 'number' ? sellableAfter - line.acceptedQty : sellableAfter, sellableAfter, line.unit),
+            receivingCopy.detail.bucketChange(damaged, damaged, line.unit)] }
+        }
+        return { id: line.productId, cells: [sku, line.productName, `${line.inspectedQty} ${line.unit}`, `${line.acceptedQty} ${line.unit}`, `${line.rejectedQty} ${line.unit}`, `${product?.physical ?? 0} ${line.unit}`] }
       })} />
     </Panel>
     <div className="receiving-detail-grid">

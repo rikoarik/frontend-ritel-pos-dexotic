@@ -23,6 +23,13 @@
           "reducedMotion": true
         },
         {
+          "name": "supplier-form",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1440x900-supplier-form.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
           "name": "receiving-list",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1440x900-receiving-list.png",
           "overflow": false,
@@ -39,6 +46,13 @@
         {
           "name": "receiving-detail",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1440x900-receiving-detail.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
+          "name": "receiving-posted",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1440x900-receiving-posted.png",
           "overflow": false,
           "unlabeledControls": 0,
           "reducedMotion": true
@@ -81,6 +95,13 @@
           "reducedMotion": true
         },
         {
+          "name": "supplier-form",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1024x768-supplier-form.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
           "name": "receiving-list",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1024x768-receiving-list.png",
           "overflow": false,
@@ -97,6 +118,13 @@
         {
           "name": "receiving-detail",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1024x768-receiving-detail.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
+          "name": "receiving-posted",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/1024x768-receiving-posted.png",
           "overflow": false,
           "unlabeledControls": 0,
           "reducedMotion": true
@@ -139,6 +167,13 @@
           "reducedMotion": true
         },
         {
+          "name": "supplier-form",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/768x1024-supplier-form.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
           "name": "receiving-list",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/768x1024-receiving-list.png",
           "overflow": false,
@@ -155,6 +190,13 @@
         {
           "name": "receiving-detail",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/768x1024-receiving-detail.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
+          "name": "receiving-posted",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/768x1024-receiving-posted.png",
           "overflow": false,
           "unlabeledControls": 0,
           "reducedMotion": true
@@ -197,6 +239,13 @@
           "reducedMotion": true
         },
         {
+          "name": "supplier-form",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/390x844-supplier-form.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
           "name": "receiving-list",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/390x844-receiving-list.png",
           "overflow": false,
@@ -213,6 +262,13 @@
         {
           "name": "receiving-detail",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/390x844-receiving-detail.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
+          "name": "receiving-posted",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/390x844-receiving-posted.png",
           "overflow": false,
           "unlabeledControls": 0,
           "reducedMotion": true
@@ -255,6 +311,13 @@
           "reducedMotion": true
         },
         {
+          "name": "supplier-form",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/360x800-supplier-form.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
           "name": "receiving-list",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/360x800-receiving-list.png",
           "overflow": false,
@@ -271,6 +334,13 @@
         {
           "name": "receiving-detail",
           "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/360x800-receiving-detail.png",
+          "overflow": false,
+          "unlabeledControls": 0,
+          "reducedMotion": true
+        },
+        {
+          "name": "receiving-posted",
+          "path": "/Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/02-frontend/supplier-parity/captures/360x800-receiving-posted.png",
           "overflow": false,
           "unlabeledControls": 0,
           "reducedMotion": true
