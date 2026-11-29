@@ -1,11 +1,10 @@
-# FE-07 Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08`) — 29 November 2026
+# FE-08 Planning Checkpoint — Reports, Settings & Audit — 29 November 2026
 
-Implementation and requested verification are complete; **stopped for user review**. Scope was supplier directory/profile, receiving drafts/posting and policy-gated returns only. Operations has supplier read/receiving-draft access; cost display follows the current inventory HPP mock flag. Supplier writes/posting are admin-only mock gates while UX-13 action-level grants remain unapproved; return decisions stay locked. No gate advanced, and FE-08/backend work did not start.
+FE-07 (`UI-SU-01`–`UI-SU-08`) received scoped G1 approval for its verified mock frontend only; implementation/evidence at `c1d8d04` is preserved and FE-07 is closed. Global G1 and G2–G4 remain unchanged. The FE-08 execution plan is prepared for review at [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md); UX-08 and UX-09 handoffs remain draft/pending review. **FE-08 implementation has not started and is not authorized.** Backend integration remains out of scope.
 
-- `typecheck`, lint and mock-preview build PASS; Vitest 144/144; Astryx Doctor 17 pass/0 warn/0 fail/12 info; default four-worker Playwright 45/45 on frozen build.
-- Responsive visual evidence: 35 captures / 5 viewport sizes, zero page errors/overflow/unlabeled form controls; see [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md) and [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/).
-- Protected CRM baseline: 94/96 unchanged; two expected shared integration changes in workspace routing/navigation; no unexpected mismatches.
-- Known source discrepancy left intact: Figma UX-07 shows SJ-2026-041 accepted 20 sacks while existing inventory ledger fixture delta is +40. No historical ledger mutation performed.
+- FE-07 verification and evidence remain recorded in [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md) and [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/).
+- FE-07 known unresolved items: SJ-2026-041's 20-sack design/supplier fixture vs `+40` inventory ledger discrepancy; supplier action-level grants and separate cost grants; hidden-cost variant for an authorized supplier reader without HPP; proposed API contracts/backend integration; historical RC 1.1 parity. No historical fixtures changed.
+- FE-08 planning is grounded in `implementation-plan.md`, UX-08/09 handoffs, registry/routes, shared UX-07..09 fixtures and policy decision sources. Scope, dependencies and review blockers are in the prepared plan.
 
 ---
 

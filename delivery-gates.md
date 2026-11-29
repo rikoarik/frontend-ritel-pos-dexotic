@@ -6,10 +6,12 @@ Snapshot historis saat audit UX-13: draf desain UX-00..UX-12 dan paket **DESIGN 
 
 **Pembaruan 28 November 2026 — G1 tercakup (scoped) untuk CRM & Membership:** lihat bagian **G1 tercakup (scoped) — CRM & Membership (UX-03) · 28 November 2026** di bawah (setelah UX-13B). Gate global G1, G2–G4 tidak berubah.
 
+**Pembaruan 29 November 2026 — G1 tercakup (scoped) untuk Supplier & Goods Receiving:** lihat bagian **G1 tercakup (scoped) — FE-07 Supplier & Goods Receiving (UX-07) · 29 November 2026** di bawah. Persetujuan hanya mencakup mock frontend terverifikasi dan tidak mengubah gate global atau memberi otorisasi FE-08/backend.
+
 | Gate | Required evidence | Owner/approval | Status |
 |---|---|---|---|
 | G0 Product baseline | PRD and invariants reviewed, decisions assigned, affected actions blocked | Product owner | Approved · 27 November 2026 |
-| G1 UX → FE | Approved Figma/prototype, user task flows, screen mapping, tokens, responsive variants, assets/copy, decision list | Product owner + designer + FE lead | Pending final (global) · **tercakup CRM/UX-03 disetujui 28 Nov 2026** (lihat bagian terpisah); designer & FE lead global masih pending |
+| G1 UX → FE | Approved Figma/prototype, user task flows, screen mapping, tokens, responsive variants, assets/copy, decision list | Product owner + designer + FE lead | Pending final (global) · **tercakup CRM/UX-03 (28 Nov) dan FE-07/UX-07 (29 Nov)**; designer & FE lead global masih pending (lihat catatan terpisah) |
 | G2 FE → BE | Mock preview, build/test results, contract inventory, payloads and errors, handoff, no production mocks | FE lead + BE lead | Pending |
 | G3 BE → integration | Versioned contracts, migration/seed, integration/concurrency/permission tests, staging | BE lead | Pending |
 | G4 Pilot release | Real API E2E, UAT, device/print tests, backup restore, rollback, outstanding policies approved or disabled | Product owner + engineering | Pending |
@@ -52,6 +54,13 @@ Batas implementasi dan penanganan empat konflik kontrol disabled tercatat di [re
 | Status gate | G0 Pending · G1 Pending · Stage 02 tidak diotorisasi |
 
 ## Review record (copy for each phase)
+
+## G1 tercakup (scoped) — FE-07 Supplier & Goods Receiving (UX-07) · 29 November 2026
+
+- **Keputusan:** Product owner menyetujui G1 tercakup untuk hasil mock frontend FE-07 (`UI-SU-01`–`UI-SU-08`) yang ditutup pada commit `c1d8d0445f8504a6d999537bb0c30772ce597d54`. Ini bukan sign-off designer/FE lead global dan bukan persetujuan gate lain.
+- **Cakupan yang disetujui:** direktori/profil pemasok, penerimaan, posting idempotent, pembatasan biaya sesuai flag mock yang ada, validasi mismatch, serta retur pasca-posting yang tetap terkunci. Bukti dan hasil verifikasi ada di [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md), [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/), dan implementasi/evidence pada `c1d8d04`.
+- **Belum disetujui / unresolved:** konflik historis SJ-2026-041 (20 sak di fixture pemasok/desain vs `+40` ledger); grant aksi pemasok dan grant biaya terpisah; varian biaya tersembunyi bagi pembaca pemasok sah tanpa HPP; usulan kontrak API dan integrasi backend; paritas visual terhadap versi historis RC 1.1. Fixture historis tidak diubah.
+- **Gate lain tidak berubah:** G1 global tetap Pending final; G2–G4 tetap Pending. Persetujuan ini tidak mengotorisasi implementasi FE-08 ataupun backend. FE-08 execution plan disiapkan untuk review terpisah; lihat [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md).
 
 ## G1 tercakup (scoped) — CRM & Membership (UX-03) · 28 November 2026
 

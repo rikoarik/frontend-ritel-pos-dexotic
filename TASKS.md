@@ -1,17 +1,16 @@
-# Current batch — FE-07 Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08`)
+# Current review boundary — FE-08 plan prepared; implementation not authorized
 
-| Owner | Files/responsibility | State |
-|---|---|---|
-| Supplier screens | `features/suppliers/`, supplier copy and styles | Implemented |
-| Receiving screens | `features/receiving/`, receiving copy and styles | Implemented |
-| Returns screens | `features/supplierReturns/`, policy-gated history/request views | Implemented; post-posting action locked |
-| Main integration | Access reconciliation, routes, contracts/mock/fixtures, tests, capture, docs | Verified; stopped for review |
+FE-07 (`UI-SU-01`–`UI-SU-08`) is closed and has scoped G1 approval for verified mock frontend only (29 Nov 2026). Its implementation and evidence at `c1d8d04` are preserved; no FE-07 reopening or historical fixture edit is authorized.
 
-- [x] Reconcile Operations/Admin grants with the existing inventory and access model; do not create new grants.
-- [x] Preserve fixture values; draft without stock mutation; validate accepted + rejected; idempotent accepted-only posting and status recovery.
-- [x] Implement supplier directory/profile, goods receiving, and policy-gated supplier-return views; keep API handoff proposed only.
-- [x] Verify typecheck, lint, unit tests (144/144), mock-preview build, default-build guard, Doctor (17/0/0/12), default 4-worker E2E (45/45), responsive captures (35/35), and protected CRM baseline (94 unchanged + 2 expected integration edits).
-- [x] Document `SJ-2026-041` display/ledger mismatch and stop for user review. No gate advancement, FE-08, or backend.
+| Workstream | Status |
+|---|---|
+| FE-07 supplier/receiving/returns | Closed; scoped G1 approved; evidence in `02-frontend/supplier-refinement-report.md` |
+| FE-08 reports/settings/audit | Execution plan prepared for review in `02-frontend/fe08-execution-plan.md`; implementation not started/authorized |
+| Backend integration | Not started; out of scope |
+
+- [x] Record FE-07 scoped G1 and unresolved policy/data/visual items without changing global gates.
+- [x] Inspect roadmap, UX-08/09 handoffs, route/screen mappings, shared fixtures and permissions; prepare a source-grounded FE-08 plan.
+- [ ] Review/authorize FE-08 separately. Do not begin implementation before explicit authorization; do not advance global gates or start backend.
 
 ---
 

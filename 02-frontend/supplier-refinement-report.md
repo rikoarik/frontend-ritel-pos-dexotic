@@ -68,3 +68,9 @@ This batch is mock-only. It does not verify backend authorization, concurrency, 
 - Exact protected diffs (baseline hashes verified): `WorkspacePages.tsx` adds lazy `SupplierScreens`, supplier-area composition, and admin mobile nav entry. `navigation.ts` adds supplier nav entries for admin and Operations. Their full reconstructed diffs are the only changes to the two protected baseline files; CRM E2E and the rest of the 94 protected files pass/remain unchanged.
 
 Focused checks after the narrow posted-bucket presentation fix: typecheck, lint and mock-preview build PASS; focused supplier unit tests 3/3, supplier E2E 6/6, CRM E2E 8/8. No full audit was repeated. Approval gates remain unchanged; UX-13 action-level supplier/cost grants remain unapproved, and no backend authorization has been verified.
+
+## Scoped G1 approval record — 29 November 2026
+
+The product owner approved G1 **scoped to the verified mock frontend** for FE-07 (`UI-SU-01`–`UI-SU-08`) and its existing closure evidence at commit `c1d8d0445f8504a6d999537bb0c30772ce597d54`. This approval does not reopen or alter implementation and does not advance global G1 or G2–G4.
+
+The following remain explicitly unresolved: SJ-2026-041's 20-sack design/supplier fixture versus `+40` inventory ledger; supplier action-level permissions and separate purchase-cost grants; the hidden-cost variant for an authorized supplier reader without HPP; proposed API contracts/backend integration; historical RC 1.1 visual parity. Historical fixtures remain unchanged. FE-08 has a separate plan prepared for review; it is not authorized or started.

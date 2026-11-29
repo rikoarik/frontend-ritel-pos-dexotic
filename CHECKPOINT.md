@@ -1,11 +1,10 @@
-# Session Checkpoint — FE-07 Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08`) — 29 November 2026
+# Session Checkpoint — FE-07 scoped G1 recorded; FE-08 plan awaits review — 29 November 2026
 
-- **Scope:** FE-07 supplier, receiving, policy-gated return views only. Operations supplier read/receiving draft; costs follow the current inventory HPP mock flag; supplier write/posting are admin-only mock boundaries; post-posting returns locked. UX-13 action-level supplier grants remain unapproved.
-- **State:** Implementation, mock invariants, docs and visual evidence complete; **stopped for review**. No approval gate changed. Do not proceed to FE-08 or Stage 03.
-- **Verification:** typecheck/lint PASS; Vitest 22 files / 144 tests; mock-preview build PASS (705.12 kB bundle warning); default build correctly rejected; Doctor 17/0/0/12; frozen default 4-worker Playwright 45/45; visual captures 35/35 across 5 viewports with zero errors/overflow/unlabeled controls; protected CRM baseline 94 unchanged + 2 expected integration changes.
-- **Evidence:** [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md); screenshots/results in [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/).
-- **Limitations:** Mock-only, no backend security/concurrency proof. UX-07 SJ-2026-041 display shows 20 accepted sacks while existing inventory fixture delta is +40; preserved without mutation. API proposals are unapproved. No Git repository/commit.
-- **Next action:** User review only. Do not advance G1/G2, start FE-08, or implement backend integration.
+- **FE-07 approval:** Product owner approved scoped G1 for verified mock frontend `UI-SU-01`–`UI-SU-08`; implementation/evidence at `c1d8d04` is preserved and FE-07 is not reopened. Global G1 and G2–G4 are unchanged.
+- **Unresolved FE-07:** SJ-2026-041 20-sack design/supplier fixture vs `+40` ledger discrepancy; supplier action-level permissions and separate cost grants; hidden-cost state for authorized supplier readers without HPP; proposed API/backend integration; historical RC 1.1 visual parity. No historical fixtures were changed.
+- **FE-08:** Roadmap-based plan for UX-08 reports and UX-09 settings/audit prepared at [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md). Both handoffs remain draft/pending review. This is not implementation authorization.
+- **Review boundary:** Stop here. Do not start FE-08 implementation, advance global gates, or integrate backend. Await a separate review/authorization.
+- **Evidence:** [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md) and [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/); prior verification results remain at the preserved FE-07 commit.
 
 ---
 

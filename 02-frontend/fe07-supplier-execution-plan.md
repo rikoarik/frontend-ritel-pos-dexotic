@@ -1,6 +1,6 @@
 # FE-07 Execution Plan — Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08` / UX-07)
 
-**Status:** Authorized by user 29 November 2026; implementation and verification completed for review. This authorization applies only to FE-07 UI-SU-01–08. No approval gate was advanced.
+**Status:** Implementation and verification completed at `c1d8d04`; product owner subsequently approved scoped G1 on 29 November 2026 for the verified mock frontend only. No implementation changes were made for that approval. Global G1 and G2–G4 remain unchanged.
 
 ## Scope
 
@@ -56,4 +56,4 @@ Per [`02-frontend/implementation-plan.md`](implementation-plan.md): supplier dir
 
 ## Stop condition
 
-**Stop condition reached:** FE-07 implementation and handoff are complete; stop for user review. Do not advance approval gates, begin FE-08, or implement backend integration.
+**Stop condition reached:** FE-07 implementation and handoff are complete and scoped G1 is recorded. Preserve the unresolved items in [`supplier-refinement-report.md`](supplier-refinement-report.md); do not reopen FE-07, change historical fixtures, advance global approval gates, begin FE-08 implementation, or implement backend integration.
