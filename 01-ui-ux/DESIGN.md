@@ -6,6 +6,8 @@
 
 > **Catatan implementasi 29 November 2026:** UX-10 Storefront & Shopping, UX-11 Authentication & Account, dan UX-12 Responsive Consolidation telah diimplementasikan dalam lingkup mock FE-09/10 dan dihentikan untuk review pada [`02-frontend/fe09-10-closure-report.md`](../02-frontend/fe09-10-closure-report.md). Live Figma compositions informed the layout; approved local product photography was unavailable, so neutral placeholders remain. Customer auth/order history and checkout confirmation remain unavailable because credentials/session fixtures and an authorized checkout action do not exist. No G1 status or product policy was changed.
 
+> **Pembaruan UX-12 29 November 2026:** staff mobile hub and stock lookup (`UI-MB-ST-01/02`) are implemented at the mock frontend layer following Section 28. Operations/Admin use existing inventory access; Cashier remains denied. HPP is omitted. Evidence is in [`02-frontend/stage02-final-handoff.md`](../02-frontend/stage02-final-handoff.md); live Figma was the reference, historical RC 1.1 parity remains unverified.
+
 Versi 0.9 (baseline UX-10..12; UX-13 adalah paket audit, bukan perubahan versi produk). Nama brand/logo final belum ditentukan. Ritel POS adalah label proyek. Lanjutkan draft Figma yang ada; gunakan Figtree dan IBM Plex Mono yang sudah ditetapkan. Tujuan: high-fidelity interface produk, bukan tutorial, dokumen teknis, ataupun showcase test.
 
 ## Strategi visual per surface

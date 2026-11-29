@@ -66,3 +66,16 @@ Changed path inventory: `frontend/src/App.tsx`; `frontend/src/application/contra
 - Local Figma product image assets are unavailable; placeholder photography remains. Historical RC 1.1 parity is not claimed.
 - Backend/API contracts remain proposals only. Mock frontend results do not establish production security or backend behavior.
 - **Scoped review readiness:** implementation and available mock behavior are ready for product/design/FE review. User approval is still required; no G1/G2/G3/G4 gate was advanced. Stop here; do not start another FE phase or backend integration.
+
+---
+
+## Follow-up verification addendum — customer journey audit and UX-12 staff mobile
+
+This addendum records the continuation from `a8a9007`. The closure above remains the historical UX-10/11/12 storefront handoff; see [`stage02-final-handoff.md`](stage02-final-handoff.md) for integrated evidence and expanded-suite results.
+
+- Added `UI-MB-ST-01` task hub and `UI-MB-ST-02` stock lookup from UX-12 Section 28. Operations/Admin follow existing task routes and view shared four-bucket inventory. Cashier sees existing POS/pickup destinations only; direct stock lookup is denied by current route policy. HPP is not projected; no role grant or adapter authorization changed.
+- Exact sample: Beras Pandan Wangi 5 kg displays 100 sak physical-ready, 3 reserved, 97 sellable, and 2 damaged from shared inventory state. E2E verifies barcode `8991002100451`, all four values, HPP absence, cashier link restrictions and direct-route denial. Captures are in [`ux12-mobile-parity/`](ux12-mobile-parity/).
+- `CustomerWorkspace` and both staff mobile screens are lazy-loaded. Latest build reports a 729.90 kB main chunk / 230.32 kB gzip; customer 43.32/11.05 kB; hub 1.24/0.50 kB; lookup 2.51/0.85 kB. Main-chunk warning persists. No runtime performance benchmark or coverage percentage is available.
+- The refinement audit found no verified new discrepancy in completed CRM, POS, fulfillment, inventory, supplier, reports/settings/audit, and storefront evidence. This is a targeted evidence reconciliation, not new full Figma parity certification; historical RC 1.1 comparison remains outstanding.
+- Customer account/profile, auth/session, order history, membership-specific customer flows, checkout, pickup code, and customer-originated cashier payment cannot be truthfully completed with current approvals. The final handoff records exact auth/ownership/checkout quote/idempotency/reservation requirements and proposed API contracts. Existing staff order preparation, pickup payment, stock mutation, and report flows remain independently mock-verified; they are not stitched to a fabricated customer order.
+- Full integrated verification, changed files, outstanding business decisions and G2 readiness are consolidated in [`stage02-final-handoff.md`](stage02-final-handoff.md). No historical fixtures were edited; no gate advanced; no Go backend work began.

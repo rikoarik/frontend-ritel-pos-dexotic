@@ -8,6 +8,13 @@ Implementation handoff: [`fe09-10-closure-report.md`](fe09-10-closure-report.md)
 - Customer browser coverage: public store fixture values and catalog filtering/reset; seeded sample cart Rp107.000 across catalog/chat; catalog phrase-match preview, stock-capped add, unavailable sold-out product; checkout remains disabled and creates no order; private orders/auth remain gated; closed store remains unavailable; mobile/reduced motion has no horizontal overflow; chat drawer focus/Escape/restoration covered in unit tests.
 - Capture evidence: [`fe09-10-parity/`](fe09-10-parity/) (1440px landing/catalog/chat/checkout and 390px catalog/chat with reduced motion). Landing composition was compared with live Figma UX-10 references. Product images are absent from local assets, so neutral placeholders remain. Live screenshots do not establish historical RC 1.1 parity or complete WCAG conformance.
 - Customer fixture rules: only public product identity, category, unit, price and sellable availability are projected. HPP, SKU, physical/reserved/damaged quantities are omitted. Closed store `/s/sembako-barat` is browse-only/unavailable. Customer credentials and session fixtures do not exist, so auth, registration, recovery, account/orders and checkout confirmation remain explicitly disabled; no email or order success is claimed.
+
+## UX-12 staff mobile follow-up — 29 November 2026
+
+- `UI-MB-ST-01` staff task hub and `UI-MB-ST-02` stock lookup are available at `/workspace/:store/mobile-hub` and `/workspace/:store/inventory/lookup`. Captures: [`ux12-mobile-parity/`](ux12-mobile-parity/).
+- Operations/Admin use existing workspace links and inventory route permissions. Beras Pandan Wangi 5 kg displays 100 physical-ready, 3 reserved, 97 sellable, and 2 damaged sacks from shared inventory state. HPP is absent. Cashier sees POS/pickup tasks only; direct stock lookup is denied.
+- Focused component coverage includes role states and HPP redaction; focused UX-12 Playwright is **2/2 PASS**, covering 390×844 and overflow. Controls use native search/link keyboard semantics. No full WCAG conformance claim is made.
+- Integrated results are in [`stage02-final-handoff.md`](stage02-final-handoff.md); earlier FE-09 counts do not include this follow-up.
 - Backend/API proposals remain unapproved and unimplemented. No historical fixture edits or unrelated-workstream changes.
 
 ---

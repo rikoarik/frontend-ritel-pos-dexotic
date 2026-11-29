@@ -1,5 +1,9 @@
 # Delivery gates and status register
 
+## Stage 02 follow-up review record — 29 November 2026
+
+After baseline `a8a9007`, the authorized frontend continuation audited customer journeys, the refinement backlog, and architecture/performance; it added UX-12 staff mobile `UI-MB-ST-01/02` within existing route and adapter permissions. Customer-authenticated account/order/checkout remains blocked by missing approved identity, ownership and checkout contracts. Full evidence is in [`02-frontend/stage02-final-handoff.md`](02-frontend/stage02-final-handoff.md). This record does not advance any gate; G2 remains awaiting explicit frontend handoff review and backend work remains unstarted.
+
 Snapshot historis saat audit UX-13: draf desain UX-00..UX-12 dan paket **DESIGN RELEASE CANDIDATE — PENDING APPROVAL** tersedia untuk review; G0/G1 tetap Pending. Stage 02–04 belum dimulai. Keberadaan dokumen/frame bukan bukti implementasi atau persetujuan.
 
 **Pembaruan UX-13B (27 November 2026):** sesi lanjutan tersambung ke Figma live, menerapkan slug kanonik, memperbaiki 8 defect navigasi dan 9 kontras teks, serta menyimpan versi bernama `Ritel POS — Design Release Candidate 1.0` (ID `2426524096617630286`). **Tidak ada gate yang berubah status**; lihat bagian UX-13B di bawah.

@@ -1,4 +1,13 @@
 export const adminCopy = {
+  mobileHub: {
+    title: 'Hub Tugas Staf',
+    description: 'Pilih tugas sesuai akses peran Anda.',
+    roleLabel: (role: string) => `Peran aktif · ${role}`,
+    quickTasks: 'Tugas dan navigasi',
+    stockLookup: 'Cek stok 4 bucket',
+    cashierBoundary: 'Kasir hanya membuka Terminal Shift, Pickup, dan Cek Stok Tersedia. Laporan organisasi, HPP beli, dan pengaturan tidak tersedia untuk peran ini.',
+    emptyLinks: 'Belum ada tujuan navigasi yang tersedia untuk peran ini.',
+  },
   settingsNavAria: 'Pengaturan gerai',
   settingsLabels: {
     home: 'Pusat Pengaturan',

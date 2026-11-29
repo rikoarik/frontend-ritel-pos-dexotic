@@ -6,7 +6,8 @@ import { AppShell, Panel } from '../design'
 import type { CandidateApi, Session } from '../application/contracts'
 import { canOpenArea, getWorkspaceArea, workspaceHome } from '../application/access'
 import type { Store } from '../application/contracts'
-import { adminCopy, commonCopy } from '../copy'
+import { adminCopy, commonCopy, inventoryCopy } from '../copy'
+import { suppliersCopy } from '../copy/suppliers'
 import { MessagePage } from './AuthPages'
 import { platformLinks, platformMobileLinks, accountLabel, getWorkspaceLinks } from './navigation'
 import type { PageProps } from './types'
@@ -21,6 +22,8 @@ const InventoryScreens = lazy(() => import('../features/InventoryScreens').then(
 const SupplierScreens = lazy(() => import('../features/SupplierScreens').then(({ SupplierScreens }) => ({ default: SupplierScreens })))
 const ReportsScreens = lazy(() => import('../features/ReportsScreens').then(({ ReportsWorkspace }) => ({ default: ReportsWorkspace })))
 const SettingsAuditScreens = lazy(() => import('../features/settings/SettingsAuditScreens').then(({ SettingsAuditScreens }) => ({ default: SettingsAuditScreens })))
+const StaffMobileHub = lazy(() => import('../features/admin/StaffMobileHub').then(({ StaffMobileHub }) => ({ default: StaffMobileHub })))
+const StaffMobileStockLookup = lazy(() => import('../features/inventory/StaffMobileStockLookup').then(({ StaffMobileStockLookup }) => ({ default: StaffMobileStockLookup })))
 
 function LoadingScreen() {
   return <Panel className="rp-loading-state" aria-busy="true">
@@ -163,13 +166,30 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
   const base = `/workspace/${store.id}`
   if (!section) return <Navigate replace to={workspaceHome(session.role, store.id)} />
 
-  const area = getWorkspaceArea(section)
+  const area = section === 'mobile-hub' ? 'account' : getWorkspaceArea(section)
   if (!area) return <MessagePage session={session} />
   if (!canOpenArea(session.role, area)) return <MessagePage forbidden session={session} />
   const props = { api, scope: { organizationId: store.organizationId, storeId: store.id }, session, section }
   let content: ReactNode
   const screenKey = `${store.organizationId}/${store.id}/${section}`
-  if (area === 'reports') content = <ReportsScreens key={screenKey} {...props} />
+  if (section === 'mobile-hub') {
+    const roleLinks = getWorkspaceLinks(session, base)
+    const links = (session.role === 'cashier'
+      ? roleLinks.filter(({ to }) => to === `${base}/pos` || to === `${base}/pos/pickup`)
+      : roleLinks).map(({ label, to }) => ({ label, to }))
+    if (session.role === 'admin' || session.role === 'operations') links.splice(Math.min(2, links.length), 0, { label: adminCopy.mobileHub.stockLookup, to: `${base}/inventory/lookup` })
+    content = <StaffMobileHub storeName={store.name} roleLabel={session.roleLabel} links={links} isCashier={session.role === 'cashier'} />
+  } else if (section === 'inventory/lookup') {
+    const inventory = api.inventory(session, props.scope)
+    const products = (session.role === 'admin' || session.role === 'operations')
+      ? inventory.products.map(({ id, sku, barcode, name, unit, physical, reserved, sellable, damaged }) => ({ id, sku, barcode, name, unit, physical, reserved, sellable, damaged }))
+      : null
+    const quickLinks = session.role === 'admin' || session.role === 'operations' ? [
+      { label: inventoryCopy.stocktakes.newDraftAction, to: `${base}/inventory/stocktakes/new` },
+      { label: suppliersCopy.overview.receiving, to: `${base}/receipts/new` },
+    ] : []
+    content = <StaffMobileStockLookup role={session.role} products={products} quickLinks={quickLinks} />
+  } else if (area === 'reports') content = <ReportsScreens key={screenKey} {...props} />
   else if (area === 'settings') content = <SettingsAuditScreens key={screenKey} section={section} data={api.admin(session, props.scope)} storeId={store.id} />
   else if (area === 'crm') content = <CrmScreens key={screenKey} {...props} />
   else if (area === 'pos') content = <PosScreens key={screenKey} {...props} />
@@ -187,7 +207,7 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
     )
   }
 
-  const items = getWorkspaceLinks(session, base)
+  const items = [{ label: adminCopy.mobileHub.title, to: `${base}/mobile-hub` }, ...getWorkspaceLinks(session, base)]
   const mobileItems = session.role === 'admin'
     ? [
         { label: commonCopy.navLabels.overview, to: `${base}/overview` },

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AuthShell } from './design'
 import type { CandidateApi, Session } from './application/contracts'
@@ -8,7 +8,8 @@ import { commonCopy } from './copy'
 import { SignIn, SessionRequired, MessagePage, WorkspacePicker } from './app/AuthPages'
 import { PlatformPage, WorkspacePage } from './app/WorkspacePages'
 import './application/application.css'
-import { CustomerWorkspace } from './app/CustomerWorkspace'
+
+const CustomerWorkspace = lazy(() => import('./app/CustomerWorkspace').then(({ CustomerWorkspace }) => ({ default: CustomerWorkspace })))
 
 export function AppRoutes({ api }: { api: CandidateApi & CustomerPreviewApi }) {
   const [session, setSession] = useState<Session | null>(null)
@@ -41,7 +42,7 @@ export function AppRoutes({ api }: { api: CandidateApi & CustomerPreviewApi }) {
       <Route path="/select-workspace" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePicker {...props} /></SessionRequired>} />
       <Route path="/platform/*" element={<SessionRequired session={session} signedOut={signedOut}><PlatformPage {...props} /></SessionRequired>} />
       <Route path="/workspace/:storeId/*" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePage {...props} /></SessionRequired>} />
-      <Route path="/*" element={<CustomerWorkspace preview={api.customerPreview} />} />
+      <Route path="/*" element={<Suspense fallback={<p role="status">{commonCopy.loading}</p>}><CustomerWorkspace preview={api.customerPreview} /></Suspense>} />
       <Route path="*" element={<MessagePage session={session} />} />
     </Routes>
   )

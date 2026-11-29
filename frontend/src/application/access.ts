@@ -15,6 +15,7 @@ const reportsPattern = /^reports(?:\/(?:sales|shifts|inventory|products|returns|
 const fe08SettingsPattern = /^(?:settings(?:\/(?:pos|policies|membership|notifications|chat))?|audit(?:\/[^/]+)?)$/
 
 export function getWorkspaceArea(section: string): WorkspaceArea | undefined {
+  if (section === 'mobile-hub') return 'account'
   if (section === 'account') return 'account'
   if (section === 'account/security') return 'account'
   if (adminSections.has(section) || /^(settings\/team|approvals)\/[^/]+$/.test(section)) return 'admin'

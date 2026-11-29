@@ -1,19 +1,22 @@
-# Current review boundary — UX-10/11/12 complete; stopped for review
+# Current review boundary — Stage 02 customer journey blocked at G2; stopped for review
 
-FE-09/10 mock frontend work for UX-10 Storefront & Shopping, UX-11 Authentication & Account, and UX-12 Responsive Consolidation is implemented and undergoing final frozen-build verification. See [`02-frontend/fe09-10-execution-plan.md`](02-frontend/fe09-10-execution-plan.md) and [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). No approval gate is advanced; no backend integration is authorized.
+The UX-10 public storefront/chat/cart and customer-responsive preview are implemented, but the complete UX-11 and customer-to-retail transaction journeys remain blocked. UX-12 staff hub/stock lookup (`UI-MB-ST-01/02`) is now implemented within existing access rules. The three audits are at [`02-frontend/customer-journey-audit.md`](02-frontend/customer-journey-audit.md), [`02-frontend/refinement-backlog-audit.md`](02-frontend/refinement-backlog-audit.md), and [`02-frontend/architecture-performance-audit.md`](02-frontend/architecture-performance-audit.md). No gate is advanced and no backend integration is authorized.
 
 - [x] Reconcile roadmap, UX handoffs, route access, fixtures and mock adapter before implementation.
 - [x] Implement public store/catalog/product routes, shared cart and deterministic catalog chat preview; keep unavailable checkout and customer auth truthful and disabled.
 - [x] Preserve exact mock fixture values and public data projection; do not edit historical fixture seeds or protected workstreams.
 - [x] Add focused storefront, cross-route cart, checkout boundary, private-order, closed-store, mobile, focus and reduced-motion coverage.
 - [x] Capture responsive desktop/mobile evidence and inspect live Figma composition; document unavailable product assets and historical RC 1.1 limits.
-- [ ] Complete final frozen-build suite, protected baseline comparison, documentation/commit/push, and stop for review. Do not advance global gates or start backend integration.
+- [x] Implement `UI-MB-ST-01/02`; Operations/Admin stock lookup only, Cashier denied, HPP omitted; add focused component and Playwright tests plus mobile captures.
+- [x] Re-run complete frozen-build verification; typecheck/lint, 181/181 Vitest, mock-preview build, Astryx Doctor 17/0/0/12, default-build stage guard, and four-worker Playwright 58/58 PASS.
+- [x] Document transaction chain blockers, proposed contracts, known fixture mismatches, architecture/performance findings, and G2 readiness.
+- [x] Commit and push the reviewed follow-up using existing `main`/`origin` workflow; stop at G2 frontend handoff review. Do not advance G1/G2 or start backend integration.
 
 | Workstream | Status |
 |---|---|
 | FE-07 supplier/receiving/returns | Closed; scoped G1 approved; evidence at `c1d8d04` preserved |
 | FE-08 reports/settings/audit | Implemented and verified; closure handoff in `02-frontend/fe08-closure-report.md`; awaiting review |
-| FE-09/10 UX-10/11/12 | Implemented in mock frontend; final closure verification and handoff in progress |
+| FE-09/10 UX-10/11/12 | Public storefront/cart/chat preview and UX-12 staff hub/stock lookup implemented; auth/account/orders/checkout chain blocked on contracts/policy |
 | Backend integration | Not started; out of scope |
 
 ---

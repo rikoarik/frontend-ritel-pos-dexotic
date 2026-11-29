@@ -108,4 +108,23 @@ type CustomerDirectoryPage = Readonly<{
   - `UI-IN-13`: `Ajukan Penyesuaian` locked on reservation-floor breach & pending policy `O-09`.
   - `UI-IN-14`: `Siapkan Penerimaan Pemasok — Menunggu FE-07` entry point disabled until FE-07.
 
+## PROPOSED — Customer identity and checkout-to-pickup contract (UX-10/11/12; not approved/implemented)
+
+The public customer preview has no auth or order-submit operation. Staff `authenticate()` is staff-only and must not be reused. Handoff personas/orders are not customer credentials; a `customerId` field alone does not authorize access. The following is a contract proposal for G2 review, not an application API, account grant or production credential specification.
+
+Candidate operations for FE/BE review:
+
+| Operation | Candidate purpose | Required decisions / invariants |
+|---|---|---|
+| `POST /api/v1/customer/session` | Authenticate customer using an approved customer identity method; return customer-only scoped session | Credential enrollment/recovery, session TTL/device policy `O-I`, abuse throttling, no account enumeration, no staff grants |
+| `GET /api/v1/customer/me` / `PATCH /api/v1/customer/me` | Read/update only the authenticated customer's own profile | Verified contact changes, required fields, audit/consent/retention; never accept customerId as authority |
+| `GET /api/v1/customer/orders` / `GET /api/v1/customer/orders/{id}` | Customer-owned order history/detail/status | Server derives owner from session; minimal status/timeline/receipt DTO; sanitize internal prep/CRM notes and include only public support replies |
+| `POST /api/v1/customer/checkout/quote` | Revalidate scoped cart products, sellable stock and price; return quote ID, integer line snapshots, total and expiry | Store publication, quote TTL and changed/short-stock response `O-A`; no reservation on quote |
+| `POST /api/v1/customer/orders` | Convert a valid quote into a `NEW` unpaid order and a single reservation | Approved checkout login policy, customer contact/consent, atomic reservation, stable quote snapshot, idempotency key and status-check semantics; never marks payment settled |
+| `POST /api/v1/customer/member-applications` / `GET /api/v1/customer/membership` | Submit/read own membership request | Field/consent/privacy rules, duplicate matching, public reason projection; review/approve/revise/revoke remains staff-authorized and tariff stays regular (`O-D`, `PD-06`, `PD-11`) |
+
+An accepted customer order would have to enter the existing Orders queue as `NEW`, unpaid, and reserved exactly once. Existing Operations `prepare → ready` remains the authority for fulfillment; it must not decrement physical stock a second time. `READY` pickup is paid only through the existing authorized cashier settlement operation, which posts the sale/inventory/report effects once. Customer order creation cannot directly set `PREPARING`, `READY`, pickup code, receipt, payment, stock ledger, shift totals or report rows. Timeout/retry requires lookup by the same idempotency key before retry. Cross-domain consistency tests must cover reserve → release/prepare → pickup payment → inventory ledger → paid report semantics.
+
+Until these decisions/contracts are reviewed, checkout confirmation, customer orders/account history, profile writes, membership submission, reset emails, pickup/tracking ownership, and customer-to-cashier E2E remain unavailable. Do not seed a fake transaction or reassign historical order ownership to make the full journey appear complete. Existing module E2Es are independent mock evidence, not an end-to-end customer transaction.
+
 FE sign-off / BE sign-off / policy sign-off / contract version: pending (`G2` not yet reached).

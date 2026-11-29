@@ -1,6 +1,20 @@
 import type { ProductUnitCode, StockLedgerEntry } from '../application/contracts'
 
 export const inventoryCopy = {
+  mobileLookup: {
+    title: 'Pencarian Produk & Cek Stok',
+    description: 'Cari berdasarkan nama, SKU, atau barcode.',
+    searchLabel: 'Cari nama produk, SKU, atau barcode',
+    searchPlaceholder: 'Contoh: BRS-PND-5KG',
+    bucketsLabel: 'Saldo stok 4 bucket',
+    physical: 'Fisik Layak',
+    reserved: 'Direservasi',
+    sellable: 'Tersedia Jual',
+    damaged: 'Rusak / Non-Layak',
+    unavailable: 'Data saldo stok tidak tersedia untuk peran atau gerai ini.',
+    empty: 'Produk tidak ditemukan. Periksa nama, SKU, atau barcode.',
+    quickActions: 'Aksi operasional yang tersedia',
+  },
   nav: {
     ariaLabel: 'Navigasi produk dan inventori',
     directory: 'Direktori Produk',

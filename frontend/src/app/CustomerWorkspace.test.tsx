@@ -26,8 +26,9 @@ describe('FE-09 public customer preview', () => {
   it('shares catalog and chat cart state and disables checkout mutation in preview', async () => {
     const user = userEvent.setup()
     renderCustomer('/s/harapan-pusat/catalog')
-    expect(screen.getByText('Keranjang Bersama').closest('aside')).toHaveTextContent('2 produk · 3 unit')
-    expect(screen.getByText('Keranjang Bersama').closest('aside')).toHaveTextContent('Rp 107.000')
+    const cartTitle = await screen.findByText('Keranjang Bersama')
+    expect(cartTitle.closest('aside')).toHaveTextContent('2 produk · 3 unit')
+    expect(cartTitle.closest('aside')).toHaveTextContent('Rp 107.000')
 
     await user.click(screen.getAllByRole('button', { name: 'Chat Belanja' })[0])
     expect(await screen.findByText('Rp 107.000')).toBeInTheDocument()
@@ -39,7 +40,7 @@ describe('FE-09 public customer preview', () => {
   it('does not reveal customer orders or authenticate through the mock preview', async () => {
     const user = userEvent.setup()
     renderCustomer('/s/harapan-pusat/orders')
-    expect(screen.getAllByText(/Masuk diperlukan untuk melihat pesanan/i).length).toBeGreaterThan(0)
+    expect(await screen.findAllByText(/Masuk diperlukan untuk melihat pesanan/i)).not.toHaveLength(0)
     await user.click(screen.getByRole('button', { name: 'Masuk' }))
     expect(screen.getByRole('heading', { name: 'Masuk ke akun pelanggan' })).toBeInTheDocument()
     expect(screen.getByText(/Tidak ada email yang dikirim/i)).toBeInTheDocument()
