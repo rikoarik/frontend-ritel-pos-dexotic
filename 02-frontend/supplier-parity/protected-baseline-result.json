@@ -1,0 +1,23 @@
+{
+  "checked": 96,
+  "unchanged": 94,
+  "intentionalIntegrationChanges": [
+    {
+      "file": "frontend/src/app/WorkspacePages.tsx",
+      "pass": true,
+      "classification": "intentional-integration-change",
+      "reason": "FE-07 route ownership and workspace screen composition.",
+      "expected": "fc0df7773943206064ff33acc77e4ba757d4f5887233b90417bc56075efee5f1",
+      "actual": "6f5bd13f706d5f60185f6a7ab20eb4684137bcf52f8810c36e6b2568b7a606e3"
+    },
+    {
+      "file": "frontend/src/app/navigation.ts",
+      "pass": true,
+      "classification": "intentional-integration-change",
+      "reason": "FE-07 supplier navigation entry for existing inventory roles.",
+      "expected": "827dccc8d8a10d01d831411c8aa137a911606d96469fb94a3b5839a07c491d21",
+      "actual": "cd619bd32d1ee9abeefe6f10a584651e94616636f48275e83e4f9f288ee3ffee"
+    }
+  ],
+  "failed": []
+}

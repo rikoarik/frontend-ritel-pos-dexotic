@@ -1,0 +1,38 @@
+/* Operational feedback follows committed UI state; it never delays a mutation. */
+@keyframes rp-value-confirm {
+  from { opacity: var(--rp-motion-feedback-opacity); }
+  to { opacity: 1; }
+}
+
+.rp-value-feedback,
+.feature-notice,
+.feature-empty,
+.pos-cart-item,
+.pos-change-box,
+.orders-check-item--done {
+  animation: rp-value-confirm var(--rp-motion-standard) var(--rp-motion-ease);
+}
+
+.rp-value-feedback { display: inline-block; }
+.feature-table tbody tr:focus-within,
+.feature-table tbody tr[aria-selected="true"] { background: var(--rp-surface-hover); }
+.pos-product-card,
+.pos-quick-cash-btn {
+  transition: var(--rp-motion-control-transition);
+}
+
+.pos-product-card:not(:disabled):active,
+.pos-quick-cash-btn:not(:disabled):active {
+  transform: scale(var(--rp-motion-press-scale));
+}
+
+/* Reduced-motion keeps immediate numeric/status feedback with no displacement. */
+@media (prefers-reduced-motion: reduce) {
+  .pos-product-card,
+  .pos-quick-cash-btn { transform: none; }
+}
+
+.rp-loading-state { animation: rp-value-confirm var(--rp-motion-enter) var(--rp-motion-ease); }
+.rp-loading-skeleton { display: grid; gap: 1em; padding-block: 1em; }
+.rp-loading-skeleton span { display: block; block-size: 1em; background: var(--rp-surface-muted); border-radius: var(--rp-radius); }
+.rp-loading-skeleton span:last-child { inline-size: 60%; }

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "desktop-no-preference.mp4",
+    "seconds": 7.12
+  },
+  {
+    "file": "desktop-reduce.mp4",
+    "seconds": 6.0
+  },
+  {
+    "file": "mobile-no-preference.mp4",
+    "seconds": 7.24
+  },
+  {
+    "file": "mobile-reduce.mp4",
+    "seconds": 7.2
+  },
+  {
+    "file": "tablet-no-preference.mp4",
+    "seconds": 6.32
+  },
+  {
+    "file": "tablet-reduce.mp4",
+    "seconds": 5.92
+  }
+]

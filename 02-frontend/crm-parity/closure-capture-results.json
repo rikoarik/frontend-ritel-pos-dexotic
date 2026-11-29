@@ -1,0 +1,200 @@
+[
+  {
+    "name": "01-overview",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "01-directory",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "03-edit-dialog",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "02-profile",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "02-profile-membership",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "05-conversations",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "01-directory-1280",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "01-directory-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "02-profile-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "03-edit-dialog-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "06-members",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-requests",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-review",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "09-member-detail",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "09-revoke-dialog",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "06-members-768",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-review-1024",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-review-mobile",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "10-complaints",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "11-complaint-detail",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "12-followup-sheet",
+    "viewport": {
+      "width": 430,
+      "height": 932
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "11-complaint-detail-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  }
+]

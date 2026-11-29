@@ -1,0 +1,9 @@
+{
+  "fileKey": "e7EEYLU4Z3V6CxIwEXPoXw",
+  "requestedVersion": "2426561221763865012",
+  "page": "2:2",
+  "historicalAccess": "unavailable",
+  "error": "FIGMA_ACCESS_TOKEN not configured",
+  "referencePolicy": "Live MCP exports must be labeled live, historical RC1.1 parity unverified",
+  "scope": "Platform Console UI-PL-01..22 only"
+}

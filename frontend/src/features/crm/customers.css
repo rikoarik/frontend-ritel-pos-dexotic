@@ -1,0 +1,338 @@
+/* CRM Customer Management parity styles (semantic --rp-* & --rp-motion-* tokens only) */
+
+.crm-subtabs {
+  gap: 8px 20px;
+  justify-content: flex-start;
+}
+
+.crm-subtabs .feature-text-link {
+  padding: 8px 4px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.crm-kpi-grid .feature-metric {
+  box-shadow: var(--rp-shadow-subtle);
+}
+
+.crm-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--feature-muted);
+}
+
+.crm-metric-label svg {
+  flex: none;
+  color: var(--rp-accent);
+}
+
+.crm-notice-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.crm-notice-body svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--rp-info);
+}
+
+.crm-notice-body p {
+  margin-top: 2px;
+}
+
+.crm-segment-table th:last-child,
+.crm-segment-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.crm-queue-record {
+  border: 1px solid var(--feature-border);
+  background: var(--rp-canvas);
+}
+
+.crm-walkin-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--feature-border);
+  border-radius: 10px;
+  background: var(--feature-well);
+  font-size: 13px;
+}
+
+.crm-walkin-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--rp-text-secondary);
+}
+
+.crm-walkin-copy svg {
+  flex: none;
+  color: var(--feature-muted);
+}
+
+.crm-card-name {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--feature-ink);
+}
+
+.crm-card-sub {
+  color: var(--feature-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.crm-card-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+}
+
+.crm-directory-queue-label-mobile {
+  display: none;
+}
+
+.crm-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--feature-border);
+}
+
+.crm-profile-hero-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 16px;
+}
+
+.crm-profile-actions {
+  justify-content: flex-end;
+}
+
+.crm-dialog {
+  padding: 0;
+  overflow: auto;
+  box-shadow: var(--rp-shadow-menu);
+}
+
+.crm-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--feature-border);
+}
+
+.crm-dialog-head h2 {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.crm-dialog-body {
+  padding: 16px 20px 20px;
+  max-width: none;
+}
+
+.crm-dialog-readonly {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.crm-dialog-readonly output {
+  display: block;
+  min-height: 38px;
+  height: auto;
+  overflow-wrap: anywhere;
+  background: var(--feature-well);
+  font-weight: 400;
+}
+
+.crm-dialog-actions {
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--feature-border);
+}
+
+.crm-required-label::after {
+  content: ' *';
+  color: var(--rp-danger);
+}
+
+.crm-profile-feedback {
+  font-size: 12px;
+  color: var(--rp-success);
+  font-weight: 550;
+}
+
+@media (max-width: 620px) {
+  .crm-directory-page .feature-page {
+    gap: 10px;
+  }
+
+  .crm-directory-page .feature-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .crm-directory-page .feature-heading > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .crm-directory-page .feature-heading h1 {
+    font-size: 16px;
+  }
+
+  .crm-directory-page .feature-heading p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .crm-directory-page .feature-heading .feature-actions {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+
+  .crm-directory-page .feature-heading .feature-actions > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  .crm-directory-queue-label {
+    display: none;
+  }
+
+  .crm-directory-queue-label-mobile {
+    display: inline;
+  }
+
+  .crm-directory-page .crm-subtabs {
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .crm-directory-page .crm-subtabs .feature-tabs {
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .crm-directory-page .crm-subtabs .feature-tabs button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 2px;
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+
+  .crm-directory-page .crm-subtabs .feature-text-link {
+    flex: 0 0 auto;
+    min-height: 44px;
+    max-width: 85px;
+    padding-inline: 2px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .crm-directory-toolbar {
+    gap: 6px;
+  }
+
+  .crm-directory-toolbar .feature-search {
+    width: 100%;
+  }
+
+  .crm-directory-toolbar .feature-button,
+  .crm-directory-toolbar .rp-select-trigger {
+    min-height: 44px;
+  }
+
+  .crm-directory-page .crm-card-item {
+    gap: 5px;
+    padding: 12px 14px;
+  }
+
+  .crm-directory-page .crm-card-actions {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .crm-directory-page .crm-card-actions .feature-button {
+    min-height: 44px;
+  }
+
+  .crm-subtabs {
+    gap: 6px 14px;
+  }
+
+  .crm-subtabs .feature-text-link {
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+
+  .crm-profile-hero {
+    padding: 14px;
+  }
+
+  .crm-profile-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .crm-profile-actions > button:last-of-type,
+  .crm-profile-feedback {
+    grid-column: 1 / -1;
+  }
+
+  .crm-profile-actions .feature-button,
+  .crm-profile-actions .rp-button {
+    width: 100%;
+  }
+
+  .crm-card-actions .feature-button {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+
+  .crm-dialog-head {
+    padding: 14px 16px;
+  }
+
+  .crm-dialog-body {
+    padding: 14px 16px 16px;
+  }
+
+  .crm-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

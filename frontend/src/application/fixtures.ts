@@ -1,0 +1,10 @@
+// Stable fixture import surface. Each seed is defined once in its owning domain.
+export { primaryStore, secondaryStore, organizations, stores, fixtureAccounts } from './fixtures/identity'
+export { platformData } from './fixtures/platform'
+export { getAdminSeed } from './fixtures/admin'
+export { emptyCrmData, crmSeed } from './fixtures/crm'
+export { retailProductsSeed, productCategoriesSeed } from './fixtures/catalog'
+export { onlineOrdersSeed } from './fixtures/orders'
+export { activePosShiftSeed, closedPosShiftsSeed, posSalesSeed, posHoldDraftsSeed, posReturnsSeed } from './fixtures/pos'
+export { stockLedgerSeed, stocktakesSeed, damagedStockSeed } from './fixtures/inventory'
+export { supplierSeed, receivingSeed, supplierRejectionsSeed } from './fixtures/suppliers'

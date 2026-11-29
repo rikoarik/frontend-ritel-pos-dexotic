@@ -1,0 +1,262 @@
+[
+  {
+    "path": "frontend/src/features/admin/ReviewDialog.tsx",
+    "sha256": "8c14dea25a6c86baf4ae7d42333038a4ebdf19ddee0681ece080de1f992231bc"
+  },
+  {
+    "path": "frontend/src/features/admin/Team.tsx",
+    "sha256": "c0b9661d12ef22254466fb88407740ceacf7ba9fd91c36ac2a984ca340ebe2ed"
+  },
+  {
+    "path": "frontend/src/features/admin/Dashboard.tsx",
+    "sha256": "a1b76cc631e6497ffd8950eebe3081ef8b4f8993a57779c814a7ec152c6be664"
+  },
+  {
+    "path": "frontend/src/features/admin/ActivityHistory.tsx",
+    "sha256": "779f02883b4490307b10b3ecdbc1c5ace85e1bbabf0ddc3a3b0b567ea5b08448"
+  },
+  {
+    "path": "frontend/src/features/admin/Account.tsx",
+    "sha256": "369efc76d36a6ac6ce190424466a920d39b3e105fc05de32933929e5b7010f16"
+  },
+  {
+    "path": "frontend/src/features/admin/Approvals.tsx",
+    "sha256": "f2e7cabfb99d3659e64b2ae35f0565c155e58526bdf23f60dfe90dfec9a24c83"
+  },
+  {
+    "path": "frontend/src/features/admin/RoleMatrix.tsx",
+    "sha256": "f2522d951a8e0167353129e45cc90d55633ce00dad63ab5d0de2d925afd812ee"
+  },
+  {
+    "path": "frontend/src/features/admin/StoreProfile.tsx",
+    "sha256": "101b0b1abcca5f8e4e8ca68e86c5084ec84c1bbb3e8ee5cdfd40d9bdc5a1ffc5"
+  },
+  {
+    "path": "frontend/src/features/admin/Notifications.tsx",
+    "sha256": "5028833fa1cedfe6a23cecca52f68cf3ddbb98354ba08fde50ecafafb5a12be8"
+  },
+  {
+    "path": "frontend/src/features/admin/settingsLayout.tsx",
+    "sha256": "78983f5cd6932aa452e587b22d73f689c11d6115f2b112cff78025e93ff01a35"
+  },
+  {
+    "path": "frontend/src/features/admin/Organization.tsx",
+    "sha256": "cfe8153ddf7fd9b4e09ee2316786965570c24938046b6d95dc6a3534be26c44f"
+  },
+  {
+    "path": "frontend/src/features/crm/CustomerProfile.tsx",
+    "sha256": "dc977049d5d3f89c4973da72f9d8eb50f083930a6830ac5697da4847d9ee4621"
+  },
+  {
+    "path": "frontend/src/features/crm/Members.tsx",
+    "sha256": "a6213e9df1cdd62ffc484215f4d1bc019acda4f3e01fe27f6e9b245208ae06d8"
+  },
+  {
+    "path": "frontend/src/features/crm/presentation.tsx",
+    "sha256": "18286a900bf709c3876cf31a016f27b5e673fed229a39544ecebacb3ba1b0d84"
+  },
+  {
+    "path": "frontend/src/features/crm/Directory.tsx",
+    "sha256": "176c820293be6939cfa4044d499741e3db9ec6b4a3f7ec210af4c6192483ea66"
+  },
+  {
+    "path": "frontend/src/features/crm/Complaints.tsx",
+    "sha256": "e0c26de61ab2f042a52f5ad4a32a5b9a5ad9814538a9523f50c52e70c7b40684"
+  },
+  {
+    "path": "frontend/src/features/pos/SaleSuccessScreen.tsx",
+    "sha256": "fea99e1e3ce617ae309217dc6dc2bcc60ea0ab9e95e30675aab7e070fd38f04e"
+  },
+  {
+    "path": "frontend/src/features/pos/PosHistoryScreen.tsx",
+    "sha256": "00e97696ec02e867e6f15f97110fc16ea3d95ffaf90b2d9ff6df7e09c2a9dfe6"
+  },
+  {
+    "path": "frontend/src/features/pos/PosShiftTopBar.tsx",
+    "sha256": "68794a58f7398559029c50414cd8488cd488491def05e3fb8ec3f180ab7c906c"
+  },
+  {
+    "path": "frontend/src/features/pos/ClosedShiftDetailScreen.tsx",
+    "sha256": "aba0c8c0f99441ebeb0734addf89e4e73bd74e57fe9e1f1c6280d767d96a336b"
+  },
+  {
+    "path": "frontend/src/features/pos/PickupSettlementScreen.tsx",
+    "sha256": "16047ef646e09f052802c24651ecca1082b0710844c45bccd3c833bea62b3a60"
+  },
+  {
+    "path": "frontend/src/features/pos/CustomerLookupDrawer.tsx",
+    "sha256": "62396e84ed401aef480b5b69df2cdd907377f93826a8821639e78c6253d37bca"
+  },
+  {
+    "path": "frontend/src/features/pos/usePosTerminal.ts",
+    "sha256": "9d877815ed7709727d35d4918be38d7e4304e8292dfd3418dfee90ce87c94af8"
+  },
+  {
+    "path": "frontend/src/features/pos/PosCart.tsx",
+    "sha256": "d7e2084b0fd0ec87d8434d2af166cd781d6c54f58be7483fe170b11bcabeec16"
+  },
+  {
+    "path": "frontend/src/features/pos/CashPaymentDialog.tsx",
+    "sha256": "c17f487c1edd49f9a27e3c16ed5f4ec17671fcb4000f28083c1ccaca13634f29"
+  },
+  {
+    "path": "frontend/src/features/pos/presentation.tsx",
+    "sha256": "c649c8d01bd9f83a81ea999b889352380c1089decef8c81a8530e58e3b4857f1"
+  },
+  {
+    "path": "frontend/src/features/pos/ShiftSummaryScreen.tsx",
+    "sha256": "b869cf41ae1cd91b82f4f0738d02c2a8dc55089e359672cbcd499849ee764704"
+  },
+  {
+    "path": "frontend/src/features/pos/operational-feedback.test.tsx",
+    "sha256": "1169e78f94d66bf920125550a274060fba3bbb16d95a3fdd5b48600d78593d3f"
+  },
+  {
+    "path": "frontend/src/features/pos/ShiftOpenScreen.tsx",
+    "sha256": "5c1c3ed56960ff164ffff7cd42c2b88d124af2b86df60e0e20e2a5534fc68d22"
+  },
+  {
+    "path": "frontend/src/features/pos/PosTerminalScreen.tsx",
+    "sha256": "c694d3fdec12bcdd14a681c5c1f5d96b1f8c96ebaf2292db26ba9a4a13ccf433"
+  },
+  {
+    "path": "frontend/src/features/pos/HoldDraftsDrawer.tsx",
+    "sha256": "029591314fb5ee70f758c0ee0cea07573dd809ab510e7f5467f6c305183a16cf"
+  },
+  {
+    "path": "frontend/src/features/pos/ReceiptDetailScreen.tsx",
+    "sha256": "3f90fcd42c93c866d17deb5f8a9f261db9899feec6cea9eb9c4685329ee85a08"
+  },
+  {
+    "path": "frontend/src/features/pos/ReturnReviewScreen.tsx",
+    "sha256": "00ab88341ffd3a500809d2234770ac82fc93887f8b51d83dfe0c03442d03e593"
+  },
+  {
+    "path": "frontend/src/features/orders/CancelOrderDialog.tsx",
+    "sha256": "987e5bd87d584701bb1ca7949ad8bbbffcb0e1d7d0f1e6f3d51b218ae4b2e7bc"
+  },
+  {
+    "path": "frontend/src/features/orders/OrderDetail.tsx",
+    "sha256": "02552b14757c42e529833454bf03b61046c15f3f197a665ca865f37a389abc06"
+  },
+  {
+    "path": "frontend/src/features/orders/OrderPrepare.tsx",
+    "sha256": "813353fbb9ea66a236b41c2f82958db05123abb5f2c8c9cc9fd6cb4644af12fb"
+  },
+  {
+    "path": "frontend/src/features/orders/OrdersQueue.tsx",
+    "sha256": "35e53ccb4c6000f7b1b6e6da3623d66869980d74d3bad09d32c2356be9352b70"
+  },
+  {
+    "path": "frontend/src/features/orders/presentation.tsx",
+    "sha256": "5d12e02db599b5b6dd6b11473141ee8faa3d95e1e7dc6eab7bf729d4c310b962"
+  },
+  {
+    "path": "frontend/src/features/orders/EscalationDialog.tsx",
+    "sha256": "84a1ba1fec14001c9ad79159071d86bdc3a2bcdc7df9c41f7f5cd1e25ed42df1"
+  },
+  {
+    "path": "frontend/src/features/inventory/LowStockAlerts.tsx",
+    "sha256": "3996e911330fb673ad00d0be041d441a60282908ffc3867bdbce807ef0ff3cc0"
+  },
+  {
+    "path": "frontend/src/features/inventory/CreateProduct.tsx",
+    "sha256": "e0b1c7ee006cf27102cd7c84124ecfea8a52fd63d17ecc43cfc20ef8b09dbaf1"
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductDirectory.tsx",
+    "sha256": "3b7b5212cdb10ee653763230d1f3de044306af98650a8469453fc8e27633164a"
+  },
+  {
+    "path": "frontend/src/features/inventory/InventoryBalances.tsx",
+    "sha256": "ffca4405744cc5bddc6a7bd98dc9a08eafd45b36ae286dcdaf9fa32b2d05e642"
+  },
+  {
+    "path": "frontend/src/features/inventory/DamagedGoods.tsx",
+    "sha256": "e55b253505a442c6cd7e2700be81bdbe5dff985ed30c81786e283943ef408581"
+  },
+  {
+    "path": "frontend/src/features/inventory/GuardedAdjustmentDialog.tsx",
+    "sha256": "6a45214f26f842c0f4c16fdced3f12b792eb0367a8bbefd8a1ccd7c6dac351cb"
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductUnits.tsx",
+    "sha256": "aa5defafa2f279b48bfb26d03aa9184401c38c02c944399d337b5089af8b5374"
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductCategories.tsx",
+    "sha256": "66322d8693197d58a975ea1d55800c2af16de36c249f84b90721a59312cac51a"
+  },
+  {
+    "path": "frontend/src/features/inventory/InventoryNavigation.tsx",
+    "sha256": "386e4ff93e9464fe584168ee2d9966a76900995c70ae44aedbba5d76e4ac0148"
+  },
+  {
+    "path": "frontend/src/features/inventory/presentation.tsx",
+    "sha256": "07100d45e1803356815c2fa44704a3f4d268f61341b68963737dd59e39094b26"
+  },
+  {
+    "path": "frontend/src/features/inventory/CreateStocktakeDraft.tsx",
+    "sha256": "d53fbb8e9c9a63c088435d3670732a88bc7ff86437ca61323d0dabeb88b3cd40"
+  },
+  {
+    "path": "frontend/src/features/inventory/BalanceDetail.tsx",
+    "sha256": "444a69226b77ef4e00e765b34ccfe8ac39231723da9341134fca9f0a6155560c"
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductDetail.tsx",
+    "sha256": "266fc4b01c33f216c0c1bdd34e45aa3038bd7b8598891b08c279c56f0bf1b9c6"
+  },
+  {
+    "path": "frontend/src/features/inventory/StocktakesList.tsx",
+    "sha256": "420b96f014b234671974b00c9b438ca3e407c995361684f8e54f4f8bd67b214a"
+  },
+  {
+    "path": "frontend/src/features/inventory/StockLedgerView.tsx",
+    "sha256": "d9e80407725c953309dc133f065239db2371669591205eb1e1c6c491fc1f4179"
+  },
+  {
+    "path": "frontend/src/features/inventory/StocktakeDetail.tsx",
+    "sha256": "69dc8948bd086a0ecc6338fcfa97c55c113f0ea8fe703e0b3327496bfbabf478"
+  },
+  {
+    "path": "frontend/src/design/no-hardcode.test.ts",
+    "sha256": "4eafbd0f24eab9457274f9ade226c99406dcf905168b2a57fcf80928c374d28f"
+  },
+  {
+    "path": "frontend/src/design/motion.test.ts",
+    "sha256": "93a861f1e940f5660557f8b95a14ecf7248b0cf9e4659a55ba2fe8a00548478b"
+  },
+  {
+    "path": "frontend/src/design/styles.css",
+    "sha256": "553a0c9a5db8591f2a5d41809a3dae702b14fbcf4cd0099598bb49100b49ad70"
+  },
+  {
+    "path": "frontend/src/design/shells.tsx",
+    "sha256": "5ab39955b742bcff22332dce362463d152a6e6e2bd7c8ea181ea7710ba3b7a95"
+  },
+  {
+    "path": "frontend/src/design/components.tsx",
+    "sha256": "af10908d9d3df317d088f44e88897fc258fece028cb7dee89b8a575b31b6e3e6"
+  },
+  {
+    "path": "frontend/src/design/useModalFocus.ts",
+    "sha256": "dc1abf2bc40af50f7cf50c68f8c0fa6ec948d445be5fbf2ab702c7a2a3071e33"
+  },
+  {
+    "path": "frontend/src/design/index.ts",
+    "sha256": "aca395e9c3814ad1df353e5626222abbe2d3d814d5be5020beb793811c8e8da7"
+  },
+  {
+    "path": "frontend/src/design/navigation-motion.css",
+    "sha256": "b4be5d545b4bc076644b59960f427cb605a7c3bb31997486f87173368285b849"
+  },
+  {
+    "path": "frontend/src/design/motion.css",
+    "sha256": "a68b4717b8f0f55317cb247ace7be8cf35f47cb64ab065ec2efb903f052cc382"
+  },
+  {
+    "path": "frontend/src/design/shells.interaction.test.tsx",
+    "sha256": "324237e4a6a12cb4d2fac50d168f0194e1952b13d5ae4be97268dff880e51c55"
+  }
+]

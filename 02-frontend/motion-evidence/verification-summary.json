@@ -1,0 +1,38 @@
+{
+  "unit": {
+    "files": 14,
+    "passed": 99
+  },
+  "typecheck": "pass",
+  "lint": "pass",
+  "mockPreviewBuild": "pass",
+  "defaultBuildGuard": "rejected as required",
+  "doctor": {
+    "pass": 17,
+    "warn": 0,
+    "fail": 0,
+    "info": 12
+  },
+  "settledSamples": 39,
+  "pixelIdentical": 35,
+  "reviewedDifferences": 4,
+  "recordings": 6,
+  "viewports": {
+    "desktop": [
+      1440,
+      900
+    ],
+    "tablet": [
+      820,
+      900
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "e2e": {
+    "passed": 39,
+    "seconds": 17.2
+  }
+}

@@ -1,0 +1,58 @@
+
+> ritel-pos-frontend@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:9728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 39 tests using 4 workers
+
+(node:9729) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9731) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [chromium] › tests/e2e/admin.spec.ts:12:1 › admin distinguishes paid sales, unpaid orders, and draft store scope (950ms)
+  ✓   1 [chromium] › tests/e2e/inventory.spec.ts:12:1 › product directory, duplicate SKU guard, detail edit, categories, and units policy gates (1.5s)
+  ✓   4 [chromium] › tests/e2e/motion-playback.spec.ts:4:3 › custom overlay has real bounded playback and live preference support (no-preference) (1.5s)
+  ✓   5 [chromium] › tests/e2e/admin.spec.ts:23:1 › mobile team review keeps invitations and active-shift revocation guarded (965ms)
+  ✓   2 [chromium] › tests/e2e/crm.spec.ts:10:1 › CRM search, linked order totals, and scoped profile edits (2.1s)
+  ✓   6 [chromium] › tests/e2e/inventory.spec.ts:47:1 › inventory balances, guarded adjustment dialog, stocktake conflict review, and low-stock handoff (987ms)
+  ✓   7 [chromium] › tests/e2e/motion-playback.spec.ts:4:3 › custom overlay has real bounded playback and live preference support (reduce) (1.2s)
+  ✓   8 [chromium] › tests/e2e/admin.spec.ts:48:1 › admin can review scoped stock impact while posting and publication remain inactive (1.1s)
+  ✓   9 [chromium] › tests/e2e/crm.spec.ts:33:1 › CRM retains complaint privacy and adds an internal note without changing status (1.1s)
+  ✓  11 [chromium] › tests/e2e/motion-playback.spec.ts:43:1 › mobile cart preserves scroll and restores its current trigger across repeated activations (1.2s)
+  ✓  12 [chromium] › tests/e2e/admin.spec.ts:61:1 › denies cross-tenant workspace access while allowing own store overview (1.2s)
+  ✓  10 [chromium] › tests/e2e/navigation-motion.spec.ts:4:3 › navigation overlays preserve keyboard ownership (no-preference) (1.8s)
+  ✓  13 [chromium] › tests/e2e/crm.spec.ts:46:1 › CRM mobile stays in bounds and leaves member decisions locked (1.1s)
+  ✓  17 [chromium] › tests/e2e/crm.spec.ts:58:1 › CRM cannot use a guessed route into an ungranted store (330ms)
+  ✓  14 [chromium] › tests/e2e/motion-playback.spec.ts:66:1 › coarse-pointer mobile controls accept rapid taps and keep drawer touch dismissal usable (1.5s)
+  ✓  16 [chromium] › tests/e2e/navigation-motion.spec.ts:4:3 › navigation overlays preserve keyboard ownership (reduce) (1.2s)
+  ✓  18 [chromium] › tests/e2e/crm.spec.ts:64:1 › CRM redacts unlinked support chats and locks member revocation and pricing (1.2s)
+  ✓  15 [chromium] › tests/e2e/admin.spec.ts:73:1 › notifications, held return review, and settings sub-nav keep sidebar Pengaturan active (1.7s)
+  ✓  20 [chromium] › tests/e2e/orders.spec.ts:10:1 › Orders queue filters by pickup code, resets, and enforces unpaid integrity banner (740ms)
+  ✓  21 [chromium] › tests/e2e/crm.spec.ts:82:1 › CRM complaints filter resets and distinguishes public vs internal follow-up badges (786ms)
+  ✓  19 [chromium] › tests/e2e/operational-motion.spec.ts:11:3 › rapid POS actions and error recovery remain immediate with motion=no-preference (1.5s)
+  ✓  22 [chromium] › tests/e2e/admin.spec.ts:108:1 › mobile 390x844 drawer navigation reaches Approvals without horizontal overflow (1.7s)
+  ✓  23 [chromium] › tests/e2e/orders.spec.ts:24:1 › Orders preparation enforces shortage guard on ORD-2026-0213 and transitions to READY (1.4s)
+  ✓  25 [chromium] › tests/e2e/operational-motion.spec.ts:11:3 › rapid POS actions and error recovery remain immediate with motion=reduce (1.2s)
+  ✓  24 [chromium] › tests/e2e/crm.spec.ts:103:1 › CRM mobile layout fits across Directory, Customer Detail, EditProfile close button, and Complaint Detail (1.7s)
+  ✓  26 [chromium] › tests/e2e/admin.spec.ts:123:1 › notifications deep-link, approvals search/snapshot, and activity period filter work end to end (1.5s)
+  ✓  27 [chromium] › tests/e2e/orders.spec.ts:46:1 › Orders NEW cancellation dialog releases reservation once and EXPIRED locks policy switch (1.5s)
+  ✓  28 [chromium] › tests/e2e/operational-motion.spec.ts:43:1 › opening READY confirmation never changes order truth before adapter confirmation (1.6s)
+  ✓  29 [chromium] › tests/e2e/crm.spec.ts:130:1 › CRM behavioral segment jump, order status filter, transcript reader, member checks, and complaint channel filter (1.7s)
+  ✓  31 [chromium] › tests/e2e/orders.spec.ts:63:1 › Orders mobile layout stays within 390px viewport bounds (1.2s)
+  ✓  30 [chromium] › tests/e2e/platform.spec.ts:10:1 › desktop platform flow covers overview, organizations, stores, access, audit, and account menu (1.7s)
+  ✓  32 [chromium] › tests/e2e/operational-motion.spec.ts:61:1 › customer drawer traps focus and restores its invoker without changing cart state (1.1s)
+  ✓  33 [chromium] › tests/e2e/pos.spec.ts:12:1 › cashier completes barcode direct sale with member lookup and safe archive reprint (1.8s)
+  ✓  34 [chromium] › tests/e2e/platform.spec.ts:69:1 › mobile platform shell keeps drawer, bottom dock, and core views free of horizontal overflow (1.6s)
+  ✓  36 [chromium] › tests/e2e/platform.spec.ts:96:1 › non-platform roles are denied access to /platform/organizations without tenant data leakage (290ms)
+  ✓  35 [chromium] › tests/e2e/pos.spec.ts:41:1 › cashier resolves hold draft stock conflict and recovers from simulated network drop (1.7s)
+  ✓  37 [chromium] › tests/e2e/platform.spec.ts:113:1 › desktop platform flow covers features, AI config/usage, support reply, health incident, announcements, security, and global settings (1.8s)
+  ✓  38 [chromium] › tests/e2e/pos.spec.ts:66:1 › cashier settles pickup AMB-4821 and respects policy locks on return and shift close (1.5s)
+  ✓  39 [chromium] › tests/e2e/pos.spec.ts:94:1 › mobile 390x844 POS terminal has no horizontal overflow and opens cart drawer (1.1s)
+
+  39 passed (17.2s)

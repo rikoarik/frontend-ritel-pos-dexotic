@@ -1,0 +1,136 @@
+{
+  "source": "live Figma Desktop Bridge exportAsync from file e7EEYLU4Z3V6CxIwEXPoXw, page 2:3; NOT historical RC 1.1 version",
+  "historicalVersion": "2426561221763865012 (not accessible via REST: no valid FIGMA_ACCESS_TOKEN)",
+  "exports": [
+    {
+      "file": "ui-ad-01-desktop.png",
+      "nodeId": "5:7504",
+      "bytes": 179091
+    },
+    {
+      "file": "ui-ad-01-store-switcher.png",
+      "nodeId": "5:7781",
+      "bytes": 198527
+    },
+    {
+      "file": "ui-ad-01-overlays.png",
+      "nodeId": "6:18763",
+      "bytes": 274073
+    },
+    {
+      "file": "ui-ad-02-notifications.png",
+      "nodeId": "5:8076",
+      "bytes": 156389
+    },
+    {
+      "file": "ui-ad-09-store.png",
+      "nodeId": "5:8316",
+      "bytes": 127870
+    },
+    {
+      "file": "ui-ad-09-organization.png",
+      "nodeId": "5:8520",
+      "bytes": 126502
+    },
+    {
+      "file": "ui-ad-09-unpublish-dialog.png",
+      "nodeId": "5:8727",
+      "bytes": 154786
+    },
+    {
+      "file": "ui-ad-03-team.png",
+      "nodeId": "5:8954",
+      "bytes": 132452
+    },
+    {
+      "file": "ui-ad-04-invite.png",
+      "nodeId": "5:9196",
+      "bytes": 158551
+    },
+    {
+      "file": "ui-ad-05-staff-drawer.png",
+      "nodeId": "5:9479",
+      "bytes": 159555
+    },
+    {
+      "file": "ui-ad-06-roles.png",
+      "nodeId": "5:9769",
+      "bytes": 113289
+    },
+    {
+      "file": "ui-ad-07-approvals.png",
+      "nodeId": "5:10019",
+      "bytes": 134318
+    },
+    {
+      "file": "ui-ad-08-approval-detail.png",
+      "nodeId": "5:10244",
+      "bytes": 134755
+    },
+    {
+      "file": "ui-ad-11-activity.png",
+      "nodeId": "5:10425",
+      "bytes": 126630
+    },
+    {
+      "file": "ui-ad-10-account.png",
+      "nodeId": "5:10649",
+      "bytes": 106569
+    },
+    {
+      "file": "ui-ad-01-mobile.png",
+      "nodeId": "5:10838",
+      "bytes": 53000
+    },
+    {
+      "file": "ui-ad-07-mobile.png",
+      "nodeId": "5:10913",
+      "bytes": 62362
+    },
+    {
+      "file": "ui-ad-08-mobile.png",
+      "nodeId": "5:11001",
+      "bytes": 52978
+    },
+    {
+      "file": "ui-ad-09-mobile.png",
+      "nodeId": "5:11043",
+      "bytes": 50696
+    },
+    {
+      "file": "ui-ad-03-mobile.png",
+      "nodeId": "5:11106",
+      "bytes": 49593
+    },
+    {
+      "file": "ui-ad-01-rail.png",
+      "nodeId": "6:19541",
+      "bytes": 139123
+    },
+    {
+      "file": "ui-ad-07-tablet.png",
+      "nodeId": "6:19655",
+      "bytes": 50286
+    },
+    {
+      "file": "ui-ad-09-tablet.png",
+      "nodeId": "6:19733",
+      "bytes": 38496
+    },
+    {
+      "file": "ui-ad-01-mobile-drawer.png",
+      "nodeId": "6:19756",
+      "bytes": 41564
+    },
+    {
+      "file": "ui-ad-08-mobile-small.png",
+      "nodeId": "6:19832",
+      "bytes": 48903
+    },
+    {
+      "file": "ui-ad-04-mobile-sheet.png",
+      "nodeId": "6:19847",
+      "bytes": 24907
+    }
+  ]
+}

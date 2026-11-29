@@ -1,0 +1,429 @@
+/* CRM Customer Relations & Interaction parity styles (semantic --rp-* & --rp-motion-* tokens only) */
+
+.crm-transactions-panel .feature-panel-head {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.crm-transactions-panel .feature-tabs {
+  border-bottom: 0;
+  gap: 6px;
+}
+
+.crm-transactions-panel .feature-tabs button {
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-radius);
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 12px;
+  background: var(--rp-surface);
+  color: var(--rp-text-secondary);
+}
+
+.crm-transactions-panel .feature-tabs button[aria-pressed='true'] {
+  border-color: var(--rp-accent);
+  background: var(--rp-accent-soft);
+  color: var(--rp-accent);
+}
+
+.crm-order-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.crm-order-summary {
+  color: var(--rp-text-secondary);
+}
+
+.crm-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.crm-panel-note {
+  margin-top: 2px;
+}
+
+/* UI-CR-04 Customer Activity Timeline */
+.crm-timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.crm-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.crm-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.crm-timeline-track {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.crm-timeline-item:not(:last-child) .crm-timeline-track::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--rp-border);
+}
+
+.crm-timeline-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--rp-border-control);
+}
+
+.crm-timeline-dot--success {
+  background: var(--rp-success);
+}
+
+.crm-timeline-dot--warning {
+  background: var(--rp-warning);
+}
+
+.crm-timeline-dot--info {
+  background: var(--rp-info);
+}
+
+.crm-timeline-content {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.crm-timeline-content strong {
+  font-weight: 600;
+}
+
+.crm-timeline-content p {
+  color: var(--rp-text-secondary);
+  font-size: 12px;
+}
+
+/* UI-CR-05 Split Chat Conversations */
+.crm-chat-split {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.crm-chat-sessions .feature-table-wrap {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.crm-chat-sessions .feature-table,
+.crm-chat-sessions .feature-table tbody {
+  display: grid;
+  gap: 10px;
+}
+
+.crm-chat-sessions .feature-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.crm-chat-sessions .feature-table tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'session access'
+    'excerpt excerpt'
+    'action action';
+  gap: 8px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--rp-border);
+  border-radius: 10px;
+  background: var(--rp-surface);
+  transition: var(--rp-motion-state-transition);
+}
+
+.crm-chat-sessions .feature-table tr:has([data-active='true']) {
+  border-color: var(--rp-accent);
+  background: var(--rp-accent-tint);
+}
+
+.crm-chat-sessions .feature-table tr:has([data-masked='true']) {
+  background: var(--rp-canvas);
+}
+
+.crm-chat-sessions .feature-table td {
+  border: 0;
+  padding: 0;
+  display: block;
+}
+
+.crm-chat-sessions .feature-table td::before {
+  content: none;
+}
+
+.crm-chat-sessions .feature-table td:nth-child(1) {
+  grid-area: session;
+}
+
+.crm-chat-sessions .feature-table td:nth-child(2) {
+  grid-area: access;
+  justify-self: end;
+}
+
+.crm-chat-sessions .feature-table td:nth-child(3) {
+  grid-area: excerpt;
+  color: var(--rp-text-secondary);
+  font-size: 13px;
+}
+
+.crm-chat-sessions .feature-table td:nth-child(4) {
+  grid-area: action;
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.crm-session-id {
+  display: grid;
+  gap: 2px;
+}
+
+.crm-chat-bubbles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.crm-chat-bubble {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rp-border);
+  background: var(--rp-surface-muted);
+}
+
+.crm-chat-bubble--staff {
+  background: var(--rp-accent-tint);
+  border-color: var(--rp-notice-info-border);
+}
+
+.crm-chat-bubble-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.crm-chat-bubble-head strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.crm-chat-bubble p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.crm-transcript-placeholder {
+  color: var(--rp-muted);
+  font-size: 13px;
+  padding: 16px 12px;
+  border: 1px dashed var(--rp-border);
+  border-radius: 10px;
+  background: var(--rp-canvas);
+  text-align: center;
+}
+
+.crm-service-note {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--rp-border);
+  border-radius: 9px;
+  background: var(--rp-canvas);
+}
+
+.crm-service-note p {
+  font-size: 13px;
+}
+
+/* UI-CR-10 Complaints Directory */
+.crm-complaints-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.crm-channel-select {
+  min-width: 164px;
+  margin-inline-start: auto;
+}
+
+/* UI-CR-11 Complaint Detail Timeline Cards */
+.crm-note-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.crm-note-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--rp-border);
+  border-radius: 10px;
+  background: var(--rp-canvas);
+}
+
+.crm-note-card--internal {
+  background: var(--rp-warning-soft);
+  border-color: var(--rp-notice-warning-border);
+}
+
+.crm-note-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.crm-note-body {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* UI-CR-11 / UI-CR-12 Follow-up Composer & Mobile Bottom Sheet */
+.crm-followup-slot {
+  min-width: 0;
+}
+
+.crm-sheet-backdrop,
+.crm-sheet-handle,
+.crm-mobile-followup-bar {
+  display: none;
+}
+
+.crm-followup-actions {
+  justify-content: flex-end;
+}
+
+@keyframes crm-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rp-motion-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .crm-chat-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crm-channel-select {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .crm-transactions-panel .feature-panel-head {
+    align-items: flex-start;
+  }
+
+  .crm-channel-select {
+    width: 100%;
+  }
+
+  .crm-complaint-detail-page {
+    padding-bottom: 68px;
+  }
+
+  .crm-mobile-followup-bar {
+    position: fixed;
+    inset: auto 0 calc(62px + env(safe-area-inset-bottom, 0px)) 0;
+    z-index: 4;
+    display: flex;
+    padding: 10px 16px;
+    background: var(--rp-surface);
+    border-top: 1px solid var(--rp-border);
+    box-shadow: var(--rp-shadow-subtle);
+  }
+
+  .crm-mobile-followup-bar .rp-button {
+    width: 100%;
+  }
+
+  .crm-followup-slot:not(.crm-followup-slot--open) {
+    display: none;
+  }
+
+  .crm-followup-slot--open {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    align-items: end;
+  }
+
+  .crm-followup-slot--open .crm-sheet-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--rp-backdrop-dialog);
+  }
+
+  .crm-followup-slot--open .crm-followup-panel {
+    position: relative;
+    z-index: 1;
+    border-radius: 16px 16px 0 0;
+    max-height: 85dvh;
+    overflow-y: auto;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: var(--rp-shadow-menu);
+    animation: crm-sheet-enter var(--rp-motion-enter) var(--rp-motion-ease);
+  }
+
+  .crm-followup-slot--open .crm-sheet-handle {
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--rp-border-control);
+    margin: 0 auto 2px;
+  }
+
+  .crm-followup-slot--open .crm-followup-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "name": "03-team",
+    "viewport": "desktop",
+    "route": "settings/team",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite",
+    "viewport": "desktop",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "05-staff-drawer",
+    "viewport": "desktop",
+    "route": "settings/team",
+    "overlay": "staff",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "06-roles",
+    "viewport": "desktop",
+    "route": "settings/roles",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals",
+    "viewport": "desktop",
+    "route": "approvals",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname",
+    "viewport": "desktop",
+    "route": "approvals/OPN-2026-019",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "10-account",
+    "viewport": "desktop",
+    "route": "account",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "03-team-mobile",
+    "viewport": "mobile",
+    "route": "settings/team",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile",
+    "viewport": "mobile",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals-mobile",
+    "viewport": "mobile",
+    "route": "approvals",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname-mobile",
+    "viewport": "mobile",
+    "route": "approvals/OPN-2026-019",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals-tablet",
+    "viewport": "tablet",
+    "route": "approvals",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname-mobile-small",
+    "viewport": "small",
+    "route": "approvals/OPN-2026-019",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile-sheet",
+    "viewport": "sheet",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  }
+]

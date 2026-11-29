@@ -1,0 +1,167 @@
+# CRM & Membership Refinement Verification — 28 November 2026
+
+## FE-07 Supplier & Goods Receiving — 29 November 2026
+
+Review handoff: [`supplier-refinement-report.md`](supplier-refinement-report.md). Verified from `frontend/`: typecheck PASS; lint PASS (0 warnings); Vitest 22 files / 144 tests PASS; `mock-preview` build PASS (existing 705.12 kB main chunk warning); default `npx vite build` correctly rejected; Astryx Doctor PASS (17/0/0/12); default four-worker Playwright on the frozen build PASS (45/45, 18.3s). Visual capture on frozen `dist`: `SUPPLIER_BASE=http://127.0.0.1:4189 node 02-frontend/supplier-parity/capture.mjs` produced 35 captures across 1440×900, 1024×768, 768×1024, 390×844 and 360×800; no page errors, horizontal overflow, or unlabeled form controls with reduced motion enabled. Keyboard, role denial, mismatch, idempotency and policy-lock interactions are included in focused tests. Protected CRM baseline: 94/96 unchanged and 2 expected shared route/navigation integration changes, no unexpected mismatches. Capture DOM checks are not a complete WCAG audit or Figma parity certification.
+
+Role scope: Operations read supplier records and prepare receiving drafts; cost visibility follows the current inventory HPP mock flag. Master-data writes/posting are admin-only in this mock, while UX-13's action-level supplier grants remain unapproved and must be resolved before production. Post-posting returns remain policy-locked. Mock-only; see `04-integration/contract-handoff.md` for proposed API shapes and the `SJ-2026-041` mismatch.
+
+---
+
+Batch complete for CRM & Membership (`UI-CR-01`–`UI-CR-12` / UX-03); stopped for user review. [Refinement report](crm-refinement-report.md) · [handoff spec](../01-ui-ux/handoff-ux03.md) · [architecture](../ARCHITECTURE.md).
+
+Integrated audit verification from `frontend/`: `npm run typecheck` PASS (`0` errors); `npm run lint` PASS (`0` warnings); `npm test` PASS (**21 files, 140/140 tests**); `npm run build` (`vite build --mode mock-preview`) PASS (existing bundle-size warning); default `npx vite build` rejected by the required guard; `npx @astryxdesign/cli doctor --built dist` PASS (**17 pass, 0 warn, 0 fail, 12 info**); `npm run test:e2e -- --workers=1` PASS (**39/39 Playwright E2E, 53.2s**); protected unrelated baseline (`crm-parity/unrelated-scope-baseline.json`) **96/96 unchanged**. An earlier overlapping 4-worker run failed four tests (three stalled at login); its trace is not a clean final run and default-parallel stability is not asserted.
+
+Visual parity reproduction against `mock-preview`:
+- From `frontend/`: `npm run build` then `npm run preview -- --host 127.0.0.1 --port 4190 --strictPort --bypass-lock` in a separate process.
+- From repo root: `CRM_BASE=http://127.0.0.1:4190 node 02-frontend/crm-parity/capture.mjs after` — final integrated capture **22/22 states** across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `430×932`, `390×844`, `360×800` into `02-frontend/crm-parity/{customers,members,relations}/after/`, with `0` page errors/overflows (`after-capture-results.json`). Before PNGs are preserved. Additional customer 360/390px and relation desktop/tablet/mobile audit captures are present. Captures use reduced motion; dynamic/keyboard checks are in tests, not proven by screenshots.
+- Live Figma reference exports: `02-frontend/crm-parity/reference/` (**18/18** manifest PNGs at 1x, live Figma Desktop Bridge `e7EEYLU4Z3V6CxIwEXPoXw`, `provenance.json`). This is not verified historical RC 1.1. Matching viewport screenshots reveal remaining mobile vertical-density differences. Mock fixtures expose masked phone strings only, and five-profile pagination is not aggregate-account browsing; these need explicit product/contract decisions.
+
+---
+
+## Previous batch testing record (historical)
+
+# Admin & Management Gerai Refinement Verification — 28 November 2026
+
+Batch complete for Admin Gerai (`UI-AD-01`–`UI-AD-11` / UX-02); stopped for user review. [Refinement report](admin-refinement-report.md) · [handoff spec](../01-ui-ux/handoff-ux02.md) · [architecture](../ARCHITECTURE.md).
+
+Verified final results from `frontend/`: `npm run typecheck` PASS (`0` errors); `npm run lint` PASS (`0` warnings); `npm test` PASS (**18 files, 118/118 unit/integration tests**); `npm run build` (`vite build --mode mock-preview`) PASS; default `npx vite build` rejected; `npx @astryxdesign/cli doctor --built dist` PASS (**17 pass, 0 warn, 0 fail, 12 info**); `npm run test:e2e` PASS (**39/39 Playwright E2E in 17.7s**); protected unrelated baseline (`admin-unrelated-baseline.json`) **72/72 files, 0 diffs**.
+
+Visual parity reproduction against the dev server (`127.0.0.1:4187`):
+- `node 02-frontend/admin-parity/capture-after.mjs` — **41/41 states** across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `820×900`, `390×844`, `360×800` in `02-frontend/admin-parity/{shell,core,access}/after/` with `0` page errors, `0` horizontal overflows (`after-capture-results.json`).
+- Reference exports: `02-frontend/admin-parity/reference/` (26 UX-02 frames at 1x, live Figma Desktop Bridge, `provenance.json`).
+
+To re-run the capture, keep the dev server on `127.0.0.1:4187` and run `node 02-frontend/admin-parity/capture-after.mjs` from the repo root.
+
+---
+
+## Previous batch testing record (historical)
+
+# Platform Console Refinement Verification — 28 November 2026
+
+Batch complete for Platform Console (`UI-PL-01`–`UI-PL-22`); stopped for user review. [Refinement report](platform-refinement-report.md) · [handoff spec](../01-ui-ux/handoff-platform-refinement.md) · [architecture](../ARCHITECTURE.md).
+
+Verified final results from `frontend/`: `npm run typecheck` PASS (`0` errors); `npm run lint` PASS (`0` warnings); `npm test` PASS (**15 files, 100/100 unit/integration tests**); `npm run build` (`vite build --mode mock-preview`) PASS; default `npx vite build` rejected; `npx @astryxdesign/cli doctor --built dist` PASS (**17 pass, 0 warn, 0 fail, 12 info**); `npm run test:e2e` PASS (**39/39 Playwright E2E in 17.8s**); protected unrelated baseline (`platform-parity/unrelated-scope-baseline.json`) **65/65 files, 0 diffs**.
+
+Visual parity reproduction against built preview (`127.0.0.1:4176`):
+- `node tests/visual/platform-services.mjs after http://127.0.0.1:4176` (`21/21` services states: `0` errors, `0` overflows)
+- Shell + Core parity captures in `02-frontend/platform-parity/{after,core/after}/` (`35/35` states across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`: `0` errors, `0` overflows).
+
+---
+
+## Previous batch testing record (historical)
+
+# Interaction and motion verification — 28 November 2026
+
+Batch complete for implemented FE-00–FE-06 only; stop for review. [Consolidated report](interaction-motion-report.md) · [permanent design standard](../01-ui-ux/DESIGN.md) · [architecture](../ARCHITECTURE.md).
+
+Actual final results: typecheck/lint PASS; 14 files, 99/99 unit/integration tests PASS; 39/39 E2E PASS (17.2s); mock-preview build PASS; default-mode build correctly rejected; Astryx Doctor 17 pass, 0 warn, 0 fail, 12 info. Existing large-bundle warning remains. Doctor action analysis is informational because DOM listeners are detected.
+
+Dynamic browser tests verify running animations and bounded durations, live reduced-motion changes, keyboard/focus/inert/scroll restoration, rapid POS adds/quantity/removal, failed/uncertain payment recovery, authoritative order state and coarse touch controls. No fake latency or premature success is used. Skeletons reflect real Suspense only.
+
+To reproduce from frontend/ after build, use the existing full validation commands below, then start a separate preview and record:
+
+```sh
+node tests/visual/record-motion.mjs http://127.0.0.1:4176 ../02-frontend/motion-evidence
+node tests/visual/refactor-visual.mjs compare http://127.0.0.1:4176 ../02-frontend/motion-evidence/settled
+```
+
+The recorder preserves real WebM video; MP4 derivatives and six recordings (normal/reduced × desktop/tablet/mobile) are linked in the report. [Recording results](motion-evidence/recording-results.json) contain runtime/error/overflow checks. Recordings sample actual UI; they are not physical-device or measured-frame-rate certification.
+
+The strict screenshot comparison intentionally reports four pixel differences: 35 of 39 images are exact; three have tiny edge rasterization deltas and one shows intended hover feedback. [Reviewed bounds and classification](motion-evidence/settled/visual-review.json). Do not overwrite the before PNGs or suppress the equality-script failure. All dimensions remained stable, with no page errors or overflow. Known existing Figma differences and historical-version limitations remain documented.
+
+---
+
+## Previous batch testing record (historical)
+
+# Architecture refactoring verification — 28 November 2026
+
+The frontend through FE-06 was refactored; no new feature batch or backend was started. See [the consolidated report](architecture-refactoring-report.md) and [architecture standards](../ARCHITECTURE.md).
+
+Final checks: typecheck/lint PASS; 86/86 unit/integration tests across 11 files PASS; 29/29 E2E PASS; mock-preview build PASS; default-mode build correctly rejected; Astryx Doctor 18 pass, 0 warn, 0 fail, 11 info. Six architecture guards and eleven scope-isolation regression cases were added without modifying any original test file.
+
+Visual regression: 39/39 sampled states across 1440×900, 820×900 and 390×844 have zero changed RGBA pixels, zero page errors and zero overflow compared with the original FE-06 dist. [Results and PNG evidence](architecture-evidence/visual/compare-results.json). These comparisons preserve the existing frontend; known existing POS differences from live Figma and historical-version verification limits are recorded in the report.
+
+To repeat, run the standard commands below, start a preview server and, from frontend/, run:
+
+```sh
+node tests/visual/refactor-visual.mjs compare http://127.0.0.1:4173 ../02-frontend/architecture-evidence/visual
+```
+
+Preserve the original PNG baselines. The script fails for changed pixels/dimensions, page errors or overflow. Browser contexts reset state between cases. These are mock checks, not backend authorization, real-device UAT or approval.
+
+---
+
+## Previous FE-06 testing record (historical)
+
+# Pengujian Frontend Stage 02 — FE-00 s.d. FE-06 (Retail Operations)
+
+Baseline Figma RC 1.1 (`2426561221763865012`). Gunakan data sintetis dan build review `mock-preview`. G1 menunggu sign-off akhir designer dan FE lead. [Delivery gates](../delivery-gates.md)
+
+Dari direktori `frontend/`, jalankan pemeriksaan tipe, lint, unit/integration test (termasuk guard anti-hardcode & invarian lintas modul), build `mock-preview`, Astryx Doctor, dan Playwright E2E:
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npx vite build # harus gagal: "Only the mock-preview build is available in this stage."
+npx @astryxdesign/cli doctor --built dist
+npx playwright install chromium
+npm run test:e2e
+```
+
+Untuk review lokal, jalankan `npm run dev`. Halaman masuk staf tersedia di `/staff/login`. Kata sandi semua akun simulasi adalah `Ritel-Demo-2026`.
+
+| Akun simulasi | Area |
+|---|---|
+| `bagus@platform.test` | Platform (`UI-PL-01..UI-PL-22`) |
+| `ratna@harapan.test` | Admin Organisasi (`UI-AD-01..UI-AD-11`) + akses tinjau POS, Pesanan, dan Produk/Stok pada dua gerai Harapan |
+| `dewi@harapan.test` | CRM & Membership (`UI-CR-01..UI-CR-12`) pada Toko Harapan Pusat |
+| `andi@harapan.test` | Kasir POS (`UI-POS-01..UI-POS-13`, `/pos/pickup`) & detail pesanan pada Toko Harapan Pusat (HPP privat & inventori tersembunyi) |
+| `budi@harapan.test` | Petugas Pesanan & Stok (`UI-OR-01..UI-OR-08`, `UI-IN-01..UI-IN-14`) pada Toko Harapan Pusat (POS tersembunyi) |
+| `hendra@tani.test` | Admin tenant lain untuk uji isolasi lintas organisasi |
+
+## Kriteria Review FE-06 (Retail Operations)
+
+- **Invarian Lintas Modul (`src/application/mock.test.ts`):**
+  - Stok direservasi tidak dapat dijual dua kali (`GUL-PAS-1KG` fisik `2`, reservasi `2`, tersedia `0` -> ditolak `CONFLICT`).
+  - Pesanan belum lunas tidak dihitung sebagai penjualan lunas sampai pelunasan tunai di POS.
+  - Pelunasan pickup idempoten (`idempotencyKey`) dan menolak pesanan yang sudah `COMPLETED` (tanpa transaksi ganda).
+  - Penjualan langsung dan pelunasan pickup memperbarui saldo fisik/reservasi/tersedia dan menambahkan entri read-only pada `StockLedger`.
+  - Pembatalan pesanan `NEW` melepas reservasi tepat satu kali; pembatalan `COMPLETED` dan pasca-persiapan (`O-E`) diblokir.
+  - Perubahan harga produk hanya berlaku untuk transaksi berikutnya; harga historis pada struk tetap utuh.
+  - `privateHpp` dihapus dari respons `api.pos(...)`.
+- **Konflik Disabled RC 1.1 Terverifikasi di FE-06:**
+  - `UI-IN-11` (`OPN-2026-019`): `Setujui & Posting Stok` tetap `disabled` saat konflik versi (`TRX-081-042`) memblokir posting.
+  - `UI-IN-13` (Dialog Penyesuaian): `Ajukan Penyesuaian` tetap `disabled` saat guard batas reservasi (`GUL-PAS-1KG`) atau kebijakan `O-09` memblokir.
+  - `UI-POS-09/10` (`RET-2026-004`) & `UI-POS-12` (`Tutup Shift`): tetap `disabled` menunggu kebijakan `O-J`/`PD-11`.
+  - `UI-OR-08` (`ORD-2026-0209`): sakelar auto-release tetap `disabled` (`Usulan Kebijakan`).
+
+## Status Verifikasi Aktual — CRM Final Closure (28 Nov 2026 · mock-preview)
+
+- **Typecheck & Lint:** `npm run typecheck` (`0` error) dan `npm run lint` (`eslint . --max-warnings 0`, `0` error/`0` warning) **LULUS**.
+- **Build & Guard:** `npm run build` (`vite build --mode mock-preview`, `2521` modul; warning chunk besar yang sudah ada sebelumnya) **LULUS**; `npx vite build` (default) ditolak guard: `Error: Only the mock-preview build is available in this stage.`; `npx @astryxdesign/cli doctor --built dist` **LULUS** (`pass: 17, warn: 0, fail: 0, info: 12`).
+- **Unit & Integration (`npm test` · Vitest `5.1.2`):** **21 berkas, 141/141 kasus LULUS** (termasuk regresi pencarian kontak tersamarkan baru di `src/features/crm/customers.test.tsx` dan penguncian render ganda ringkasan+rincian di `src/features/crm/members.test.tsx`).
+- **Browser E2E (`npm run test:e2e` · Playwright, default 4 workers, build beku):** **39/39 LULUS (`17,8 dtk`)** — termasuk `crm.spec.ts` (8: privasi keluhan, catatan internal, mobile in-bounds dengan disclosure rincian pengajuan, keputusan anggota tetap terkunci, repeat-edit). Kegagalan 4-worker sebelumnya hanya terjadi saat file/build masih berubah bersamaan.
+- **Bukti Interaksi (`CRM_BASE=<preview> node 02-frontend/crm-parity/interaction/record.mjs`):** **10/10 LULUS** — lima alur CRM (filter direktori, navigasi profil, dialog edit, pembaca transkrip, sheet keluhan mobile) × preferensi gerak normal/`reduce`; video WebM + [`recording-results.json`](crm-parity/interaction/recording-results.json) di `02-frontend/crm-parity/interaction/`.
+- **Capture Visual:** `CRM_BASE=<preview> node 02-frontend/crm-parity/capture.mjs closure` — **22/22 state, 0 kegagalan** (`crm-parity/{customers,members,relations}/closure/`); mobile direktori & review anggota ditinjau terhadap perbandingan samping-ke-samping yang diberikan. Baseline terlindungi **96/96 berkas, 0 diff**.
+- **Batasan:** Perbandingan terhadap 18 ekspor live Figma Desktop Bridge; paritas historis RC 1.1 tidak terverifikasi dan paritas piksel tidak diklaim. Kontrak pencarian/paginasi di [`04-integration/contract-handoff.md`](../04-integration/contract-handoff.md) **usulan**, belum disetujui/diimplementasi.
+
+## Status Verifikasi Aktual (historis — FE-06 Retail Operations · 28 Nov 2026 · mock-preview)
+
+- **Typecheck & Lint:** `npm run typecheck` (`tsc --noEmit`, TypeScript `6.0.3`, `0` error) dan `npm run lint` (`eslint . --max-warnings 0`, `0` error/`0` warning) **LULUS**.
+- **Build & Guard:** `npm run build` (`vite build --mode mock-preview`, Vite `8.4.0`, `2405` modul) **LULUS**; `npx vite build` (default mode) diblokir oleh guard `Error: Only the mock-preview build is available in this stage.`; `npx @astryxdesign/cli doctor --built dist` **LULUS** (`pass: 18, warn: 0, fail: 0, info: 11`).
+- **Unit & Integration (`npm test` · Vitest `5.1.2`):** `9` berkas uji, **`69/69` kasus uji LULUS**:
+  - `src/application/mock.test.ts`: `11`
+  - `src/design/no-hardcode.test.ts`: `3`
+  - `src/App.test.tsx`: `8`
+  - `src/features/PlatformScreens.test.tsx`: `10`
+  - `src/features/AdminScreens.test.tsx`: `6`
+  - `src/features/CrmScreens.test.tsx`: `8`
+  - `src/features/PosScreens.test.tsx`: `7`
+  - `src/features/OrdersScreens.test.tsx`: `8`
+  - `src/features/InventoryScreens.test.tsx`: `8`
+- **Browser E2E (`npm run test:e2e` · Playwright):** `6` berkas uji, **`29/29` skenario LULUS** dalam `11,7 dtk` (`platform.spec.ts`: `4`, `admin.spec.ts`: `7`, `crm.spec.ts`: `8`, `pos.spec.ts`: `4`, `orders.spec.ts`: `4`, `inventory.spec.ts`: `2`).
+- **Visual QA Desktop, Tablet & Mobile:** Terverifikasi pada `http://127.0.0.1:4173` di desktop (`1440×900`), tablet (`820×900`), dan mobile (`390×844`) untuk `andi@harapan.test` (`/pos`, `/pos/pickup`) dan `budi@harapan.test` (`/orders`, `/inventory`) (`12/12` pemeriksaan FE-06: `0` console error, `0` horizontal overflow; screenshot diperiksa terhadap Figma RC 1.1).

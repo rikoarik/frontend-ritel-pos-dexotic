@@ -1,0 +1,95 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const workspace = '/workspace/harapan-pusat'
+
+async function signIn(page: Page, route: string, email: string) {
+  await page.goto(`${workspace}/${route}`)
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill('Ritel-Demo-2026')
+  await page.getByRole('button', { name: 'Masuk', exact: true }).click()
+}
+
+test('Operations can read suppliers and save receiving drafts while supplier writes and posting stay denied', async ({ page }) => {
+  await signIn(page, 'suppliers', 'budi@harapan.test')
+  await expect(page.getByRole('heading', { name: 'Direktori pemasok' })).toBeVisible()
+  await expect(page.getByText('CV Sumber Pangan')).toBeVisible()
+  await expect(page.getByText('UD Berkah Minyak')).toBeVisible()
+  await page.getByRole('link', { name: 'Penerimaan barang', exact: true }).click()
+  await page.getByRole('link', { name: 'Catat surat jalan' }).click()
+  await page.getByLabel('No. surat jalan').fill('SJ-2026-099')
+  const cancel = page.getByRole('button', { name: 'Batal' })
+  await cancel.click()
+  const unsaved = page.getByRole('dialog', { name: 'Draf belum disimpan' })
+  await expect(unsaved).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(unsaved).not.toBeVisible()
+  await expect(cancel).toBeFocused()
+  await page.getByLabel('Surat jalan', { exact: true }).fill('4')
+  await page.getByLabel('Diperiksa', { exact: true }).fill('4')
+  await page.getByLabel('Layak', { exact: true }).fill('3')
+  await page.getByLabel('Ditolak', { exact: true }).fill('0')
+  await expect(page.getByRole('button', { name: 'Simpan draf' })).toBeDisabled()
+  await page.getByLabel('Ditolak', { exact: true }).fill('1')
+  await expect(page.getByRole('button', { name: 'Simpan draf' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Simpan draf' }).click()
+  await expect(page.getByRole('button', { name: 'Konfirmasi & catat stok' })).toBeDisabled()
+  await expect(page.getByText('Nilai barang layak')).toBeVisible()
+})
+
+test('admin can post fixture receipt once and the return action remains policy locked', async ({ page }) => {
+  await signIn(page, 'receipts/SJ-2026-042', 'ratna@harapan.test')
+  await expect(page.getByText('Rp 669.800')).toBeVisible()
+  await page.getByRole('button', { name: 'Konfirmasi & catat stok' }).click()
+  await expect(page.getByRole('status')).toContainText('Penerimaan ini sudah tercatat. Saldo stok hanya berubah satu kali.')
+  await expect(page.getByText('Saldo fisik saat ini: 21 bungkus')).toBeVisible()
+  await expect(page.getByText('Saldo fisik saat ini: 17 pouch')).toBeVisible()
+  await page.getByRole('link', { name: 'Retur & penolakan', exact: true }).click()
+  await page.getByRole('link', { name: 'Tinjau penolakan & retur' }).click()
+  await expect(page.getByRole('button', { name: 'Ajukan retur pemasok' })).toBeDisabled()
+  await expect(page.getByText(/belum ditetapkan/)).toBeVisible()
+})
+
+test('cashier direct route does not reveal supplier records or costs', async ({ page }) => {
+  await signIn(page, 'suppliers/cv-sumber-pangan', 'andi@harapan.test')
+  await expect(page.getByRole('heading', { name: 'Akses dibatasi' })).toBeVisible()
+  await expect(page.getByText('Rp 15.800')).toHaveCount(0)
+})
+
+test('supplier deactivation dialog supports keyboard close and restores trigger focus', async ({ page }) => {
+  await signIn(page, 'suppliers/cv-sumber-pangan', 'ratna@harapan.test')
+  const trigger = page.getByRole('button', { name: 'Nonaktifkan pemasok' })
+  await trigger.click()
+  const dialog = page.getByRole('dialog', { name: 'Nonaktifkan CV Sumber Pangan?' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Ya, nonaktifkan' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+  await expect(trigger).toBeFocused()
+})
+
+test('supplier master form validates duplicates and protects an unsaved edit', async ({ page }) => {
+  await signIn(page, 'suppliers', 'ratna@harapan.test')
+  await page.getByRole('link', { name: 'Tambah pemasok' }).click()
+  await page.getByLabel('Nama pemasok').fill('CV Sumber Pangan')
+  await page.getByLabel('Nomor telepon').fill('081234567899')
+  await page.getByRole('button', { name: 'Simpan pemasok' }).click()
+  await expect(page.getByText('Pemasok dengan nama atau email tersebut sudah ada.')).toBeVisible()
+  await page.getByLabel('Nama pemasok').fill('Pemasok Uji')
+  const cancel = page.getByRole('button', { name: 'Batal' })
+  await cancel.click()
+  const unsaved = page.getByRole('dialog', { name: 'Perubahan belum disimpan' })
+  await expect(unsaved).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(unsaved).not.toBeVisible()
+  await expect(cancel).toBeFocused()
+})
+
+test('supplier pages retain labeled controls and settle without motion under reduced preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await signIn(page, 'receipts/new', 'budi@harapan.test')
+  await expect(page.getByRole('navigation', { name: 'Navigasi pemasok dan penerimaan' })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Pemasok' })).toBeVisible()
+  await expect(page.getByLabel('No. surat jalan')).toBeVisible()
+  const media = await page.evaluate(() => ({ reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth }))
+  expect(media).toEqual({ reduced: true, overflow: false })
+})

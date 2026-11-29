@@ -1,0 +1,1264 @@
+[
+  {
+    "path": "frontend/src/App.test.tsx",
+    "before": {
+      "lines": 108,
+      "bytes": 5244
+    },
+    "after": {
+      "lines": 108,
+      "bytes": 5244
+    }
+  },
+  {
+    "path": "frontend/src/App.tsx",
+    "before": {
+      "lines": 386,
+      "bytes": 17426
+    },
+    "after": {
+      "lines": 61,
+      "bytes": 2662
+    }
+  },
+  {
+    "path": "frontend/src/app/AuthPages.tsx",
+    "before": null,
+    "after": {
+      "lines": 120,
+      "bytes": 5002
+    }
+  },
+  {
+    "path": "frontend/src/app/WorkspacePages.tsx",
+    "before": null,
+    "after": {
+      "lines": 122,
+      "bytes": 5657
+    }
+  },
+  {
+    "path": "frontend/src/app/navigation.ts",
+    "before": null,
+    "after": {
+      "lines": 101,
+      "bytes": 5155
+    }
+  },
+  {
+    "path": "frontend/src/app/types.ts",
+    "before": null,
+    "after": {
+      "lines": 7,
+      "bytes": 169
+    }
+  },
+  {
+    "path": "frontend/src/application/access.ts",
+    "before": {
+      "lines": 52,
+      "bytes": 2493
+    },
+    "after": {
+      "lines": 52,
+      "bytes": 2493
+    }
+  },
+  {
+    "path": "frontend/src/application/application.css",
+    "before": {
+      "lines": 81,
+      "bytes": 1471
+    },
+    "after": {
+      "lines": 81,
+      "bytes": 1471
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/admin.ts",
+    "before": null,
+    "after": {
+      "lines": 32,
+      "bytes": 1096
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/api.ts",
+    "before": null,
+    "after": {
+      "lines": 85,
+      "bytes": 4019
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/crm.ts",
+    "before": null,
+    "after": {
+      "lines": 65,
+      "bytes": 1848
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/identity.ts",
+    "before": null,
+    "after": {
+      "lines": 49,
+      "bytes": 1005
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/platform.ts",
+    "before": null,
+    "after": {
+      "lines": 117,
+      "bytes": 3432
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts/retail.ts",
+    "before": null,
+    "after": {
+      "lines": 239,
+      "bytes": 5553
+    }
+  },
+  {
+    "path": "frontend/src/application/contracts.ts",
+    "before": {
+      "lines": 569,
+      "bytes": 16431
+    },
+    "after": {
+      "lines": 8,
+      "bytes": 1173
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/admin.ts",
+    "before": null,
+    "after": {
+      "lines": 91,
+      "bytes": 4542
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/catalog.ts",
+    "before": null,
+    "after": {
+      "lines": 28,
+      "bytes": 3236
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/crm.ts",
+    "before": null,
+    "after": {
+      "lines": 47,
+      "bytes": 3793
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/identity.ts",
+    "before": null,
+    "after": {
+      "lines": 44,
+      "bytes": 3281
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/inventory.ts",
+    "before": null,
+    "after": {
+      "lines": 149,
+      "bytes": 4751
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/orders.ts",
+    "before": null,
+    "after": {
+      "lines": 106,
+      "bytes": 4838
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/platform.ts",
+    "before": null,
+    "after": {
+      "lines": 170,
+      "bytes": 8428
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures/pos.ts",
+    "before": null,
+    "after": {
+      "lines": 137,
+      "bytes": 3879
+    }
+  },
+  {
+    "path": "frontend/src/application/fixtures.ts",
+    "before": {
+      "lines": 772,
+      "bytes": 35818
+    },
+    "after": {
+      "lines": 9,
+      "bytes": 686
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/context.ts",
+    "before": null,
+    "after": {
+      "lines": 146,
+      "bytes": 4565
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/helpers.ts",
+    "before": null,
+    "after": {
+      "lines": 18,
+      "bytes": 600
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/inventory.ts",
+    "before": null,
+    "after": {
+      "lines": 190,
+      "bytes": 7876
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/orders.ts",
+    "before": null,
+    "after": {
+      "lines": 149,
+      "bytes": 6052
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/pos.ts",
+    "before": null,
+    "after": {
+      "lines": 113,
+      "bytes": 3969
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/sales.ts",
+    "before": null,
+    "after": {
+      "lines": 226,
+      "bytes": 8734
+    }
+  },
+  {
+    "path": "frontend/src/application/mock/workspace.ts",
+    "before": null,
+    "after": {
+      "lines": 138,
+      "bytes": 5892
+    }
+  },
+  {
+    "path": "frontend/src/application/mock.test.ts",
+    "before": {
+      "lines": 228,
+      "bytes": 11978
+    },
+    "after": {
+      "lines": 228,
+      "bytes": 11978
+    }
+  },
+  {
+    "path": "frontend/src/application/mock.ts",
+    "before": {
+      "lines": 854,
+      "bytes": 34315
+    },
+    "after": {
+      "lines": 18,
+      "bytes": 614
+    }
+  },
+  {
+    "path": "frontend/src/application/scope-isolation.test.ts",
+    "before": null,
+    "after": {
+      "lines": 50,
+      "bytes": 3225
+    }
+  },
+  {
+    "path": "frontend/src/architecture/boundaries.test.ts",
+    "before": null,
+    "after": {
+      "lines": 85,
+      "bytes": 5136
+    }
+  },
+  {
+    "path": "frontend/src/copy/admin.ts",
+    "before": {
+      "lines": 238,
+      "bytes": 11389
+    },
+    "after": {
+      "lines": 238,
+      "bytes": 11389
+    }
+  },
+  {
+    "path": "frontend/src/copy/apiErrors.ts",
+    "before": null,
+    "after": {
+      "lines": 55,
+      "bytes": 3947
+    }
+  },
+  {
+    "path": "frontend/src/copy/common.ts",
+    "before": {
+      "lines": 130,
+      "bytes": 4442
+    },
+    "after": {
+      "lines": 130,
+      "bytes": 4442
+    }
+  },
+  {
+    "path": "frontend/src/copy/crm.ts",
+    "before": {
+      "lines": 212,
+      "bytes": 11016
+    },
+    "after": {
+      "lines": 212,
+      "bytes": 11016
+    }
+  },
+  {
+    "path": "frontend/src/copy/index.ts",
+    "before": {
+      "lines": 7,
+      "bytes": 262
+    },
+    "after": {
+      "lines": 7,
+      "bytes": 262
+    }
+  },
+  {
+    "path": "frontend/src/copy/inventory.ts",
+    "before": {
+      "lines": 296,
+      "bytes": 14663
+    },
+    "after": {
+      "lines": 296,
+      "bytes": 14663
+    }
+  },
+  {
+    "path": "frontend/src/copy/orders.ts",
+    "before": {
+      "lines": 200,
+      "bytes": 11109
+    },
+    "after": {
+      "lines": 200,
+      "bytes": 11109
+    }
+  },
+  {
+    "path": "frontend/src/copy/platform.ts",
+    "before": {
+      "lines": 441,
+      "bytes": 22320
+    },
+    "after": {
+      "lines": 441,
+      "bytes": 22320
+    }
+  },
+  {
+    "path": "frontend/src/copy/pos.ts",
+    "before": {
+      "lines": 303,
+      "bytes": 17098
+    },
+    "after": {
+      "lines": 303,
+      "bytes": 17098
+    }
+  },
+  {
+    "path": "frontend/src/design/components.tsx",
+    "before": {
+      "lines": 77,
+      "bytes": 2466
+    },
+    "after": {
+      "lines": 77,
+      "bytes": 2466
+    }
+  },
+  {
+    "path": "frontend/src/design/index.ts",
+    "before": {
+      "lines": 3,
+      "bytes": 183
+    },
+    "after": {
+      "lines": 3,
+      "bytes": 183
+    }
+  },
+  {
+    "path": "frontend/src/design/no-hardcode.test.ts",
+    "before": {
+      "lines": 130,
+      "bytes": 4839
+    },
+    "after": {
+      "lines": 130,
+      "bytes": 4839
+    }
+  },
+  {
+    "path": "frontend/src/design/shells.tsx",
+    "before": {
+      "lines": 284,
+      "bytes": 11605
+    },
+    "after": {
+      "lines": 284,
+      "bytes": 11605
+    }
+  },
+  {
+    "path": "frontend/src/design/styles.css",
+    "before": {
+      "lines": 305,
+      "bytes": 15744
+    },
+    "after": {
+      "lines": 305,
+      "bytes": 15744
+    }
+  },
+  {
+    "path": "frontend/src/features/AdminScreens.test.tsx",
+    "before": {
+      "lines": 303,
+      "bytes": 15390
+    },
+    "after": {
+      "lines": 303,
+      "bytes": 15390
+    }
+  },
+  {
+    "path": "frontend/src/features/AdminScreens.tsx",
+    "before": {
+      "lines": 521,
+      "bytes": 35091
+    },
+    "after": {
+      "lines": 60,
+      "bytes": 3611
+    }
+  },
+  {
+    "path": "frontend/src/features/CrmScreens.test.tsx",
+    "before": {
+      "lines": 294,
+      "bytes": 15944
+    },
+    "after": {
+      "lines": 294,
+      "bytes": 15944
+    }
+  },
+  {
+    "path": "frontend/src/features/CrmScreens.tsx",
+    "before": {
+      "lines": 546,
+      "bytes": 35644
+    },
+    "after": {
+      "lines": 35,
+      "bytes": 1746
+    }
+  },
+  {
+    "path": "frontend/src/features/InventoryScreens.test.tsx",
+    "before": {
+      "lines": 233,
+      "bytes": 10961
+    },
+    "after": {
+      "lines": 233,
+      "bytes": 10961
+    }
+  },
+  {
+    "path": "frontend/src/features/InventoryScreens.tsx",
+    "before": {
+      "lines": 2002,
+      "bytes": 74006
+    },
+    "after": {
+      "lines": 91,
+      "bytes": 4116
+    }
+  },
+  {
+    "path": "frontend/src/features/OrdersScreens.test.tsx",
+    "before": {
+      "lines": 172,
+      "bytes": 9187
+    },
+    "after": {
+      "lines": 172,
+      "bytes": 9187
+    }
+  },
+  {
+    "path": "frontend/src/features/OrdersScreens.tsx",
+    "before": {
+      "lines": 1059,
+      "bytes": 39834
+    },
+    "after": {
+      "lines": 39,
+      "bytes": 1505
+    }
+  },
+  {
+    "path": "frontend/src/features/PlatformScreens.test.tsx",
+    "before": {
+      "lines": 358,
+      "bytes": 20492
+    },
+    "after": {
+      "lines": 358,
+      "bytes": 20492
+    }
+  },
+  {
+    "path": "frontend/src/features/PlatformScreens.tsx",
+    "before": {
+      "lines": 1305,
+      "bytes": 64150
+    },
+    "after": {
+      "lines": 55,
+      "bytes": 3050
+    }
+  },
+  {
+    "path": "frontend/src/features/PosScreens.test.tsx",
+    "before": {
+      "lines": 295,
+      "bytes": 14000
+    },
+    "after": {
+      "lines": 295,
+      "bytes": 14000
+    }
+  },
+  {
+    "path": "frontend/src/features/PosScreens.tsx",
+    "before": {
+      "lines": 2518,
+      "bytes": 93968
+    },
+    "after": {
+      "lines": 67,
+      "bytes": 2614
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Account.tsx",
+    "before": null,
+    "after": {
+      "lines": 48,
+      "bytes": 2844
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/ActivityHistory.tsx",
+    "before": null,
+    "after": {
+      "lines": 48,
+      "bytes": 3134
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Approvals.tsx",
+    "before": null,
+    "after": {
+      "lines": 73,
+      "bytes": 5627
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Dashboard.tsx",
+    "before": null,
+    "after": {
+      "lines": 73,
+      "bytes": 5399
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Notifications.tsx",
+    "before": null,
+    "after": {
+      "lines": 44,
+      "bytes": 2840
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Organization.tsx",
+    "before": null,
+    "after": {
+      "lines": 24,
+      "bytes": 1540
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/ReviewDialog.tsx",
+    "before": null,
+    "after": {
+      "lines": 69,
+      "bytes": 3595
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/RoleMatrix.tsx",
+    "before": null,
+    "after": {
+      "lines": 28,
+      "bytes": 1626
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/StoreProfile.tsx",
+    "before": null,
+    "after": {
+      "lines": 43,
+      "bytes": 2659
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/Team.tsx",
+    "before": null,
+    "after": {
+      "lines": 64,
+      "bytes": 4690
+    }
+  },
+  {
+    "path": "frontend/src/features/admin/settingsLayout.tsx",
+    "before": null,
+    "after": {
+      "lines": 32,
+      "bytes": 1437
+    }
+  },
+  {
+    "path": "frontend/src/features/admin.css",
+    "before": {
+      "lines": 227,
+      "bytes": 6362
+    },
+    "after": {
+      "lines": 227,
+      "bytes": 6362
+    }
+  },
+  {
+    "path": "frontend/src/features/crm/Complaints.tsx",
+    "before": null,
+    "after": {
+      "lines": 104,
+      "bytes": 5851
+    }
+  },
+  {
+    "path": "frontend/src/features/crm/CustomerProfile.tsx",
+    "before": null,
+    "after": {
+      "lines": 173,
+      "bytes": 9334
+    }
+  },
+  {
+    "path": "frontend/src/features/crm/Directory.tsx",
+    "before": null,
+    "after": {
+      "lines": 155,
+      "bytes": 9397
+    }
+  },
+  {
+    "path": "frontend/src/features/crm/Members.tsx",
+    "before": null,
+    "after": {
+      "lines": 172,
+      "bytes": 9743
+    }
+  },
+  {
+    "path": "frontend/src/features/crm/presentation.tsx",
+    "before": null,
+    "after": {
+      "lines": 30,
+      "bytes": 1781
+    }
+  },
+  {
+    "path": "frontend/src/features/features.css",
+    "before": {
+      "lines": 152,
+      "bytes": 9243
+    },
+    "after": {
+      "lines": 152,
+      "bytes": 9243
+    }
+  },
+  {
+    "path": "frontend/src/features/index.ts",
+    "before": {
+      "lines": 3,
+      "bytes": 140
+    },
+    "after": {
+      "lines": 3,
+      "bytes": 140
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/BalanceDetail.tsx",
+    "before": null,
+    "after": {
+      "lines": 134,
+      "bytes": 5529
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/CreateProduct.tsx",
+    "before": null,
+    "after": {
+      "lines": 231,
+      "bytes": 7961
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/CreateStocktakeDraft.tsx",
+    "before": null,
+    "after": {
+      "lines": 185,
+      "bytes": 6710
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/DamagedGoods.tsx",
+    "before": null,
+    "after": {
+      "lines": 67,
+      "bytes": 2319
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/GuardedAdjustmentDialog.tsx",
+    "before": null,
+    "after": {
+      "lines": 177,
+      "bytes": 5906
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/InventoryBalances.tsx",
+    "before": null,
+    "after": {
+      "lines": 143,
+      "bytes": 5519
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/InventoryNavigation.tsx",
+    "before": null,
+    "after": {
+      "lines": 48,
+      "bytes": 2441
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/LowStockAlerts.tsx",
+    "before": null,
+    "after": {
+      "lines": 78,
+      "bytes": 3116
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductCategories.tsx",
+    "before": null,
+    "after": {
+      "lines": 156,
+      "bytes": 5145
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductDetail.tsx",
+    "before": null,
+    "after": {
+      "lines": 291,
+      "bytes": 11300
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductDirectory.tsx",
+    "before": null,
+    "after": {
+      "lines": 132,
+      "bytes": 5565
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/ProductUnits.tsx",
+    "before": null,
+    "after": {
+      "lines": 78,
+      "bytes": 2894
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/StockLedgerView.tsx",
+    "before": null,
+    "after": {
+      "lines": 87,
+      "bytes": 3584
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/StocktakeDetail.tsx",
+    "before": null,
+    "after": {
+      "lines": 105,
+      "bytes": 4080
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/StocktakesList.tsx",
+    "before": null,
+    "after": {
+      "lines": 48,
+      "bytes": 1851
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory/presentation.tsx",
+    "before": null,
+    "after": {
+      "lines": 42,
+      "bytes": 1571
+    }
+  },
+  {
+    "path": "frontend/src/features/inventory.css",
+    "before": {
+      "lines": 334,
+      "bytes": 5658
+    },
+    "after": {
+      "lines": 334,
+      "bytes": 5658
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/CancelOrderDialog.tsx",
+    "before": null,
+    "after": {
+      "lines": 118,
+      "bytes": 3972
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/EscalationDialog.tsx",
+    "before": null,
+    "after": {
+      "lines": 87,
+      "bytes": 2754
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/OrderDetail.tsx",
+    "before": null,
+    "after": {
+      "lines": 325,
+      "bytes": 13107
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/OrderPrepare.tsx",
+    "before": null,
+    "after": {
+      "lines": 289,
+      "bytes": 10720
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/OrdersQueue.tsx",
+    "before": null,
+    "after": {
+      "lines": 207,
+      "bytes": 7497
+    }
+  },
+  {
+    "path": "frontend/src/features/orders/presentation.tsx",
+    "before": null,
+    "after": {
+      "lines": 66,
+      "bytes": 2785
+    }
+  },
+  {
+    "path": "frontend/src/features/orders.css",
+    "before": {
+      "lines": 288,
+      "bytes": 5172
+    },
+    "after": {
+      "lines": 288,
+      "bytes": 5172
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Access.tsx",
+    "before": null,
+    "after": {
+      "lines": 52,
+      "bytes": 3666
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Account.tsx",
+    "before": null,
+    "after": {
+      "lines": 25,
+      "bytes": 1726
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/AiConfig.tsx",
+    "before": null,
+    "after": {
+      "lines": 106,
+      "bytes": 4781
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/AiUsage.tsx",
+    "before": null,
+    "after": {
+      "lines": 70,
+      "bytes": 2820
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Analytics.tsx",
+    "before": null,
+    "after": {
+      "lines": 69,
+      "bytes": 2675
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Announcements.tsx",
+    "before": null,
+    "after": {
+      "lines": 96,
+      "bytes": 4079
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Audit.tsx",
+    "before": null,
+    "after": {
+      "lines": 36,
+      "bytes": 2145
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Features.tsx",
+    "before": null,
+    "after": {
+      "lines": 55,
+      "bytes": 2342
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Health.tsx",
+    "before": null,
+    "after": {
+      "lines": 100,
+      "bytes": 4037
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Lifecycle.tsx",
+    "before": null,
+    "after": {
+      "lines": 76,
+      "bytes": 3626
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Organizations.tsx",
+    "before": null,
+    "after": {
+      "lines": 102,
+      "bytes": 7311
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Overview.tsx",
+    "before": null,
+    "after": {
+      "lines": 40,
+      "bytes": 2505
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Security.tsx",
+    "before": null,
+    "after": {
+      "lines": 66,
+      "bytes": 2839
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Settings.tsx",
+    "before": null,
+    "after": {
+      "lines": 82,
+      "bytes": 3649
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Stores.tsx",
+    "before": null,
+    "after": {
+      "lines": 118,
+      "bytes": 7952
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/Support.tsx",
+    "before": null,
+    "after": {
+      "lines": 155,
+      "bytes": 6517
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/navigation.tsx",
+    "before": null,
+    "after": {
+      "lines": 61,
+      "bytes": 2071
+    }
+  },
+  {
+    "path": "frontend/src/features/platform/presentation.tsx",
+    "before": null,
+    "after": {
+      "lines": 72,
+      "bytes": 3182
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/CashPaymentDialog.tsx",
+    "before": null,
+    "after": {
+      "lines": 208,
+      "bytes": 7736
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/ClosedShiftDetailScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 109,
+      "bytes": 4069
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/CustomerLookupDrawer.tsx",
+    "before": null,
+    "after": {
+      "lines": 109,
+      "bytes": 4143
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/HoldDraftsDrawer.tsx",
+    "before": null,
+    "after": {
+      "lines": 101,
+      "bytes": 3788
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/PickupSettlementScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 344,
+      "bytes": 13085
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/PosCart.tsx",
+    "before": null,
+    "after": {
+      "lines": 128,
+      "bytes": 5395
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/PosHistoryScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 184,
+      "bytes": 7303
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/PosShiftTopBar.tsx",
+    "before": null,
+    "after": {
+      "lines": 77,
+      "bytes": 2794
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/PosTerminalScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 279,
+      "bytes": 10057
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/ReceiptDetailScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 148,
+      "bytes": 5654
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/ReturnReviewScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 170,
+      "bytes": 6854
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/SaleSuccessScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 126,
+      "bytes": 4512
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/ShiftOpenScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 161,
+      "bytes": 5896
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/ShiftSummaryScreen.tsx",
+    "before": null,
+    "after": {
+      "lines": 144,
+      "bytes": 5787
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/presentation.tsx",
+    "before": null,
+    "after": {
+      "lines": 53,
+      "bytes": 1691
+    }
+  },
+  {
+    "path": "frontend/src/features/pos/usePosTerminal.ts",
+    "before": null,
+    "after": {
+      "lines": 218,
+      "bytes": 8845
+    }
+  },
+  {
+    "path": "frontend/src/features/pos.css",
+    "before": {
+      "lines": 845,
+      "bytes": 15762
+    },
+    "after": {
+      "lines": 845,
+      "bytes": 15762
+    }
+  },
+  {
+    "path": "frontend/src/features/ui.tsx",
+    "before": {
+      "lines": 102,
+      "bytes": 5529
+    },
+    "after": {
+      "lines": 102,
+      "bytes": 5529
+    }
+  },
+  {
+    "path": "frontend/src/main.tsx",
+    "before": {
+      "lines": 19,
+      "bytes": 405
+    },
+    "after": {
+      "lines": 19,
+      "bytes": 405
+    }
+  },
+  {
+    "path": "frontend/src/vite-env.d.ts",
+    "before": {
+      "lines": 1,
+      "bytes": 38
+    },
+    "after": {
+      "lines": 1,
+      "bytes": 38
+    }
+  }
+]

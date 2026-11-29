@@ -1,0 +1,66 @@
+[
+  {
+    "size": "desktop",
+    "name": "platform",
+    "route": "/platform",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 35,
+    "bounds": [
+      280,
+      81,
+      1408,
+      255
+    ],
+    "maxChannelDelta": 1,
+    "classification": "Edge antialiasing differences; dimensions/layout unchanged"
+  },
+  {
+    "size": "desktop",
+    "name": "pickup",
+    "route": "/workspace/harapan-pusat/pos/pickup",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 25,
+    "bounds": [
+      299,
+      357,
+      302,
+      422
+    ],
+    "maxChannelDelta": 2,
+    "classification": "Edge antialiasing differences; dimensions/layout unchanged"
+  },
+  {
+    "size": "tablet",
+    "name": "pickup",
+    "route": "/workspace/harapan-pusat/pos/pickup",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 25,
+    "bounds": [
+      43,
+      355,
+      46,
+      420
+    ],
+    "maxChannelDelta": 2,
+    "classification": "Edge antialiasing differences; dimensions/layout unchanged"
+  },
+  {
+    "size": "mobile",
+    "name": "platform",
+    "route": "/platform",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 7404,
+    "bounds": [
+      181,
+      581,
+      350,
+      625
+    ],
+    "maxChannelDelta": 22,
+    "classification": "Intentional hover opacity on existing button"
+  }
+]

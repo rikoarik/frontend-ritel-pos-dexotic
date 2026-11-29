@@ -1,0 +1,259 @@
+{
+  "base": "http://127.0.0.1:4191",
+  "recordedAt": "2026-11-28T07:27:02.348Z",
+  "note": "Mock-preview browser evidence only; screenshots/video do not establish backend security, historical Figma parity, or approval.",
+  "results": [
+    {
+      "label": "01-directory-filter-normal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "no-preference",
+      "route": "customers",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "directory tab and initial customer count",
+        "empty feedback follows unmatched search",
+        "reset restores directory results",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "01-directory-filter-normal.webm",
+      "motion": {
+        "reduced": false,
+        "enterMs": 200
+      }
+    },
+    {
+      "label": "01-directory-filter-reduced",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "reduce",
+      "route": "customers",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "directory tab and initial customer count",
+        "empty feedback follows unmatched search",
+        "reset restores directory results",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "01-directory-filter-reduced.webm",
+      "motion": {
+        "reduced": true,
+        "enterMs": 0.01
+      }
+    },
+    {
+      "label": "02-profile-navigation-normal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "no-preference",
+      "route": "customers",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "search narrows to linked customer",
+        "detail navigation shows authoritative linked order amounts",
+        "profile tab responds to navigation",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "02-profile-navigation-normal.webm",
+      "motion": {
+        "reduced": false,
+        "enterMs": 200
+      }
+    },
+    {
+      "label": "02-profile-navigation-reduced",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "reduce",
+      "route": "customers",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "search narrows to linked customer",
+        "detail navigation shows authoritative linked order amounts",
+        "profile tab responds to navigation",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "02-profile-navigation-reduced.webm",
+      "motion": {
+        "reduced": true,
+        "enterMs": 0.01
+      }
+    },
+    {
+      "label": "03-edit-dialog-normal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "no-preference",
+      "route": "customers/ahmad-fauzi",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "native modal opens with focus inside",
+        "Escape closes dialog and restores trigger focus",
+        "save returns focus and announces success after adapter result",
+        "saved internal note persists in this isolated mock session",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "03-edit-dialog-normal.webm",
+      "motion": {
+        "reduced": false,
+        "enterMs": 200
+      }
+    },
+    {
+      "label": "03-edit-dialog-reduced",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "reduce",
+      "route": "customers/ahmad-fauzi",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "native modal opens with focus inside",
+        "Escape closes dialog and restores trigger focus",
+        "save returns focus and announces success after adapter result",
+        "saved internal note persists in this isolated mock session",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "03-edit-dialog-reduced.webm",
+      "motion": {
+        "reduced": true,
+        "enterMs": 0.01
+      }
+    },
+    {
+      "label": "04-transcript-reader-normal",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "no-preference",
+      "route": "customers/sri-wahyuni",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "unlinked session stays masked and cannot open a transcript",
+        "linked read-only transcript opens with complaint link",
+        "reader closes without exposing masked chat",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "04-transcript-reader-normal.webm",
+      "motion": {
+        "reduced": false,
+        "enterMs": 200
+      }
+    },
+    {
+      "label": "04-transcript-reader-reduced",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "preference": "reduce",
+      "route": "customers/sri-wahyuni",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "unlinked session stays masked and cannot open a transcript",
+        "linked read-only transcript opens with complaint link",
+        "reader closes without exposing masked chat",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "04-transcript-reader-reduced.webm",
+      "motion": {
+        "reduced": true,
+        "enterMs": 0.01
+      }
+    },
+    {
+      "label": "05-mobile-complaint-sheet-normal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preference": "no-preference",
+      "route": "complaints/KLH-2026-042",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "sheet owns focus and retains body scroll lock",
+        "sheet uses motion token for the selected preference",
+        "Escape restores focus and releases scroll lock",
+        "saved note is visibly internal; complaint status unchanged",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "05-mobile-complaint-sheet-normal.webm",
+      "motion": {
+        "reduced": false,
+        "enterMs": 200
+      },
+      "sheetAnimation": {
+        "name": "crm-sheet-enter",
+        "durationMs": 200
+      }
+    },
+    {
+      "label": "05-mobile-complaint-sheet-reduced",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "preference": "reduce",
+      "route": "complaints/KLH-2026-042",
+      "status": "passed",
+      "checks": [
+        "motion preference and shared token reflect browser setting",
+        "sheet owns focus and retains body scroll lock",
+        "sheet uses motion token for the selected preference",
+        "Escape restores focus and releases scroll lock",
+        "saved note is visibly internal; complaint status unchanged",
+        "no horizontal document overflow",
+        "no browser page/console errors"
+      ],
+      "errors": [],
+      "video": "05-mobile-complaint-sheet-reduced.webm",
+      "motion": {
+        "reduced": true,
+        "enterMs": 0.01
+      },
+      "sheetAnimation": {
+        "name": "crm-sheet-enter",
+        "durationMs": 0.01
+      }
+    }
+  ]
+}

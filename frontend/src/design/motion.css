@@ -1,0 +1,81 @@
+/* Shared interaction timing. Feature motion consumes these tokens; state and
+   focus cues remain immediate, including with reduced motion enabled. */
+:root {
+  --rp-motion-fast: 120ms;
+  --rp-motion-standard: 160ms;
+  --rp-motion-enter: 200ms;
+  --rp-motion-exit: 120ms;
+  --rp-motion-ease: cubic-bezier(.2, 0, 0, 1);
+  --rp-motion-ease-exit: cubic-bezier(.4, 0, 1, 1);
+  --rp-motion-distance: 4px;
+  --rp-motion-press-scale: .99;
+  --rp-motion-hover-opacity: .9;
+  --rp-motion-press-opacity: .8;
+  --rp-motion-feedback-opacity: .65;
+  --rp-motion-disclosure-rotation: 180deg;
+  --rp-motion-control-transition:
+    transform var(--rp-motion-fast) var(--rp-motion-ease),
+    opacity var(--rp-motion-fast) var(--rp-motion-ease);
+  --rp-motion-state-transition: opacity var(--rp-motion-standard) var(--rp-motion-ease);
+}
+
+/* Astryx owns pointer tracking, busy content and accessible disabled behavior.
+   Only shared timing changes; popup anchors never shrink while expanded. */
+.rp-button {
+  transition: var(--rp-motion-control-transition);
+}
+
+/* Existing native and link controls receive the same feedback without adding
+   wrappers or changing hit areas. Operational product cards are feature-owned. */
+:is(.feature-button:not(.rp-button), .rp-icon-control, .admin-icon, .inv-icon-btn,
+    .pos-stepper-btn, .pos-view-btn, .pos-chip, .feature-tabs > button) {
+  transition: var(--rp-motion-control-transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.feature-button, .rp-icon-control, .admin-icon, .inv-icon-btn,
+      .pos-stepper-btn, .pos-view-btn, .pos-chip, .feature-tabs > button):hover:not(
+      :disabled, [aria-disabled='true'], [aria-busy='true']) {
+    opacity: var(--rp-motion-hover-opacity);
+  }
+
+}
+
+:is(.feature-button:not(.rp-button), .rp-icon-control, .admin-icon, .inv-icon-btn,
+    .pos-stepper-btn, .pos-view-btn, .pos-chip, .feature-tabs > button):active:not(
+    :disabled, [aria-disabled='true'], [aria-busy='true']) {
+  transform: scale(var(--rp-motion-press-scale));
+  opacity: var(--rp-motion-press-opacity);
+}
+
+/* Native checkbox/switch state, tab selection and focus outlines remain
+   immediate. No delayed validation or artificial toggle/thumb is introduced. */
+:is(.rp-field input, .rp-field select, .rp-field textarea,
+    input.rp-field, select.rp-field, textarea.rp-field, .feature-input, .rp-select-trigger,
+    .pos-search-input, input[type='checkbox'], [role='switch'], .rp-status,
+    [role='tooltip']) {
+  transition: var(--rp-motion-state-transition);
+}
+
+.rp-select-chevron {
+  transition: transform var(--rp-motion-fast) var(--rp-motion-ease-standard);
+}
+
+:is(input[type='checkbox'], input[type='radio'], [role='switch']):focus-visible {
+  outline: var(--rp-focus);
+}
+
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='button'], [type='submit'], [type='reset']), select, textarea):focus-visible {
+  border-color: var(--rp-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rp-motion-fast: .01ms;
+    --rp-motion-standard: .01ms;
+    --rp-motion-enter: .01ms;
+    --rp-motion-exit: .01ms;
+    --rp-motion-distance: 0px;
+    --rp-motion-press-scale: 1;
+  }
+}

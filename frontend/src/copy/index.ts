@@ -1,0 +1,7 @@
+export { commonCopy } from './common'
+export { platformCopy } from './platform'
+export { adminCopy } from './admin'
+export { crmCopy } from './crm'
+export { posCopy } from './pos'
+export { ordersCopy } from './orders'
+export { inventoryCopy } from './inventory'

@@ -1,0 +1,25 @@
+{
+  "source": "live Figma Desktop Bridge exportAsync from file e7EEYLU4Z3V6CxIwEXPoXw, page 2:3 (02 Staff Admin), Sections 07–10; NOT historical RC 1.1 version",
+  "historicalVersion": "2426561221763865012 (not accessible via REST: no valid FIGMA_ACCESS_TOKEN)",
+  "exportedAt": "2026-11-28",
+  "exports": [
+    { "file": "ui-cr-01-overview.png", "nodeId": "7:21908", "bytes": 203784 },
+    { "file": "ui-cr-01-directory.png", "nodeId": "7:22191", "bytes": 154564 },
+    { "file": "ui-cr-03-edit-dialog.png", "nodeId": "7:22485", "bytes": 119752 },
+    { "file": "ui-cr-02-profile.png", "nodeId": "7:23434", "bytes": 185916 },
+    { "file": "ui-cr-05-conversations.png", "nodeId": "7:23731", "bytes": 158397 },
+    { "file": "ui-cr-10-complaints.png", "nodeId": "7:23925", "bytes": 136734 },
+    { "file": "ui-cr-11-complaint-detail.png", "nodeId": "7:24179", "bytes": 147352 },
+    { "file": "ui-cr-06-members.png", "nodeId": "7:24364", "bytes": 145033 },
+    { "file": "ui-cr-07-member-requests.png", "nodeId": "7:24620", "bytes": 137639 },
+    { "file": "ui-cr-08-member-review.png", "nodeId": "7:24869", "bytes": 140296 },
+    { "file": "ui-cr-09-member-detail.png", "nodeId": "7:25059", "bytes": 143106 },
+    { "file": "ui-cr-01-directory-1280.png", "nodeId": "7:25661", "bytes": 81959 },
+    { "file": "ui-cr-08-review-1024.png", "nodeId": "7:25843", "bytes": 58987 },
+    { "file": "ui-cr-06-members-768.png", "nodeId": "7:25925", "bytes": 38163 },
+    { "file": "ui-cr-01-directory-mobile.png", "nodeId": "7:25963", "bytes": 58033 },
+    { "file": "ui-cr-02-profile-mobile.png", "nodeId": "7:26036", "bytes": 51048 },
+    { "file": "ui-cr-08-review-mobile.png", "nodeId": "7:26091", "bytes": 30904 },
+    { "file": "ui-cr-12-followup-sheet.png", "nodeId": "7:26112", "bytes": 43006 }
+  ]
+}

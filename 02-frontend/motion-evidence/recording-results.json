@@ -1,0 +1,86 @@
+[
+  {
+    "name": "desktop-no-preference",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "motion": {
+      "reduced": false,
+      "duration": ".2s"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "desktop-no-preference.webm"
+  },
+  {
+    "name": "desktop-reduce",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "motion": {
+      "reduced": true,
+      "duration": ".01ms"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "desktop-reduce.webm"
+  },
+  {
+    "name": "tablet-no-preference",
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "motion": {
+      "reduced": false,
+      "duration": ".2s"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "tablet-no-preference.webm"
+  },
+  {
+    "name": "tablet-reduce",
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "motion": {
+      "reduced": true,
+      "duration": ".01ms"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "tablet-reduce.webm"
+  },
+  {
+    "name": "mobile-no-preference",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "motion": {
+      "reduced": false,
+      "duration": ".2s"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "mobile-no-preference.webm"
+  },
+  {
+    "name": "mobile-reduce",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "motion": {
+      "reduced": true,
+      "duration": ".01ms"
+    },
+    "errors": [],
+    "overflow": false,
+    "video": "mobile-reduce.webm"
+  }
+]

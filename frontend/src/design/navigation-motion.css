@@ -1,0 +1,96 @@
+/* Navigation geometry switches immediately; only contained feedback is animated. */
+.rp-nav-link,
+.rp-account-summary,
+.rp-account-item {
+  transition: opacity var(--rp-motion-fast) var(--rp-motion-ease), transform var(--rp-motion-fast) var(--rp-motion-ease);
+}
+
+.rp-nav-link:active,
+.rp-account-summary:active,
+.rp-account-item:active {
+  transform: scale(var(--rp-motion-press-scale));
+}
+
+.rp-account-chevron {
+  transition: transform var(--rp-motion-standard) var(--rp-motion-ease);
+}
+.rp-account[open] .rp-account-chevron { transform: rotate(var(--rp-motion-disclosure-rotation)); }
+
+/* Native disclosure content remains keyboard-owned by summary/details. */
+.rp-account::details-content {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--rp-motion-distance)));
+  transition: opacity var(--rp-motion-exit) var(--rp-motion-ease-exit),
+    transform var(--rp-motion-exit) var(--rp-motion-ease-exit),
+    content-visibility var(--rp-motion-exit) allow-discrete;
+}
+.rp-account[open]::details-content {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--rp-motion-enter);
+  transition-timing-function: var(--rp-motion-ease);
+}
+
+/* Retain native top-layer ownership through close; no delayed JS unmounting. */
+dialog.feature-dialog,
+dialog.rp-drawer {
+  opacity: 0;
+  transform: translateY(var(--rp-motion-distance));
+  transition: opacity var(--rp-motion-exit) var(--rp-motion-ease-exit),
+    transform var(--rp-motion-exit) var(--rp-motion-ease-exit),
+    display var(--rp-motion-exit) allow-discrete,
+    overlay var(--rp-motion-exit) allow-discrete;
+}
+dialog.rp-drawer { transform: translateX(calc(-1 * var(--rp-motion-distance))); }
+dialog.feature-dialog[open],
+dialog.rp-drawer[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--rp-motion-enter);
+  transition-timing-function: var(--rp-motion-ease);
+}
+dialog.feature-dialog::backdrop,
+dialog.rp-drawer::backdrop {
+  opacity: 0;
+  transition: opacity var(--rp-motion-exit) var(--rp-motion-ease-exit),
+    display var(--rp-motion-exit) allow-discrete,
+    overlay var(--rp-motion-exit) allow-discrete;
+}
+dialog.feature-dialog[open]::backdrop,
+dialog.rp-drawer[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--rp-motion-enter);
+}
+
+@starting-style {
+  .rp-account[open]::details-content { opacity: 0; transform: translateY(calc(-1 * var(--rp-motion-distance))); }
+  dialog.feature-dialog[open] { opacity: 0; transform: translateY(var(--rp-motion-distance)); }
+  dialog.rp-drawer[open] { opacity: 0; transform: translateX(calc(-1 * var(--rp-motion-distance))); }
+  dialog.feature-dialog[open]::backdrop,
+  dialog.rp-drawer[open]::backdrop { opacity: 0; }
+}
+
+/* Existing custom POS overlays unmount immediately; entrance only, no stale focusable exit nodes. */
+.pos-overlay-backdrop,
+.pos-modal-backdrop { animation: rp-overlay-fade var(--rp-motion-enter) var(--rp-motion-ease); }
+.pos-drawer-panel,
+.pos-modal-panel { animation: rp-overlay-enter var(--rp-motion-enter) var(--rp-motion-ease); }
+@keyframes rp-overlay-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rp-overlay-enter {
+  from { opacity: 0; transform: translateY(var(--rp-motion-distance)); }
+  to { opacity: 1; transform: none; }
+}
+
+html:has(dialog:modal) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-account-chevron { transition: none; }
+  dialog.feature-dialog,
+  dialog.rp-drawer,
+  .rp-account::details-content,
+  .rp-account[open]::details-content { transform: none; }
+  .pos-overlay-backdrop,
+  .pos-modal-backdrop,
+  .pos-drawer-panel,
+  .pos-modal-panel { animation: none; }
+}

@@ -1,0 +1,61 @@
+import { useEffect, useRef, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { AuthShell } from './design'
+import type { CandidateApi, Session } from './application/contracts'
+import { createMockApi } from './application/mock'
+import { commonCopy } from './copy'
+import { defaultLanding, SignIn, SessionRequired, MessagePage, WorkspacePicker } from './app/AuthPages'
+import { PlatformPage, WorkspacePage } from './app/WorkspacePages'
+import './application/application.css'
+
+export function AppRoutes({ api }: { api: CandidateApi }) {
+  const [session, setSession] = useState<Session | null>(null)
+  const [signedOut, setSignedOut] = useState(false)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    const target = document.getElementById('main-content') ?? document.getElementById('auth-title')
+    if (target) {
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+    }
+  }, [pathname])
+
+  function onSignOut() {
+    if (session) api.signOut(session)
+    setSignedOut(true)
+    setSession(null)
+    navigate('/staff/login', { replace: true, state: null })
+  }
+
+  const props = { api, session, onSignOut }
+  return (
+    <Routes>
+      <Route path="/" element={<Navigate replace to={defaultLanding(session)} />} />
+      <Route path="/staff/login" element={<SignIn api={api} session={session} onSignIn={setSession} signedOut={signedOut} onClearSignedOut={() => setSignedOut(false)} />} />
+      <Route path="/select-workspace" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePicker {...props} /></SessionRequired>} />
+      <Route path="/platform/*" element={<SessionRequired session={session} signedOut={signedOut}><PlatformPage {...props} /></SessionRequired>} />
+      <Route path="/workspace/:storeId/*" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePage {...props} /></SessionRequired>} />
+      <Route path="*" element={<MessagePage session={session} />} />
+    </Routes>
+  )
+}
+
+const mockApi = import.meta.env.DEV || import.meta.env.MODE === 'mock-preview' || import.meta.env.MODE === 'test'
+  ? createMockApi()
+  : null
+
+export default function App() {
+  if (!mockApi) {
+    return (
+      <AuthShell title={commonCopy.auth.unavailableTitle} description={commonCopy.auth.unavailableDescription}>
+        <p>{commonCopy.auth.unavailableMessage}</p>
+      </AuthShell>
+    )
+  }
+  return <BrowserRouter><AppRoutes api={mockApi} /></BrowserRouter>
+}

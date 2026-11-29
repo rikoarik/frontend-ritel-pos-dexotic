@@ -1,0 +1,114 @@
+# Session Checkpoint — FE-07 Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08`) — 29 November 2026
+
+- **Scope:** FE-07 supplier, receiving, policy-gated return views only. Operations supplier read/receiving draft; costs follow the current inventory HPP mock flag; supplier write/posting are admin-only mock boundaries; post-posting returns locked. UX-13 action-level supplier grants remain unapproved.
+- **State:** Implementation, mock invariants, docs and visual evidence complete; **stopped for review**. No approval gate changed. Do not proceed to FE-08 or Stage 03.
+- **Verification:** typecheck/lint PASS; Vitest 22 files / 144 tests; mock-preview build PASS (705.12 kB bundle warning); default build correctly rejected; Doctor 17/0/0/12; frozen default 4-worker Playwright 45/45; visual captures 35/35 across 5 viewports with zero errors/overflow/unlabeled controls; protected CRM baseline 94 unchanged + 2 expected integration changes.
+- **Evidence:** [`02-frontend/supplier-refinement-report.md`](02-frontend/supplier-refinement-report.md); screenshots/results in [`02-frontend/supplier-parity/`](02-frontend/supplier-parity/).
+- **Limitations:** Mock-only, no backend security/concurrency proof. UX-07 SJ-2026-041 display shows 20 accepted sacks while existing inventory fixture delta is +40; preserved without mutation. API proposals are unapproved. No Git repository/commit.
+- **Next action:** User review only. Do not advance G1/G2, start FE-08, or implement backend integration.
+
+---
+
+---
+
+# Session Checkpoint — CRM & Membership Refinement (`UI-CR-01`–`UI-CR-12` / UX-03) — 28 November 2026
+
+- **Scope:** CRM & Membership (`UI-CR-01`–`UI-CR-12`) visual-parity and interaction refinement plus the **final closure pass** (mobile density, truthful search copy, proposed search/pagination contract, interaction recordings). Platform, Admin, POS, Orders, Inventory, shared design primitives, `FE-07+`, and `03-backend/` untouched (`96/96` protected baseline hashes re-verified after closure, `0` diffs).
+- **State:** Three parallel scoped audits, main-agent CRM mock/copy regression fixes, and the closure pass are integrated; all 18 live reference manifest PNGs present; final `after` captures (`22/22`) and closure captures (`22/22`, 0 failures) complete; **stopped for user review**. No gate was approved by the agent.
+- **Verification after final edit (frozen `mock-preview` build):** `typecheck` PASS (`0` errors); `eslint . --max-warnings 0` PASS (`0` warnings); Vitest **21/21 files, 141/141 tests PASS**; `vite build --mode mock-preview` PASS (`2521` modules; existing large-chunk warning); default `vite build` rejected as required; Astryx Doctor **17 pass, 0 warn, 0 fail, 12 info**; **default four-worker Playwright E2E 39/39 PASS (`17.8s`)** — the earlier four failures occurred only while files/build changed concurrently; closure capture **22/22, 0 failures**; interaction recordings **10/10** (five CRM flows × normal/reduced motion, videos + `recording-results.json`).
+- **Closure changes:** compact mobile directory heading/subtabs/cards and member-review eyebrow + summary + `<details>` disclosure (decision buttons remain disabled, `PD-13`; no policy info hidden); search label `Cari nama, kontak tersamarkan, atau buku induk` with masked-match regressions; **proposed, unapproved** `POST /api/v1/customers/search` documented in `04-integration/contract-handoff.md`.
+- **Evidence & Report:** [`02-frontend/crm-refinement-report.md`](02-frontend/crm-refinement-report.md) (§6 closure addendum), `02-frontend/crm-parity/{customers,members,relations}/{after,closure}/`, `02-frontend/crm-parity/interaction/` (videos + manifest), `02-frontend/crm-parity/reference/` (+ `provenance.json`), [`closure-capture-results.json`](02-frontend/crm-parity/closure-capture-results.json), [`recording-results.json`](02-frontend/crm-parity/interaction/recording-results.json).
+- **Policy Exceptions (do not "fix" in review):** Disabled CTAs (`Tambah Pelanggan`, `Catat Keluhan`, `Ajukan Verifikasi Anggota`, `Minta Revisi`, `Tolak`, `Setujui`, `Cabut Status Anggota`, `Catat Keluhan Baru`, `Tandai Selesai`) and locked pricing switches (`Harga Reguler Default` on, `Tarif Khusus Anggota` off) preserved; `SES-881` redacted (`Disamarkan`); truthful fixtures preserved (`5` customers, `2` pending requests, empty `Ditolak`/`Dicabut` tabs, `1` complaint); no cross-role order/POS drill-down links invented for `Petugas CRM`.
+- **Known Limitations:** Historical RC 1.1 (`2426561221763865012`) Figma REST access unavailable (`FIGMA_ACCESS_TOKEN` invalid/unset); comparisons use 18 current live Figma Desktop Bridge exports (`e7EEYLU4Z3V6CxIwEXPoXw`); no pixel-parity claim. Full-phone search and pagination over the 182-account aggregate require approval of the proposed contract plus Stage 03 backend. `agent-browser` was unavailable; recordings used Playwright. Mock adapter only; no backend-security claim, no Git repository initialized.
+- **Next Action:** ~~Review [`02-frontend/crm-refinement-report.md`](02-frontend/crm-refinement-report.md) (including §6)~~ **APPROVED (28 Nov 2026):** product owner granted a **scoped G1** for the completed CRM & Membership scope (`UI-CR-01`–`UI-CR-12`, UX-03); recorded in [`delivery-gates.md`](delivery-gates.md). The proposed `POST /api/v1/customers/search` contract remains pending separate approval; global G1 and G2–G4 unchanged. Next roadmap workstream is **FE-07 (Supplier)** per [`02-frontend/implementation-plan.md`](02-frontend/implementation-plan.md) — execution plan prepared in [`02-frontend/fe07-supplier-execution-plan.md`](02-frontend/fe07-supplier-execution-plan.md); **implementation awaits explicit authorization**.
+
+---
+
+## Previous batch checkpoint (historical)
+
+# Session Checkpoint — Admin & Management Gerai Refinement (`UI-AD-01`–`UI-AD-11` / UX-02) — 28 November 2026
+
+- **Scope:** Admin Gerai (`UI-AD-01`–`UI-AD-11`) visual-parity and interaction refinement only. CRM, POS, orders, inventory and platform directories untouched (`72/72` protected baseline hashes verified, `0` diffs); `FE-07+` / `03-backend/` not started.
+- **State:** Reference export (26 UX-02 frames, live Figma bridge), before/after captures, consolidated parity pass, test updates and report complete; **stopped for user review**.
+- **Verification:** `typecheck` PASS; `eslint . --max-warnings 0` PASS; Vitest **18/18 files, 118/118 tests PASS**; `vite build --mode mock-preview` PASS; default `vite build` rejected as required; Astryx Doctor **17 pass, 0 warn, 0 fail, 12 info**; Playwright E2E **39/39 PASS**; consolidated visual capture **41/41 states, 0 page errors, 0 horizontal overflow**.
+- **Evidence & Report:** [`02-frontend/admin-refinement-report.md`](02-frontend/admin-refinement-report.md), `02-frontend/admin-parity/{shell,core,access}/after/`, `02-frontend/admin-parity/reference/` (+ `provenance.json`), `admin-parity/after-capture-results.json`.
+- **Policy exceptions (do not "fix" in review):** `OPN-2026-019` remains `Tertahan` with all decision/publication/write actions disabled; `ui-ad-09-unpublish-dialog.png` unimplemented by policy; historical Figma-only data (`Disetujui (18)`, `Ditolak (2)`, `Nonaktif (1)`, 24 activities, second session, invite scoped to Unit Sembako Barat) not fabricated in mock; missing routes (Pemasok/Pelanggan/Anggota/Laporan) not invented.
+- **Known Limitations:** Historical RC 1.1 (`2426561221763865012`) Figma REST access unavailable (`FIGMA_ACCESS_TOKEN` invalid/unset); parity verified against live Figma Desktop Bridge exports (`e7EEYLU4Z3V6CxIwEXPoXw`). Mock adapter only; no Git repository initialized.
+- **Next Action:** Review the screen-by-screen comparison report and await an explicit batch assignment (CRM refinement or FE-07 are NOT auto-started).
+
+---
+
+## Previous batch checkpoint (historical)
+
+# Session Checkpoint — Platform Console Refinement (`UI-PL-01`–`UI-PL-22`) — 28 November 2026
+
+- **Scope:** Platform Console (`UI-PL-01`–`UI-PL-22`) refinement across Shell & Motion, Core Platform Management, and Platform Services. Unrelated feature directories (`admin`, `crm`, `pos`, `orders`, `inventory`, `design/*`) and `FE-07+` / `03-backend/` were untouched (`65/65` baseline hashes verified with `0` diffs).
+- **State:** Implementation, test expansion, visual QA (`56` states across `1440×900`, `1280×800`, `1024×768`, `768×1024`, `390×844`, `360×800`), and consolidated report complete; stopped for user review.
+- **Verification:** `typecheck` PASS; `eslint . --max-warnings 0` PASS; Vitest **15/15 files, 100/100 tests PASS** (`no-hardcode`, `motion`, `boundaries`, `PlatformScreens`, `PlatformShell`, domain suites); `vite build --mode mock-preview` PASS; default `vite build` rejected as required; Astryx Doctor **17 pass, 0 warn, 0 fail, 12 info**; Playwright E2E **39/39 PASS (`17.8s`)**.
+- **Evidence & Report:** [`02-frontend/platform-refinement-report.md`](02-frontend/platform-refinement-report.md), `02-frontend/platform-parity/{after,core/after,services/after}/`.
+- **Known Limitations:** Historical RC 1.1 (`2426561221763865012`) Figma API access unavailable (`FIGMA_ACCESS_TOKEN` missing); parity verified against live Figma MCP exports (`e7EEYLU4Z3V6CxIwEXPoXw`). Mock adapter only; no Git repository initialized.
+- **Next Action:** Review screen-by-screen comparison report and await explicit batch assignment.
+
+---
+
+## Previous batch checkpoint (historical)
+
+# Frontend Interaction & Motion Polish — 28 November 2026
+
+The dedicated batch is complete and stopped for review. Implemented FE-00–FE-06 interfaces were polished with three parallel subagents. No next feature batch, new command palette/toast system, backend, dependency upgrade or business-rule/API change was introduced.
+
+- Shared --rp-motion-* timing/easing/travel/transition tokens, native Astryx-preserving feedback and live reduced-motion support.
+- Account/navigation overlay refinements; custom modal Tab/Escape/focus restoration/inert/scroll ownership, including uncertainty locks.
+- Immediate operational state feedback, rapid quantity correctness, actual response announcements and real-Suspense skeleton only.
+- Verification: typecheck/lint PASS; 99/99 unit/integration; 39/39 E2E (17.2s); mock-preview build PASS; default build rejected as required; Doctor 17 pass/0 warn/0 fail/12 info.
+- Dynamic evidence: six normal/reduced recordings across desktop/tablet/mobile; zero console/page errors or overflow. Separate in-flight/live-preference/keyboard/scroll/coarse-touch tests pass.
+- Settled visual review: 39 samples, same dimensions, zero page errors/overflow; 35 pixel-identical, four reviewed hover/rasterization differences. Do not claim 39/39 exact equality or full historical Figma parity.
+
+[Consolidated report](02-frontend/interaction-motion-report.md) · [Architecture](ARCHITECTURE.md) · [Evidence](02-frontend/motion-evidence/verification-summary.json).
+
+No approval gate changed. No Git repository exists; no commit or initialization was performed. Await explicit assignment for any next batch.
+
+---
+
+## Previous batch record (historical)
+
+# Session Checkpoint — Frontend architecture refactoring batch
+
+- **Date:** 28 November 2026 (WIB).
+- **Scope:** Targeted architecture audit/refactoring of existing FE-00–FE-06 only. FE-07+ remains paused; no Go backend work.
+- **State:** Refactoring and verification complete; stopped for user review. Do not advance to another batch.
+- **Ownership completed:** Three subagents separated feature components, domain/contracts/fixtures/mock operations, and quality/architecture tests. Main separated app composition, centralized adapter error copy and documented standards.
+- **Source map:** [ARCHITECTURE.md](ARCHITECTURE.md); [before/after report](02-frontend/architecture-refactoring-report.md); [size inventory](02-frontend/architecture-evidence/file-sizes.json).
+- **Verification:** typecheck/lint PASS; unit/integration 86/86 PASS; E2E 29/29 PASS; mock-preview build PASS; default build correctly rejected; Astryx Doctor 18 pass, 0 warn, 0 fail, 11 info. Visual regression PASS: 39/39 samples, zero changed pixels, page errors or overflow; evidence in report.
+- **Review limits:** Existing POS differences from live Figma are retained and documented; local screenshot regression checks do not establish full historical RC 1.1 parity. Mock scope tests do not prove backend security. No Git repository or commits.
+- **Next action:** Review this refactoring batch. Wait for explicit assignment before any feature batch/backend work. G0/G1 approval state is unchanged.
+
+---
+
+## Previous FE-06 checkpoint (historical)
+
+# Session Checkpoint — Stage 02 Frontend Batch FE-06 (Retail Operations)
+
+- **Last Updated:** 2026-11-28T07:32+07:00
+- **Current State:** Stopped cleanly at the end of **FE-06 — Retail Operations** (**Cashier POS**, **Orders & Fulfillment**, **Products & Inventory**). All screens, cross-module business invariants, anti-hardcode guards, automated tests, Astryx Doctor, visual QA, and handoff docs are **Complete & Verified**. Waiting for user review before starting `FE-07+`.
+- **Governance Mode:** Batch-based execution workflow in `AGENTS.md` (strict batch boundary; did NOT proceed to `FE-07+` or `03-backend/`).
+- **Git Status:** Workspace is not currently a Git repository (no `.git` folder present), so atomic commits were not created.
+- **Latest Verified Run (after final code edit):**
+  - `npm run typecheck` (`tsc --noEmit`, TypeScript `6.0.3`): **PASS** (`0` errors)
+  - `npm run lint` (`eslint . --max-warnings 0`): **PASS** (`0` errors, `0` warnings)
+  - `npm test` (`vitest run` v5.1.2): **PASS** (`9` test files, `69/69` tests passed — including `no-hardcode.test.ts` `3/3` and `mock.test.ts` `11/11`)
+  - `npm run build` (`vite build --mode mock-preview` v8.4.0): **PASS**
+  - `npx vite build` (default-mode guard): **FAILED as required** (`Error: Only the mock-preview build is available in this stage.`)
+  - `npx @astryxdesign/cli doctor --built dist`: **PASS** (`pass: 18, warn: 0, fail: 0, info: 11`)
+  - `npm run test:e2e` (Playwright): **PASS** (`29/29` specs in `11.7s`)
+  - **Visual QA (Desktop `1440×900`, Tablet `820×900`, Mobile `390×844`):** **PASS** (`12/12` FE-06 checks, `0` console errors, `0` horizontal overflow; preview server stopped cleanly after capture).
+- **How to Resume Next Session:**
+  1. Wait for user approval of FE-06 and explicit assignment for `FE-07` (Suppliers & Procurement / Reports / etc.).
+  2. Local verification commands from `frontend/`:
+     - `npm run typecheck && npm run lint && npm test`
+     - `npm run build && npx @astryxdesign/cli doctor --built dist && npm run test:e2e`
+- **Strict Invariants:**
+  - `G0`: Approved (27 Nov 2026) · `G1`: **Pending final** (Product Owner approved RC 1.1; Designer & FE Lead sign-off pending).
+  - Zero hardcoded colors outside `:root` `--rp-*` tokens in `src/design/styles.css`, zero hardcoded UI labels outside `src/copy/`, and zero hardcoded operational data in presentation components.
+  - `03-backend/` remains untouched in Stage 02.
+

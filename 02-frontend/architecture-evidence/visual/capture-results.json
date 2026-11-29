@@ -1,0 +1,314 @@
+[
+  {
+    "size": "desktop",
+    "name": "platform",
+    "route": "/platform",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "admin",
+    "route": "/workspace/harapan-pusat/overview",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "crm",
+    "route": "/workspace/harapan-pusat/customers",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "pos",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "pickup",
+    "route": "/workspace/harapan-pusat/pos/pickup",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "orders",
+    "route": "/workspace/harapan-pusat/orders",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "inventory",
+    "route": "/workspace/harapan-pusat/inventory",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "product-form",
+    "route": "/workspace/harapan-pusat/products/new",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "order-prepare",
+    "route": "/workspace/harapan-pusat/orders/ORD-2026-0213/prepare",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "receipt",
+    "route": "/workspace/harapan-pusat/pos/sales/TRX-081-039",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "shift",
+    "route": "/workspace/harapan-pusat/pos/shift",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "customer-dialog",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "desktop",
+    "name": "team-dialog",
+    "route": "/workspace/harapan-pusat/settings/team",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "platform",
+    "route": "/platform",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "admin",
+    "route": "/workspace/harapan-pusat/overview",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "crm",
+    "route": "/workspace/harapan-pusat/customers",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "pos",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "pickup",
+    "route": "/workspace/harapan-pusat/pos/pickup",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "orders",
+    "route": "/workspace/harapan-pusat/orders",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "inventory",
+    "route": "/workspace/harapan-pusat/inventory",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "product-form",
+    "route": "/workspace/harapan-pusat/products/new",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "order-prepare",
+    "route": "/workspace/harapan-pusat/orders/ORD-2026-0213/prepare",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "receipt",
+    "route": "/workspace/harapan-pusat/pos/sales/TRX-081-039",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "shift",
+    "route": "/workspace/harapan-pusat/pos/shift",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "customer-dialog",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "tablet",
+    "name": "team-dialog",
+    "route": "/workspace/harapan-pusat/settings/team",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "platform",
+    "route": "/platform",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "admin",
+    "route": "/workspace/harapan-pusat/overview",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "crm",
+    "route": "/workspace/harapan-pusat/customers",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "pos",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "pickup",
+    "route": "/workspace/harapan-pusat/pos/pickup",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "orders",
+    "route": "/workspace/harapan-pusat/orders",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "inventory",
+    "route": "/workspace/harapan-pusat/inventory",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "product-form",
+    "route": "/workspace/harapan-pusat/products/new",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "order-prepare",
+    "route": "/workspace/harapan-pusat/orders/ORD-2026-0213/prepare",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "receipt",
+    "route": "/workspace/harapan-pusat/pos/sales/TRX-081-039",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "shift",
+    "route": "/workspace/harapan-pusat/pos/shift",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "customer-dialog",
+    "route": "/workspace/harapan-pusat/pos",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  },
+  {
+    "size": "mobile",
+    "name": "team-dialog",
+    "route": "/workspace/harapan-pusat/settings/team",
+    "overflow": false,
+    "errors": [],
+    "changedPixels": 0
+  }
+]

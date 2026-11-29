@@ -1,0 +1,63 @@
+astryx doctor
+Each check: status, id, label, message (or brief), fix
+
+[ok]    node-version - Node.js version - Node v26.13.0 meets the minimum (>=22.13.0).
+[ok]    core-installed - @astryxdesign/core installed - @astryxdesign/core resolved (v0.7.17).
+[ok]    core-stylesheets - Core's component styles loaded - src/design/styles.css loads @astryxdesign/core/astryx.css,
+        Core's component styles.
+[ok]    version-alignment - @astryxdesign/core <-> @astryxdesign/cli alignment - @astryxdesign/core v0.7.17 is in step
+        with @astryxdesign/cli v0.7.17.
+[ok]    themes - Theme packages - Theme package(s) installed (@astryxdesign/theme-neutral); wired by import: neutral
+        (src/design/components.tsx).
+[info]  theme-management - CLI-managed app themes - The CLI manages no themes because this project has no generated
+        theme module. - fix: Start managing app themes with `npx astryx theme add <slug>`.
+[ok]    config - astryx.config.mjs - astryx.config.mjs loaded cleanly (astryx.config.mjs).
+[info]  implicit-integrations - Implicitly linked integrations - None - no installed dependency ships an
+        astryx.integration.* manifest.
+[info]  configured-integrations - Configured integrations - No integration is named in astryx.config.
+[info]  provider-identity - Integration provider identity - None - no loaded integration has a provider identity.
+[info]  integration-issues - Integration contributions - No integration is loaded, so there are no integration
+        contributions to check.
+[info]  button-actions - Button actions - Not checked: `src/design/shells.tsx` may listen for a press through the DOM,
+        so a script may act on a button in a way doctor cannot read.
+[ok]    core-props - Core props - No prop was found that a Core component does not take (11 props read).
+[ok]    agent-docs - AI agent docs - The project keeps its Astryx guidance as a skill (astryx.config skills.to: skills),
+        in .agents/skills/astryx-project/SKILL.md, .claude/skills/astryx-project/SKILL.md; the skill-places check
+        reports whether each file is there and current.
+[ok]    skill-places - Astryx skill places - The Astryx skill matches this release in
+        .agents/skills/astryx-project/SKILL.md, .claude/skills/astryx-project/SKILL.md.
+[ok]    peer-deps - @astryxdesign/core peer dependencies - All peer dependencies satisfied (@stylexjs/stylex, react,
+        react-dom).
+[info]  package-manager - Package manager - Detected package manager: npm (declared in
+        /Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/frontend/package.json).
+[info]  cli-command - CLI command - No loaded integration declares a cliCommand, so printed commands start with `npx
+        astryx`.
+[info]  gather-cache - Kept catalog cache - 17 entries (8.9 MB) in /Users/macbookm2/Library/Caches/astryx/catalogs. `npx
+        astryx doctor --json` lists every kept item and the size limits. To clear the caches, run: rm -rf
+        /Users/macbookm2/Library/Caches/astryx/catalogs.
+[info]  newest-release - Newest release - Newest release unknown: no update check recorded here. Only a copy installed
+        for the computer checks, daily in the background after a command; a project's copy changes only when the project
+        upgrades it; a tool running its own copy picks its release.
+[ok]    cli-on-path - `astryx` on the search path - `astryx` runs
+        /Users/macbookm2/Documents/Proyek/Dexotic/Ritel-POS-v0.6/frontend/node_modules/.bin/astryx (CLI 0.7.17).
+[info]  computer-integrations - Integrations installed for this computer - No integration installed for this computer is
+        missing from this project.
+[ok]    authoring-docs - Authoring docs - All 20 authoring schemas are readable in `npx astryx docs
+        authoring/field-reference`.
+[ok]    cli-docs - CLI docs - All 104 CLI docs are readable: 84 in the `npx astryx docs cli` tree and 20 in `npx astryx
+        docs authoring/field-reference`.
+[ok]    docs-tree - Docs tree - The docs tree has 204 docs in 32 sections (13 at the top), each at one route.
+[ok]    docs-progressive-disclosure - Documentation navigation and size - 120 topics: every section index and section
+        fits in one 32 KB read.
+[ok]    built-astryx-usage - Built output uses Astryx - Read 0 source files and 17 built files: Astryx styles in
+        assets/index-CGkLTep9.css, assets/index-CwBLmi0d.js.
+[ok]    built-astryx-styles - Built output carries Core's component styles - Core's component styles are in
+        assets/index-CGkLTep9.css.
+[info]  built-astryx-purity - Source uses Astryx well - Not inspected: 0 source files under dist and no JSX read among
+        them, so components, icons and styles were not checked. A bundle or other build output is not source. - fix: Run
+        `npx astryx doctor --built <project folder>` on the folder that holds the page's source.
+
+summary
+pass: 17, warn: 0, fail: 0, info: 12
+
+All checks passed. Your Astryx setup looks healthy.

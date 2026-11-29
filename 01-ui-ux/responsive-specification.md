@@ -1,0 +1,19 @@
+# UX-13 — Spesifikasi responsif (handoff desain)
+
+**Status:** DRAFT / G1 Pending · 27 November 2026. Figma [Ritel POS — UI/UX](https://www.figma.com/design/e7EEYLU4Z3V6CxIwEXPoXw/Ritel-POS-UI-UX) hanya bukti desain, bukan perilaku CSS/perangkat. Auditor responsif tidak mengubah Figma; edit terbatas foundations dan pembersihan root oleh koordinator dicatat di [final-design-audit.md](final-design-audit.md). Tidak ada implementasi. Rujukan: [DESIGN.md](DESIGN.md), [screen-registry.md](screen-registry.md), [ux13-responsive-findings.md](ux13-responsive-findings.md).
+
+## Matriks bukti dan aturan interpolasi
+
+| Lebar frame yang ada | Contoh bukti Figma | Aturan handoff — bukan hasil uji runtime |
+|---|---|---|
+| 1440 desktop | Platform `2:1486`; POS `19:27776`; pesanan `19:26558`; pelanggan `29:76815` | Sidebar 248px dan konten fleksibel; POS dua area (produk/cart); desktop pelanggan chat + keranjang bersama. |
+| 1280 desktop ringkas | Platform `6:19149`; POS `19:35765`; pesanan `19:34009`; chat `29:77413` | Rail 72px; jangan mengecilkan tipografi dan area klik untuk menampung panel. |
+| 1024 tablet lanskap | Platform `6:19287`; POS `19:36070`; pesanan `19:34269`; pelanggan `29:76143`; penerimaan `25:58802` | Split hanya jika min-width setiap kolom terpenuhi; pelanggan chat 684px + cart 340px pada contoh 1024, verifikasi konten nyata sebelum menerapkan sticky. |
+| 768 tablet potret | Platform `6:19366`; POS `19:36314`; pesanan `19:34423`; inventori `21:40306`; laporan `25:60877`; pelanggan `29:76275` | Header ringkas; daftar berpindah ke kartu/detail halaman; pelanggan grid tiga kolom dan cart drawer 400px pada state yang digambar, bukan janji semua rute. |
+| 430 ponsel lebar | Filter pelanggan `29:74553`; pengaturan POS `25:51004`; platform pengguna `6:19513` | Sheet satu tugas, footer dengan ruang aman; bukan breakpoint tersendiri tanpa kebutuhan konten. |
+| 390 ponsel utama | Platform `2:4621`; POS `19:36504`; pesanan `19:34528`; katalog `29:74428`; keyboard chat `29:74283`; akun/login `29:70158` | Navigasi pelanggan bawah; staf hub tugas; POS alur bertahap produk → keranjang → bayar. Satu CTA lengket per konteks. |
+| 360 ponsel sempit | Platform `6:19485`; pembayaran POS `19:36594`; kebijakan `25:52188`; pemulihan pelanggan `29:76103` | Satu kolom; prioritas isi/status/tombol; teks nominal dan label boleh wrap tanpa menutupi CTA. Tidak semua rute memiliki frame 360. |
+
+**Prinsip implementasi Stage 02 (perlu validasi):** gunakan breakpoint berbasis konten, bukan tujuh media query kaku. Area konten memakai lebar fleksibel; rail/sidebar jangan menekan tabel hingga terpotong. Pada tabel padat pilih kartu berlabel atau scroll horizontal *di dalam region tabel* dengan judul baris tetap terbaca; tidak boleh horizontal scroll seluruh halaman. Detail, filter, form panjang, serta dialog besar berubah menjadi halaman atau sheet yang dapat discroll; jangan memaksakan lebar modal desktop 560/400px di 360px. POS di tablet/ponsel mempertahankan total dan mode `Penjualan Langsung` vs `Ambil Pesanan` yang jelas; perubahan orientasi tidak boleh menghapus cart/draf. Customer chat/katalog berbagi cart; composer mengikuti visual viewport keyboard dan bottom nav disembunyikan ketika keyboard terbuka (`29:74283`); beri inset untuk safe area dan footer agar item terakhir tidak tertutup. Di 390 katalog dua kolom; `+ Tambah` visual 36px pada master `29:70014` memerlukan hit-area min 44px pada implementasi.
+
+**Kriteria verifikasi berikutnya, belum dijalankan:** screenshot browser pada tujuh lebar dan lebar antar-breakpoint (mis. 820/1100), portrait/landscape, zoom 200%, teks 200%, nama/nominal panjang, pesan error, 8 SKU, keyboard virtual, sticky/sheet dengan konten panjang; cek overflow dokumen dan region, urutan baca/fokus, target pointer, kontras, screen reader, dan reduced motion. Audit aktual yang terbatas serta item terbuka ada di [temuan UX-13](ux13-responsive-findings.md); tidak ada klaim lulus runtime.

@@ -1,0 +1,306 @@
+[
+  {
+    "suite": "shell",
+    "id": "shell-desktop.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-1280.png",
+    "width": 1280,
+    "height": 800,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-rail.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-tablet.png",
+    "width": 1024,
+    "height": 768,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-tablet-768.png",
+    "width": 768,
+    "height": 1024,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-mobile.png",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-org-switcher.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-command.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-notifications.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-account.png",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "shell",
+    "id": "shell-mobile-drawer.png",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "01-overview.png",
+    "route": "/platform",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "01-mobile.png",
+    "route": "/platform",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "02-organizations.png",
+    "route": "/platform/organizations",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "02-tablet.png",
+    "route": "/platform/organizations",
+    "width": 1024,
+    "height": 768,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "02-mobile.png",
+    "route": "/platform/organizations",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "03-create-organization.png",
+    "route": "/platform/organizations/new",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "04-organization.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "04-mobile.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "04-stores-tab.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "04-quota-tab.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "04-access-tab.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "05-status-dialog.png",
+    "route": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "06-stores.png",
+    "route": "/platform/stores",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "07-create-store.png",
+    "route": "/platform/stores/new",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "08-store-detail.png",
+    "route": "/platform/stores/sembako-barat",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "09-access.png",
+    "route": "/platform/access",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "09-mobile.png",
+    "route": "/platform/access",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "09-invite-dialog.png",
+    "route": "/platform/access",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "12-lifecycle.png",
+    "route": "/platform/organizations/knb-maros/lifecycle",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "12-archive-dialog.png",
+    "route": "/platform/organizations/knb-maros/lifecycle",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "13-users.png",
+    "route": "/platform/users",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "13-mobile.png",
+    "route": "/platform/users",
+    "width": 390,
+    "height": 844,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "13-operators.png",
+    "route": "/platform/users",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "suite": "core",
+    "id": "13-user-drawer.png",
+    "route": "/platform/users",
+    "width": 1440,
+    "height": 900,
+    "overflow": false,
+    "errors": []
+  }
+]

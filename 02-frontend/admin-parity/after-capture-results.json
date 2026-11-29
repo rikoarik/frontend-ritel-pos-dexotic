@@ -1,0 +1,385 @@
+[
+  {
+    "name": "desktop-overview",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-switcher",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "compact-overview",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "compact-switcher",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "tablet-landscape-overview",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "tablet-landscape-switcher",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "tablet-portrait-overview",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "tablet-portrait-switcher",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-overview",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-switcher",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-small-overview",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-small-switcher",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-command",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-notification-popover",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-account",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-notifications",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-drawer",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-account",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-notifications",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "dashboard-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "dashboard-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "dashboard-rail",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "store-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "store-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "store-tablet",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "organization-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "activity-desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "03-team",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "05-staff-drawer",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": "staff",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "06-roles",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "10-account",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "03-team-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname-mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "07-approvals-tablet",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "08-opname-mobile-small",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "overlay": null,
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile-sheet",
+    "viewport": {
+      "width": 430,
+      "height": 932
+    },
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  }
+]

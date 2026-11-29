@@ -1,0 +1,84 @@
+.rp-login-password {
+  position: relative;
+}
+
+.rp-login-password > input.rp-field {
+  width: 100%;
+  padding-inline-end: 48px;
+}
+
+.rp-login-password > button {
+  position: absolute;
+  inset-inline-end: 1px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.rp-login-error {
+  color: var(--rp-danger);
+  margin: 0;
+}
+
+.rp-workspace-results {
+  display: grid;
+  gap: 8px;
+}
+
+.rp-workspace-results a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  color: inherit;
+  border: 1px solid var(--rp-border);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rp-workspace-results a:hover {
+  background: var(--rp-canvas);
+}
+
+.rp-scope-select {
+  max-inline-size: min(44vw, 238px);
+}
+
+.rp-scope-select .rp-select-trigger {
+  min-block-size: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rp-border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+@media (max-width: 700px) {
+  .rp-scope-select .rp-select-trigger { min-block-size: 44px; min-height: 44px; }
+}
+
+.rp-auth-action {
+  display: flex;
+  justify-content: center;
+}
+
+.rp-auth-action a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--rp-border);
+  border-radius: var(--rp-radius);
+  color: var(--rp-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rp-auth-action a:hover {
+  background: var(--rp-canvas);
+}

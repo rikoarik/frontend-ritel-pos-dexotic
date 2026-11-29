@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ui-pl-10",
+    "route": "/platform/audit",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-10-detail",
+    "route": "/platform/audit",
+    "width": 1440,
+    "height": 900,
+    "state": "Detail",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-11",
+    "route": "/platform/account",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-14",
+    "route": "/platform/features",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-14-proposal",
+    "route": "/platform/features",
+    "width": 1440,
+    "height": 900,
+    "state": "Paket & Langganan (Proposal)",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-15",
+    "route": "/platform/ai/config",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-15-history",
+    "route": "/platform/ai/config",
+    "width": 1440,
+    "height": 900,
+    "state": "Uji Koneksi & Riwayat AI",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-16",
+    "route": "/platform/ai/usage",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-17",
+    "route": "/platform/analytics",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-18",
+    "route": "/platform/support",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-19",
+    "route": "/platform/health",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-19-incident",
+    "route": "/platform/health",
+    "width": 1440,
+    "height": 900,
+    "state": "Kelola Insiden & Pemulihan",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-20",
+    "route": "/platform/announcements",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-21",
+    "route": "/platform/security",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-22",
+    "route": "/platform/settings",
+    "width": 1440,
+    "height": 900,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-22-maintenance",
+    "route": "/platform/settings",
+    "width": 1440,
+    "height": 900,
+    "state": "Mode Pemeliharaan",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-17-mobile",
+    "route": "/platform/analytics",
+    "width": 390,
+    "height": 844,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-17-tablet",
+    "route": "/platform/analytics",
+    "width": 1024,
+    "height": 768,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-18-mobile",
+    "route": "/platform/support",
+    "width": 390,
+    "height": 844,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-19-mobile",
+    "route": "/platform/health",
+    "width": 390,
+    "height": 844,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "id": "ui-pl-19-mobile-small",
+    "route": "/platform/health",
+    "width": 360,
+    "height": 800,
+    "state": "default",
+    "errors": [],
+    "overflow": false
+  }
+]

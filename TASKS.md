@@ -1,0 +1,178 @@
+# Current batch — FE-07 Supplier & Goods Receiving (`UI-SU-01`–`UI-SU-08`)
+
+| Owner | Files/responsibility | State |
+|---|---|---|
+| Supplier screens | `features/suppliers/`, supplier copy and styles | Implemented |
+| Receiving screens | `features/receiving/`, receiving copy and styles | Implemented |
+| Returns screens | `features/supplierReturns/`, policy-gated history/request views | Implemented; post-posting action locked |
+| Main integration | Access reconciliation, routes, contracts/mock/fixtures, tests, capture, docs | Verified; stopped for review |
+
+- [x] Reconcile Operations/Admin grants with the existing inventory and access model; do not create new grants.
+- [x] Preserve fixture values; draft without stock mutation; validate accepted + rejected; idempotent accepted-only posting and status recovery.
+- [x] Implement supplier directory/profile, goods receiving, and policy-gated supplier-return views; keep API handoff proposed only.
+- [x] Verify typecheck, lint, unit tests (144/144), mock-preview build, default-build guard, Doctor (17/0/0/12), default 4-worker E2E (45/45), responsive captures (35/35), and protected CRM baseline (94 unchanged + 2 expected integration edits).
+- [x] Document `SJ-2026-041` display/ledger mismatch and stop for user review. No gate advancement, FE-08, or backend.
+
+---
+
+---
+
+# Current batch — CRM & Membership Refinement (`UI-CR-01`–`UI-CR-12` / UX-03)
+
+| Owner | Files/responsibility | State |
+|---|---|---|
+| Subagent 01 (Customers) | `Directory.tsx`, `CustomerProfile.tsx`, `customers.css`, `customers.test.tsx` (`UI-CR-01`–`UI-CR-03`) | Integrated & verified |
+| Subagent 02 (Members) | `Members.tsx`, `members.css`, `members.test.tsx` (`UI-CR-06`–`UI-CR-09`) | Integrated & verified |
+| Subagent 03 (Relations) | `CustomerRelationsTabs.tsx`, `Complaints.tsx`, `relations.css`, `relations.test.tsx` (`UI-CR-04`, `UI-CR-05`, `UI-CR-10`–`UI-CR-12`) | Integrated & verified |
+| Main | Repeat-edit mock-state regression, rejected-decision copy, `crm.spec.ts` repeat-edit E2E, 18/18 live reference integrity, final integrated capture (22/22), verification and handoff | Audited; stopped for review |
+| Closure workstream | Mobile density (`Directory.tsx`, `Members.tsx`, `customers.css`, `members.css`), truthful search copy, `contract-handoff.md` proposal, `crm-parity/interaction/` recordings | Closed & integrated |
+
+- [x] Verify all 18 live UX-03 Figma reference PNGs against `provenance.json` (recover missing member-review reference) and preserve `22/22` before states.
+- [x] Extend typed contracts/fixtures with optional fields only; centralize copy in `copy/crm.ts`; keep shared tokens and `< 500` lines per file.
+- [x] Refine Customer Management (`UI-CR-01`–`UI-CR-03`): KPI icons/details, segmentation link, `3 Item` badge, `<dl>` privacy boundaries, 6-column Directory + walk-in strip + mobile cards, Profile hero & EditProfile dialog.
+- [x] Refine Membership (`UI-CR-06`–`UI-CR-09`): underline subnav, `NIK Tidak Wajib` & pilot tariff pills, tablet/mobile card reflow, `<dl>` review metadata & applicant quote/version-lock, locked `Kebijakan Harga` switches.
+- [x] Refine Relations & Interaction (`UI-CR-04`, `UI-CR-05`, `UI-CR-10`–`UI-CR-12`): transaction filter header/timeline dots, chat transcript split + `SES-881` redaction, complaints toolbar/isolation notice, public vs internal timeline cards, mobile `UI-CR-12` Bottom Sheet with Escape/focus restore.
+- [x] Preserve policy-disabled actions, tenant isolation, and truthful mock data without inventing unapproved records or cross-role routes.
+- [x] Audit fixes: paid/unpaid mobile labels, wrapping masked contact, rejected request/member status isolation, chronological activity, unlinked chat redaction, follow-up feedback/focus, repeat-edit mock state, and truthful rejected-decision copy; add focused regression tests.
+- [x] Run `typecheck`, `lint`, Vitest (**21 files, 140/140**), `mock-preview` build, default-build rejection, Astryx Doctor (**17 pass / 0 warn / 0 fail**), serial Playwright E2E (**39/39**), protected baseline (**96/96**), and **22/22** integrated after captures (0 page errors/overflow).
+- [x] **Final closure pass:** compact mobile directory & member-review density against the supplied side-by-side comparisons (`crm-directory-page`/`crm-review-page` scope; decisions stay locked, policy info stays reachable via the new `<details>` disclosure); correct search label to masked-contact matching with regression tests; document the **proposed** `POST /api/v1/customers/search` contract in `04-integration/contract-handoff.md`; record **10/10** interaction videos (five flows × normal/reduced motion) via `crm-parity/interaction/record.mjs`; frozen-build default **4-worker** E2E **39/39 (`17.8s`)**; Vitest **141/141**; closure capture **22/22, 0 failures**; baseline **96/96 unchanged**.
+- [ ] Historical RC 1.1 verification, approval/implementation of the proposed search & pagination contract, and browsing the aggregate 182 accounts: blocked pending Figma REST access, product/API approval, and Stage 03 backend; not silently implemented.
+- [x] Publish [`02-frontend/crm-refinement-report.md`](02-frontend/crm-refinement-report.md) (§6 closure addendum) and update docs; stop cleanly before POS refinement, FE-07+, or Golang backend.
+- [x] **APPROVED (28 Nov 2026):** product owner granted a **scoped G1** for the completed CRM & Membership scope; recorded in [`delivery-gates.md`](delivery-gates.md). Proposed `POST /api/v1/customers/search` contract stays pending separate approval; global G1 and G2–G4 unchanged. All CRM evidence, recordings, tests, policy restrictions, and mock boundaries preserved untouched.
+- [ ] FE-07 (Supplier) execution plan prepared in [`02-frontend/fe07-supplier-execution-plan.md`](02-frontend/fe07-supplier-execution-plan.md); **implementation awaits explicit authorization**.
+
+FE-07+, POS refinement, and the Golang backend (`03-backend/`) remain paused. Gates: `G0` Approved · **G1 scoped CRM/UX-03 Approved (28 Nov 2026)** · global G1 and G2–G4 unchanged. No Git repository exists.
+
+---
+
+## Previous batch tasks (historical)
+
+# Current batch — Admin & Management Gerai Refinement (`UI-AD-01`–`UI-AD-11` / UX-02)
+
+| Owner | Files/responsibility | State |
+|---|---|---|
+| Subagent 01 (Shell) | `design/shells.tsx`, `app/WorkspacePages.tsx` shell integration, `copy/common.ts` | Integrated & verified |
+| Subagent 02 (Core) | `Dashboard`, `Organization`, `StoreProfile`, `ActivityHistory`, `admin.css`, core `copy/admin.ts` | Integrated & verified |
+| Subagent 03 (Access) | `Team`, `RoleMatrix`, `Approvals`/`ApprovalDetail`, `Account`, `Notifications`, dialogs | Integrated & verified |
+| Main | Figma reference export (26 frames + provenance), contracts/fixtures, consolidated parity pass, shared copy/styles, tests, visual QA, docs | Complete; stopped for review |
+
+- [x] Export 26 UX-02 live Figma references to `admin-parity/reference/` with `provenance.json`; capture before/after states per subagent.
+- [x] Align shell: search placeholder, sidebar approvals badge `3`, `1 shift aktif` subtitle, `KSU Harapan` short name, centralized `Esc` label.
+- [x] Align core: compact dashboard activity list, paid/shift summaries, low-stock labels, org contact panel + hours column, store public-link/timezone/switch rows, activity `Pelaku`/`Kategori` columns with linked summaries.
+- [x] Align access: roles matrix grants (no `Sesuai grant`), approvals tab/category counts and type labels, approval detail product/SKU/role/difference/note + `Tinjau Konflik Stok` (disabled), account phone + placeholders.
+- [x] Extend typed contracts/fixtures with optional fields only; keep all copy in `src/copy/`; preserve policy-disabled actions and scope exceptions.
+- [x] Update unit tests (`AdminScreens.test.tsx`, `admin/access.test.tsx`, `shells.interaction.test.tsx`) and `tests/e2e/admin.spec.ts` (mobile card locator, held-opname button name).
+- [x] Pass typecheck, lint, Vitest 118/118, mock-preview build, default-build rejection, Astryx Doctor 17/0/0, Playwright E2E 39/39, protected baseline 72/72.
+- [x] Capture `41/41` after states with `capture-after.mjs` (0 errors, 0 overflow) and publish [`admin-refinement-report.md`](02-frontend/admin-refinement-report.md).
+
+FE-07+, CRM refinement and the Golang backend (`03-backend/`) remain paused. Gates unchanged. No Git repository exists.
+
+---
+
+## Previous batch tasks (historical)
+
+# Current batch — Platform Console Refinement (`UI-PL-01`–`UI-PL-22`)
+
+| Owner | Files/responsibility | State |
+|---|---|---|
+| Subagent 01 | `PlatformShell.tsx`, `platform-shell.css`, `PlatformLayer.tsx`, `PlatformNavigation.tsx`, `PlatformIcon.tsx`, `copy/platformShell.ts` | Integrated & verified |
+| Subagent 02 | `Overview`, `Organizations`, `Stores`, `Access` (8-account directory + Matrix + Security Drawer), `Lifecycle`, `Account`, `presentation`, `platform-core.css`, `copy/platformCore.ts` | Integrated & verified |
+| Subagent 03 | `Audit`, `Security`, `Features`, `AiConfig`, `AiUsage`, `Analytics`, `Support`, `Announcements`, `Health`, `Settings`, `platform-services.css`, `copy/platformServices.ts` | Integrated & verified |
+| Main | `fixtures/platform.ts` reconciliation, `platform.css` metric/surface parity, drawer/E2E compatibility fixes, `PlatformShell.test.tsx`, `PlatformScreens.test.tsx`, `platform.spec.ts`, visual QA & handoff | Complete; stopped for review |
+
+- [x] Attach `platformCoreSeed` and reconcile AI metrics (`KTS-JBR` `20.510`/`7,8 Jt`/`Rp 628.000`/`61%`, `KWM-BDG` `0`) in `src/application/fixtures/platform.ts`.
+- [x] Build `PlatformShell` with RAUT icons, Org Switcher, `⌘K` Command Palette, Notification Popover, Account Menu, rail toggle, and persistent mobile drawer/bottom dock.
+- [x] Complete `UI-PL-01`–`UI-PL-22` Core & Services layouts, 8-account directory, Permission Matrix, `Peringatan Akses (1)` 403 isolation view, and guarded modals/drawers.
+- [x] Pass `typecheck`, `lint`, Vitest (`100/100`), `mock-preview` build, default-build rejection, Astryx Doctor (`17 pass / 0 warn / 0 fail`), Playwright E2E (`39/39`), and 65/65 protected baseline hash checks.
+- [x] Capture & inspect `56/56` post-refinement visual states across Desktop/Tablet/Mobile (`0` errors, `0` overflows) and publish [`platform-refinement-report.md`](02-frontend/platform-refinement-report.md).
+
+FE-07+ and Golang backend (`03-backend/`) remain paused. Gates unchanged.
+
+---
+
+## Previous batch tasks (historical)
+
+# Current batch — Frontend Interaction & Motion Polish
+
+| Owner | Files/responsibility | State |
+|---|---|---|
+| Subagent 01 | design/motion.css, motion guards, installed Astryx capability audit | Integrated |
+| Subagent 02 | shells, navigation-motion.css, modal focus helper, shared button accessibility, navigation regression tests | Integrated |
+| Subagent 03 | feature operational feedback/styles, modal consumers, quantity/payment/order regression tests | Integrated |
+| Main | Entry/fallback/focus integration, final corrections, dynamic playback/touch tests, recordings, visual review, standards and full validation | Complete; stopped for review |
+
+- [x] Preserve existing interfaces, routes, business rules, authoritative state and API contracts.
+- [x] Establish central motion tokens and live reduced-motion behavior; retain Astryx built-ins.
+- [x] Refine existing navigation/overlays and actual operational feedback; do not add absent features.
+- [x] Verify keyboard trapping/restoration, scroll/inert ownership, uncertainty locks and rapid actions.
+- [x] Typecheck/lint, 99 unit/integration, 39 E2E, mock-preview build, default guard, Doctor.
+- [x] Capture six browser recordings with normal/reduced preferences and all three viewports.
+- [x] Inspect 39 settled samples; retain 35 exact and four reviewed differences honestly.
+- [x] Update DESIGN, ARCHITECTURE, AGENTS, testing guide, PROGRESS and CHECKPOINT.
+- [x] Submit [consolidated report](02-frontend/interaction-motion-report.md) and stop for review.
+
+FE-07+, other feature phases and backend remain unassigned. Gates unchanged.
+
+---
+
+## Previous batch tasks (historical)
+
+# Current batch — Frontend architecture refactoring
+
+FE-07+ is paused. No backend or feature expansion is assigned.
+
+| Owner | File ownership | Status |
+|---|---|---|
+| Subagent 01 | Production feature TSX, feature-local POS terminal hook | Integrated |
+| Subagent 02 | Production application contracts/fixtures/mock operations | Integrated |
+| Subagent 03 | New architecture/scope regression tests and visual script | Integrated |
+| Main | App composition, adapter error copy, AGENTS/ARCHITECTURE, integration, final checks and handoff | Completed; stopped for user review |
+
+- [x] Preserve existing screen exports, routes, contracts, DOM/styles and Astryx components.
+- [x] Decompose oversized screens, contracts, fixtures and mock adapter by responsibility.
+- [x] Keep one authoritative state and fix identified cross-store leaks.
+- [x] Add architecture standards and six guards; retain all existing tests.
+- [x] Run typecheck, lint, 86 unit/integration tests, 29 E2E, mock-preview build, default-build rejection and Doctor.
+- [x] Complete and record desktop/tablet/mobile before/after visual comparison: 39/39, zero changed pixels.
+- [x] Record known Figma parity limitations, missing RTK.md and no-Git gap.
+- [x] Submit consolidated review report and stop; do not self-approve or begin FE-07+.
+
+[Report](02-frontend/architecture-refactoring-report.md) · [Architecture](ARCHITECTURE.md)
+
+---
+
+## Previous FE-06 task record (historical)
+
+# Tasks — Stage 02 Frontend Batch FE-06 (Retail Operations)
+
+## Ownership Map
+- **Main Coordinating Agent:** `PROGRESS.md`, `TASKS.md`, `CHECKPOINT.md`, `02-frontend/testing-guide.md`, `04-integration/contract-handoff.md`, `frontend/src/App.tsx`, `frontend/src/copy/{common,index}.ts`, `frontend/src/application/{access,contracts,fixtures,mock,mock.test}.ts`
+- **Subagent 01 (Cashier POS):** `frontend/src/copy/pos.ts`, `frontend/src/features/pos.css`, `frontend/src/features/PosScreens.tsx`, `frontend/src/features/PosScreens.test.tsx`, `frontend/tests/e2e/pos.spec.ts`
+- **Subagent 02 (Orders & Fulfillment):** `frontend/src/copy/orders.ts`, `frontend/src/features/orders.css`, `frontend/src/features/OrdersScreens.tsx`, `frontend/src/features/OrdersScreens.test.tsx`, `frontend/tests/e2e/orders.spec.ts`
+- **Subagent 03 (Products & Inventory):** `frontend/src/copy/inventory.ts`, `frontend/src/features/inventory.css`, `frontend/src/features/InventoryScreens.tsx`, `frontend/src/features/InventoryScreens.test.tsx`, `frontend/tests/e2e/inventory.spec.ts`
+
+## Task Checklist
+
+### Phase 1 — Shared Contracts, Authoritative Mock State & Routing
+- [x] Read UX-04, UX-05, UX-06 handoffs, `contract-handoff.md`, `access.ts`, and `App.test.tsx`
+- [x] Define typed DTOs & `CandidateApi` methods in `frontend/src/application/contracts.ts`
+- [x] Seed canonical 8-SKU catalog (with EAN-13 & private HPP), online orders (`ORD-2026-0214..0194`), shifts (`SHF-081`/`080`), sales, hold drafts, returns (`RET-2026-004`), read-only ledger, stocktakes (`OPN-2026-019`), and damaged stock in `frontend/src/application/fixtures.ts`
+- [x] Implement one authoritative mock state in `frontend/src/application/mock.ts` enforcing reservation locks, unpaid separation, idempotent pickup settlement, immutable historical receipts, and private HPP stripping
+- [x] Update role/area routing in `frontend/src/application/access.ts`, `frontend/src/App.tsx`, and `frontend/src/copy/{common,index}.ts`
+
+### Phase 2 — Parallel Subagents (Isolated File Ownership)
+- [x] **Subagent 01 — Cashier POS (`UI-POS-01..13` + `/pos/pickup`):** Custom POS terminal, shift open/close reconciliation, barcode/SKU search, Grid/List views, customer lookup drawer, hold/resume drafts, stock conflict & `T17` network recovery, cash tender, receipt archive reprint, pickup settlement, policy-locked returns (`7` unit tests + `4` E2E specs)
+- [x] **Subagent 02 — Orders & Fulfillment (`UI-OR-01..08`):** Order queue, unpaid-vs-paid integrity banner, preparation checklist with shortage guard (`ORD-2026-0213`), ready confirmation dialog, POS pickup handoff (no duplicated cash logic), `NEW` cancellation releasing reservations once, `#KLH-2026-042` assistance modal, and `EXPIRED` policy switch (`8` unit tests + `4` E2E specs)
+- [x] **Subagent 03 — Products & Inventory (`UI-IN-01..14`):** Product directory/create/edit/media-barcode, categories & integer units policy gates, multi-bucket balances (`Tersedia = Fisik − Direservasi`), balance detail & active reservations, read-only stock ledger, stocktake queue/draft & `OPN-2026-019` conflict review, damaged stock & `UI-IN-13` guarded adjustment dialog, and low-stock alerts with `FE-07` entry point (`8` unit tests + `2` E2E specs)
+
+### Phase 3 — Integration, Verification & Handoff
+- [x] Add cross-module invariant unit tests in `frontend/src/application/mock.test.ts` (`11/11` passed)
+- [x] Fix mobile `390×844` POS single-column grid in `pos.css` and SPA navigation in FE-06 E2E specs
+- [x] Run full verification gate: `typecheck` (`0`), `lint` (`0/0`), `vitest` (`9/9` files, `69/69` tests), `mock-preview` build, default-build guard, `astryx doctor --built dist` (`18 pass, 0 warn, 0 fail`), `playwright` (`29/29` in `11.7s`)
+- [x] Run Desktop (`1440×900`), Tablet (`820×900`), and Mobile (`390×844`) visual QA (`12/12` FE-06 checks: `0` console errors, `0` horizontal overflow) and visually verify screenshots against Figma RC 1.1
+- [x] Update `PROGRESS.md`, `TASKS.md`, `CHECKPOINT.md`, `02-frontend/testing-guide.md`, and `04-integration/contract-handoff.md`, then stop for review
+
+### Next Batch (Blocked Pending User Review & Explicit Assignment)
+- [ ] Review and approve FE-06 before starting `FE-07+` (Suppliers & Procurement, Reports & Analytics, Settings Consolidation, Customer Storefront)
+- [ ] Stage 03 Golang backend (`03-backend/`) remains blocked until Stage 02 `G2` handoff approval
+

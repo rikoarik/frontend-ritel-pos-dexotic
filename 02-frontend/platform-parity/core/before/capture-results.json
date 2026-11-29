@@ -1,0 +1,229 @@
+[
+  {
+    "name": "01-overview",
+    "path": "/platform",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "02-organizations",
+    "path": "/platform/organizations",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "03-create-organization",
+    "path": "/platform/organizations/new",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "04-organization",
+    "path": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "05-status-dialog",
+    "path": "/platform/organizations/ksu-harapan",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": true
+  },
+  {
+    "name": "04-stores-tab",
+    "path": "/platform/organizations/ksu-harapan",
+    "action": "Gerai & Kesiapan",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "04-quota-tab",
+    "path": "/platform/organizations/ksu-harapan",
+    "action": "Kuota & Fitur",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "04-access-tab",
+    "path": "/platform/organizations/ksu-harapan",
+    "action": "Siklus Hidup & Akses",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "06-stores",
+    "path": "/platform/stores",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "07-create-store",
+    "path": "/platform/stores/new",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "08-store-detail",
+    "path": "/platform/stores/harapan-pusat",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "09-access",
+    "path": "/platform/access",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "09-invite-dialog",
+    "path": "/platform/access",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": true
+  },
+  {
+    "name": "12-lifecycle",
+    "path": "/platform/organizations/knb-maros/lifecycle",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "12-archive-dialog",
+    "path": "/platform/organizations/knb-maros/lifecycle",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": true
+  },
+  {
+    "name": "13-users",
+    "path": "/platform/users",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "13-user-drawer",
+    "path": "/platform/users",
+    "action": "Detail",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "13-operators",
+    "path": "/platform/users",
+    "action": "Operator Platform",
+    "width": 1440,
+    "height": 900,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "01-mobile",
+    "path": "/platform",
+    "action": null,
+    "width": 390,
+    "height": 844,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "02-mobile",
+    "path": "/platform/organizations",
+    "action": null,
+    "width": 390,
+    "height": 844,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "04-mobile",
+    "path": "/platform/organizations/ksu-harapan",
+    "action": null,
+    "width": 390,
+    "height": 844,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "09-mobile",
+    "path": "/platform/access",
+    "action": null,
+    "width": 390,
+    "height": 844,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "13-mobile",
+    "path": "/platform/users",
+    "action": null,
+    "width": 390,
+    "height": 844,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  },
+  {
+    "name": "02-tablet",
+    "path": "/platform/organizations",
+    "action": null,
+    "width": 768,
+    "height": 1024,
+    "actionError": null,
+    "overflow": false,
+    "unavailableOverlay": false
+  }
+]

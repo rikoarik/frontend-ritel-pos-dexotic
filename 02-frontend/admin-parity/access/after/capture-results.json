@@ -1,0 +1,26 @@
+[
+  {
+    "name": "04-invite",
+    "viewport": "desktop",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile",
+    "viewport": "mobile",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  },
+  {
+    "name": "04-invite-mobile-sheet",
+    "viewport": "sheet",
+    "route": "settings/team",
+    "overlay": "invite",
+    "errors": [],
+    "horizontalOverflow": false
+  }
+]
