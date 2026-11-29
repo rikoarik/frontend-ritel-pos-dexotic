@@ -44,6 +44,10 @@ Setelah otorisasi tercatat, tiga jalur FE-00 berjalan paralel dengan kepemilikan
 | FE-09 | Customer: landing, storefront, chat, catalog, cart, checkout, orders, member | Mobile-first safe area/keyboard; guest merge; fallback AI; no online payment |
 | FE-10 | Auth/recovery seluruh surface dan hardening | Reset/invite/error states; mobile/browser checks; mock journey E2E; no secret |
 
+### Delivery record · UX-10/11/12 · 29 November 2026
+
+The authorized mock frontend execution of UX-10 Storefront & Shopping, UX-11 Authentication & Account and UX-12 Responsive Consolidation is complete and stopped for review. See [`fe09-10-execution-plan.md`](fe09-10-execution-plan.md) and [`fe09-10-closure-report.md`](fe09-10-closure-report.md). Implemented mock screens include public landing/catalog/product detail, shared catalog/chat cart, deterministic chat matching, and explicit unavailable/disabled checkout/auth boundaries. The roadmap's customer-owned order history, membership/help decisions and authenticated account journeys remain unavailable until customer credentials/session fixtures, ownership rules and policy decisions exist; no related data or permissions were invented. This is a work-completion record only: no gate was advanced and no backend integration began.
+
 Tiap fase baca [screen registry](../01-ui-ux/screen-registry.md) dan handoff final, implement route yang disetujui, reuse primitives, lakukan component test dan browser test, review screenshot, catat ID coverage. Jangan menggunakan jumlah 122 sebagai target halaman. Jika desain belum menyetujui aksi atau policy, buat disabled state atau keluarkan dari build sesuai keputusan. Implement basic auth/scope navigation di FE-00; recovery lengkap FE-10. 
 
 ## Contract-first adapter

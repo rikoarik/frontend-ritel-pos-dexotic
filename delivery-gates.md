@@ -8,7 +8,9 @@ Snapshot historis saat audit UX-13: draf desain UX-00..UX-12 dan paket **DESIGN 
 
 **Pembaruan 29 November 2026 — G1 tercakup (scoped) untuk Supplier & Goods Receiving:** lihat bagian **G1 tercakup (scoped) — FE-07 Supplier & Goods Receiving (UX-07) · 29 November 2026** di bawah. Persetujuan hanya mencakup mock frontend terverifikasi dan tidak mengubah gate global atau memberi otorisasi FE-08/backend.
 
-**Pembaruan 29 November 2026 — Otorisasi eksekusi FE-08:** product owner mengotorisasi implementasi mock frontend UX-08 Reports dan UX-09 Settings & Audit berdasarkan [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md). Implementasi berhenti untuk review pada [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Ini adalah otorisasi kerja, bukan persetujuan G1; status G1 global dan G2–G4 di tabel tidak berubah. FE-09 dan backend tetap tidak dimulai.
+**Pembaruan 29 November 2026 — Otorisasi eksekusi FE-08:** product owner mengotorisasi implementasi mock frontend UX-08 Reports dan UX-09 Settings & Audit berdasarkan [`02-frontend/fe08-execution-plan.md`](02-frontend/fe08-execution-plan.md). Implementasi berhenti untuk review pada [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Ini adalah otorisasi kerja, bukan persetujuan G1; status G1 global dan G2–G4 di tabel tidak berubah. Pada pembaruan ini FE-09 belum dimulai; catatan eksekusinya tercatat terpisah di bawah.
+
+**Pembaruan 29 November 2026 — FE-09/10 mock frontend berhenti untuk review:** scope UX-10 Storefront & Shopping, UX-11 Authentication & Account, dan UX-12 Responsive Consolidation dikerjakan berdasarkan execution plan [`02-frontend/fe09-10-execution-plan.md`](02-frontend/fe09-10-execution-plan.md) dan handoff [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). Catatan ini merekam pekerjaan yang diotorisasi, bukan persetujuan G1; tidak ada gate yang dimajukan. Backend integration belum dimulai.
 
 | Gate | Required evidence | Owner/approval | Status |
 |---|---|---|---|

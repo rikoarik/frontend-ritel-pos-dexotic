@@ -1,3 +1,16 @@
+# Stage 02 UX-10/11/12 Progress — Customer Preview & Responsive Consolidation — 29 November 2026
+
+FE-09/10 customer-facing UX-10 Storefront & Shopping, UX-11 Authentication & Account, and UX-12 Responsive Consolidation are implemented within the mock frontend and stopped for review. The source-grounded plan is [`02-frontend/fe09-10-execution-plan.md`](02-frontend/fe09-10-execution-plan.md); closure evidence is [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). This authorization does not advance G1/G2/G3/G4 or authorize backend integration.
+
+- Added public store landing/catalog/product detail, shared catalog/chat/cart state, deterministic catalog phrase matching, truthful checkout boundary, and non-public/closed-store states. Exact catalog fixture values remain owned by the shared mock adapter; no HPP, SKU, reserved or physical counts are projected publicly.
+- Customer order/account/auth pages remain gated because there are no customer credentials or authentication service in the existing fixtures. Login, registration, recovery, checkout confirmation, and email delivery are explicitly disabled; no customer identity, transaction, or success event is fabricated.
+- Visual/interaction evidence: [`02-frontend/fe09-10-parity/`](02-frontend/fe09-10-parity/) includes desktop and mobile/reduced-motion captures. Live Figma composition is substantially followed; product photography/assets are unavailable locally, so neutral placeholders remain. Historical RC 1.1 parity is not asserted.
+- Verification: typecheck/lint PASS; Vitest 28 files / 175 tests PASS; mock-preview build PASS (2,549 modules; existing >500 kB main chunk warning); Astryx Doctor PASS (17/0/0/12); Playwright suite 56 tests / 4 workers is the final frozen-build run (see closure report); default build stage guard and protected baseline are recorded there.
+- All earlier workstreams remain protected. This batch changes only customer routes/composition and adds the customer preview adapter/contracts/features/copy/tests; historical fixtures and backend files are unchanged.
+- Review boundary: stop after UX-10/11/12. Do not advance global approval gates, begin another FE phase, or implement backend integration.
+
+---
+
 # FE-08 Closure Progress — Reports, Settings & Audit — 29 November 2026
 
 FE-08 (`UX-08 Reports`, `UX-09 Settings & Audit`) implementation and mock verification are complete and stopped for review. User authorization was limited to this frontend scope. **No G1/G2/G3/G4 status changed; do not start FE-09 or backend integration.** UX-08 and UX-09 remain `DRAFT / PENDING REVIEW`.

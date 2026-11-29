@@ -1,0 +1,47 @@
+.customer-detail-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 16px; }
+.customer-order-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.customer-order-card, .customer-policy-card, .customer-support-thread { border: 1px solid var(--rp-border); border-radius: 12px; padding: 16px; background: var(--rp-surface); }
+.customer-order-card header, .customer-support-thread header, .customer-status-row, .customer-receipt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.customer-order-card header p, .customer-muted, .customer-order-card small, .customer-facts dt, .customer-message small { color: var(--rp-muted); }
+.customer-order-card p { margin: 5px 0 0; font-size: .88rem; }
+.customer-code, .customer-pickup strong { font-family: 'IBM Plex Mono', monospace; }
+.customer-code { font-weight: 600; color: var(--rp-text); }
+.customer-order-card__summary, .customer-total, .customer-receipt-money { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rp-border); }
+.customer-inline-link { display: inline-flex; margin-top: 12px; gap: 8px; color: var(--rp-accent); font-weight: 600; text-decoration: none; }
+.customer-inline-link:focus-visible, .customer-account-links a:focus-visible { outline: 2px solid var(--rp-accent); outline-offset: 3px; }
+.customer-status-row { align-items: center; justify-content: flex-start; margin-bottom: 18px; }
+.customer-pickup { display: grid; gap: 4px; padding: 18px; margin: 12px 0 22px; border-radius: 12px; text-align: center; background: var(--rp-accent-soft); }
+.customer-pickup strong { color: var(--rp-accent); font-size: 1.8rem; letter-spacing: .06em; }
+.customer-pickup small { color: var(--rp-muted); }
+.customer-item-list { list-style: none; padding: 0; margin: 0; }
+.customer-item-list li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rp-border); }
+.customer-item-list li span, .customer-item-list li small { display: block; }
+.customer-item-list small { margin-top: 4px; color: var(--rp-muted); }
+.customer-total { font-size: 1.08rem; font-weight: 700; border-bottom: 0; }
+.customer-action { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.customer-action small { color: var(--rp-muted); }
+.customer-policy-card { margin-top: 18px; background: var(--rp-surface-muted); display: grid; gap: 6px; }
+.customer-policy-card p { margin: 0; color: var(--rp-muted); }
+.customer-facts { display: grid; gap: 12px; margin: 16px 0 0; }
+.customer-facts--grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.customer-facts dt { font-size: .86rem; }
+.customer-facts dd { margin: 4px 0 0; font-weight: 600; }
+.customer-account-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.customer-account-links a { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--rp-border); border-radius: 12px; text-decoration: none; color: var(--rp-text); background: var(--rp-surface); }
+.customer-account-links a > span:nth-child(2) { display: grid; gap: 3px; flex: 1; }
+.customer-account-links small { color: var(--rp-muted); }
+.customer-link-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--rp-accent-soft); color: var(--rp-accent); font: 600 .76rem 'IBM Plex Mono', monospace; }
+.customer-form { display: grid; max-width: 620px; gap: 16px; }
+.customer-form label { display: grid; gap: 6px; font-weight: 600; }
+.customer-form input, .customer-form textarea { border: 1px solid var(--rp-border); border-radius: 8px; padding: 10px 12px; color: var(--rp-text); font: inherit; background: var(--rp-surface); }
+.customer-form textarea { min-height: 88px; resize: vertical; }
+.customer-form-actions { display: flex; gap: 16px; align-items: center; }
+.customer-empty { padding: 24px; text-align: center; color: var(--rp-muted); }
+.customer-support-thread + .customer-support-thread { margin-top: 12px; }
+.customer-support-thread h3 { margin: 14px 0; }
+.customer-message { padding: 12px; margin-top: 8px; border-radius: 10px; background: var(--rp-surface-muted); }
+.customer-message small { margin-left: 8px; }
+.customer-message p { margin: 6px 0 0; }
+.customer-receipt-head { padding: 12px 0 18px; }
+@media (max-width: 760px) { .customer-detail-grid, .customer-account-links { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .customer-account-links a { scroll-behavior: auto; } }

@@ -1,8 +1,10 @@
 # DESIGN — Product UI/UX standards
 
-> **Status 27 November 2026:** desain greenfield mencakup UX-00..UX-12 sebagai draft editable di Figma (`e7EEYLU4Z3V6CxIwEXPoXw`), handoff per modul, serta **refinement pass terarah UX-01 & UX-01B** ([handoff-platform-refinement.md](handoff-platform-refinement.md)). UX-13 mengaudit dan menyiapkan **DESIGN RELEASE CANDIDATE — PENDING APPROVAL**. **Gate G1 tetap Pending**; belum ada implementasi frontend atau backend.
+> **Status 29 November 2026:** desain greenfield mencakup UX-00..UX-12 sebagai draft editable di Figma (`e7EEYLU4Z3V6CxIwEXPoXw`), handoff per modul, serta refinement terarah. UX-13 menyiapkan **DESIGN RELEASE CANDIDATE — PENDING APPROVAL**. G1 global tetap Pending. Mock frontend Stage 02 mencakup batch yang dicatat di bawah; belum ada backend/integrasi produksi.
 
 > **Catatan implementasi 29 November 2026:** FE-07 (`UI-SU-01`–`UI-SU-08`) mengimplementasikan UX-07 hanya sebagai mock frontend dalam [`02-frontend/supplier-refinement-report.md`](../02-frontend/supplier-refinement-report.md). Figma live UX-07 frames and existing `--rp-*` tokens, Astryx components and Raut thin icon conventions informed the refinement. This scoped implementation does not change the design-release or G1 gate status and does not claim historical RC 1.1 parity.
+
+> **Catatan implementasi 29 November 2026:** UX-10 Storefront & Shopping, UX-11 Authentication & Account, dan UX-12 Responsive Consolidation telah diimplementasikan dalam lingkup mock FE-09/10 dan dihentikan untuk review pada [`02-frontend/fe09-10-closure-report.md`](../02-frontend/fe09-10-closure-report.md). Live Figma compositions informed the layout; approved local product photography was unavailable, so neutral placeholders remain. Customer auth/order history and checkout confirmation remain unavailable because credentials/session fixtures and an authorized checkout action do not exist. No G1 status or product policy was changed.
 
 Versi 0.9 (baseline UX-10..12; UX-13 adalah paket audit, bukan perubahan versi produk). Nama brand/logo final belum ditentukan. Ritel POS adalah label proyek. Lanjutkan draft Figma yang ada; gunakan Figtree dan IBM Plex Mono yang sudah ditetapkan. Tujuan: high-fidelity interface produk, bukan tutorial, dokumen teknis, ataupun showcase test.
 

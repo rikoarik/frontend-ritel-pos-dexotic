@@ -1,6 +1,6 @@
 # Frontend architecture
 
-The current implementation is the Stage 02 mock frontend through FE-08. FE-07 supplies UI-SU-01–UI-SU-08; FE-08 supplies the mock-only Reports and Settings & Audit scope. FE-09, Go services, persistence, HTTP integration, and production security remain outside this batch. Figma RC 1.1 (`2426561221763865012`) remains the named visual baseline; live-frame review does not establish historical-version parity or design approval.
+The current implementation is the Stage 02 mock frontend through the authorized mock scope of FE-09/10 UX-10 Storefront & Shopping, UX-11 Authentication & Account and UX-12 Responsive Consolidation. FE-07 supplies UI-SU-01–UI-SU-08; FE-08 supplies mock-only Reports and Settings & Audit. Go services, persistence, HTTP integration and production security remain outside this batch. Figma RC 1.1 (`2426561221763865012`) remains the named visual baseline; live-frame review does not establish historical-version parity or design approval.
 
 ## Composition and dependency direction
 
@@ -11,7 +11,9 @@ features/{platform,admin,crm,
           pos,orders,inventory,
           suppliers,receiving,
           supplierReturns,reports,
-          settings} task pages, forms, dialogs, feature hooks and presentation
+          settings,storefront,
+          customerChat,
+          customerAccount} task pages, forms, dialogs, feature hooks and presentation
 features/ui.tsx                 existing shared feature UI and formatting
 application/contracts/          typed domain DTOs and CandidateApi interface
 application/mock/               scoped domain operations over one injected context
@@ -19,6 +21,8 @@ application/fixtures/           deterministic domain seed data (mock/test only)
 design/                         existing Astryx-backed primitives, shells, tokens
 copy/                           centralized Indonesian UI copy
 ```
+
+Customer-facing UX-10/11/12 presentation is owned by `app/CustomerWorkspace.tsx`, `features/storefront/`, `features/customerChat/`, `features/customerAccount/` and matching `copy/customer*.ts`. The public read-only `CustomerPreviewApi` DTO is in `application/contracts/customer.ts`; `application/mock/customerPreview.ts` projects approved customer-safe values from the same `createMockApi()` context. It exposes sellable availability and public prices, not HPP, SKU or physical/reserved/damaged counts. The deterministic chat phrase matcher is frontend preview behavior, not an AI service. Customer authentication/session fixtures do not exist, so auth, account/order history and checkout confirmation are unavailable/disabled; no order mutation is implemented.
 
 FE-07's supplier, receiving and supplier-return feature folders own their screens; domain types, deterministic seeds and adapter operations live in the corresponding `application/contracts/suppliers.ts`, `application/fixtures/suppliers.ts` and `application/mock/suppliers.ts`. These operations share the existing mock context and inventory state. Operations reads suppliers and may save receipt drafts; existing inventory HPP grants govern cost visibility; supplier writes and posting stay admin-only; post-posting returns remain policy-locked. This records current mock behavior, not a backend permission decision.
 
@@ -48,7 +52,7 @@ TypeScript checks unused local symbols and parameters. ESLint checks hooks and s
 
 For a batch handoff run typecheck, lint, all unit/integration tests, the `mock-preview` build, the default-build rejection guard, Astryx Doctor and all Playwright E2E tests. Compare before/after screenshots at desktop, tablet and mobile sizes with fixed fonts, fixtures and browser state. State exactly which routes and dialogs were sampled. Pixel equality only establishes regression evidence for those samples; it does not certify every state or independently prove historical Figma parity.
 
-See [the refactoring report](02-frontend/architecture-refactoring-report.md) for file sizes, extracted responsibilities, residual findings, test results and visual evidence. The repository currently has no `.git`; do not silently initialize one or claim commits.
+See [the refactoring report](02-frontend/architecture-refactoring-report.md) for file sizes, extracted responsibilities, residual findings, test results and visual evidence. The current UX-10/11/12 customer files are below the 500-line review threshold; detailed changed-file counts and frozen-build evidence are in [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). The working repository uses its existing `main` and `origin` workflow.
 
 ## Interaction and motion layer
 
@@ -58,4 +62,4 @@ Existing Astryx interaction controllers remain authoritative for their controls.
 
 Synchronous mock calls stay synchronous: no artificial pending period, skeleton timer or success delay. Suspense loading decoration is rendered only while a real lazy import is pending. Response/error/value feedback is immediate and animation never blocks a financial, quantity or navigation action. Reduced-motion tokens remove travel and scale. Test state and focus during animation, including rapid interruption and invalid payment recovery.
 
-The permanent operational standards are in AGENTS.md and 01-ui-ux/DESIGN.md. FE-08 implementation scope, actual verification, Figma comparison, and remaining gaps are recorded in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Dynamic motion evidence and the earlier FE-00–FE-06 verification remain in [`02-frontend/interaction-motion-report.md`](02-frontend/interaction-motion-report.md).
+The permanent operational standards are in AGENTS.md and 01-ui-ux/DESIGN.md. FE-08 implementation scope, actual verification, Figma comparison, and remaining gaps are recorded in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). UX-10/11/12 scope, verification, reference comparison and remaining gaps are in [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). Dynamic motion evidence and the earlier FE-00–FE-06 verification remain in [`02-frontend/interaction-motion-report.md`](02-frontend/interaction-motion-report.md).

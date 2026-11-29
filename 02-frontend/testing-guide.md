@@ -1,3 +1,17 @@
+# UX-10/11/12 storefront verification — 29 November 2026
+
+Implementation handoff: [`fe09-10-closure-report.md`](fe09-10-closure-report.md). Run from `frontend/` against the frozen `mock-preview` build.
+
+- `npm run typecheck`: PASS; `npm run lint`: PASS; `npm test -- --reporter=dot`: **28 files / 175 tests PASS**.
+- `npm run build`: PASS (2,549 modules; existing >500 kB main-chunk warning). Default `npx vite build` is expected to fail with the stage-guard message. Astryx Doctor: **17 pass / 0 warn / 0 fail / 12 info**.
+- `npm run test:e2e -- --workers=4`: **56/56 PASS**; suite includes UX-10/11/12 customer flows and CRM, inventory, POS, supplier, FE-08, admin and platform protections.
+- Customer browser coverage: public store fixture values and catalog filtering/reset; seeded sample cart Rp107.000 across catalog/chat; catalog phrase-match preview, stock-capped add, unavailable sold-out product; checkout remains disabled and creates no order; private orders/auth remain gated; closed store remains unavailable; mobile/reduced motion has no horizontal overflow; chat drawer focus/Escape/restoration covered in unit tests.
+- Capture evidence: [`fe09-10-parity/`](fe09-10-parity/) (1440px landing/catalog/chat/checkout and 390px catalog/chat with reduced motion). Landing composition was compared with live Figma UX-10 references. Product images are absent from local assets, so neutral placeholders remain. Live screenshots do not establish historical RC 1.1 parity or complete WCAG conformance.
+- Customer fixture rules: only public product identity, category, unit, price and sellable availability are projected. HPP, SKU, physical/reserved/damaged quantities are omitted. Closed store `/s/sembako-barat` is browse-only/unavailable. Customer credentials and session fixtures do not exist, so auth, registration, recovery, account/orders and checkout confirmation remain explicitly disabled; no email or order success is claimed.
+- Backend/API proposals remain unapproved and unimplemented. No historical fixture edits or unrelated-workstream changes.
+
+---
+
 # FE-08 Reports, Settings & Audit Verification — 29 November 2026
 
 Implementation handoff: [`fe08-closure-report.md`](fe08-closure-report.md). Run from `frontend/` against a frozen `mock-preview` build.

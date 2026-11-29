@@ -1,3 +1,15 @@
+# Session Checkpoint — UX-10/11/12 mock frontend complete; stopped for review — 29 November 2026
+
+- **Scope:** FE-09/10: customer storefront/shopping, catalog-backed chat, cart, checkout boundary, account/auth boundary and responsive consolidation. Implementation stopped at this scope; no backend and no approval gate advancement.
+- **Plan and handoff:** [`02-frontend/fe09-10-execution-plan.md`](02-frontend/fe09-10-execution-plan.md), [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md).
+- **Implementation:** customer public DTO and read-only projection share the existing `createMockApi()` state; public fields only. Customer users have no credentials in the current fixture model, so customer auth, account/orders and checkout confirmation are gated/disabled. Shopping chat uses deterministic catalog matching, not AI.
+- **Evidence:** screenshots at [`02-frontend/fe09-10-parity/`](02-frontend/fe09-10-parity/); landing/catalog/chat/cart/checkout and mobile reduced-motion flows. Local product images were unavailable; placeholders remain. The capture set is not historical RC 1.1 parity certification.
+- **Protected baseline:** no edits to CRM, inventory, POS, supplier, reports, settings/audit or historical fixtures; route/app composition and mock API integration are the only shared-file changes. Detailed diff and baseline command/results are in closure report.
+- **Verification:** typecheck/lint PASS; 28 Vitest files / 175 tests PASS; `mock-preview` build PASS (2,549 modules; existing >500 kB chunk warning); Doctor PASS (17/0/0/12); final 4-worker E2E, stage guard and baseline results are recorded in closure report.
+- **Review boundary:** stop here for review. Do not advance G1/G2/G3/G4, begin another frontend phase, or implement backend integration.
+
+---
+
 # Session Checkpoint — FE-08 mock implementation complete; stopped for review — 29 November 2026
 
 ## Targeted FE-08 closure verification (frozen implementation `7cec50a49653ed85a6759ab23e8b9f243c892a66`)
