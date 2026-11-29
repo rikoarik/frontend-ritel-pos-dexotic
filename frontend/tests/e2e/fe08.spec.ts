@@ -68,6 +68,34 @@ test('settings retain locked policy controls, and audit remains limited to seede
   await expect(page.getByRole('button', { name: /hapus|edit|ubah/i })).toHaveCount(0)
 })
 
+test('audit actor, action, search, date filters, and reset operate on the three seeded events', async ({ page }) => {
+  await signIn(page, 'audit')
+  const rows = page.getByRole('row')
+  await expect(page.getByText('Menampilkan 3 dari 3 aktivitas')).toBeVisible()
+
+  await page.getByLabel('Filter pelaku').click()
+  await page.getByRole('option', { name: 'Budi Santoso' }).click()
+  await expect(rows).toHaveCount(2)
+  await expect(rows.filter({ hasText: 'OPN-2026-019' })).toHaveCount(1)
+
+  await page.getByLabel('Filter tindakan').click()
+  await page.getByRole('option', { name: 'Shift Kas' }).click()
+  await expect(page.getByText('Tidak ada aktivitas yang sesuai dengan filter.')).toBeVisible()
+  await page.getByLabel('Filter pelaku').click()
+  await page.getByRole('option', { name: 'Filter pelaku: Semua' }).click()
+  await page.getByLabel('Filter tindakan').click()
+  await page.getByRole('option', { name: 'Filter tindakan: Semua' }).click()
+  await expect(rows.filter({ hasText: 'SHF-081' })).toHaveCount(1)
+
+  await page.getByLabel('Cari pelaku, tindakan, atau ringkasan…').fill('Dewi')
+  await expect(rows.filter({ hasText: 'Pengajuan anggota diterima' })).toHaveCount(1)
+  await expect(rows.filter({ hasText: 'SHF-081' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Atur Ulang Filter' }).click()
+  await expect(page.getByText('Menampilkan 3 dari 3 aktivitas')).toBeVisible()
+  await expect(page.getByLabel('Cari pelaku, tindakan, atau ringkasan…')).toHaveValue('')
+})
+
 test('Operations and cashier cannot open organization reports or settings', async ({ page }) => {
   for (const email of ['budi@harapan.test', 'andi@harapan.test']) {
     await signIn(page, 'reports', email)

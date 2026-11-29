@@ -1,12 +1,23 @@
 # Session Checkpoint — FE-08 mock implementation complete; stopped for review — 29 November 2026
 
+## Targeted FE-08 closure verification (frozen implementation `7cec50a49653ed85a6759ab23e8b9f243c892a66`)
+
+- Targeted source, fixture, UI, adapter, and interaction review found no in-scope product defect. Added one focused Playwright audit actor/action/search/reset case; it changes test coverage only. Focused tests: reports/settings **19/19**; FE-08 browser flows **6/6**. Existing full frozen-suite results below remain valid for the unmodified implementation.
+- Distinguish snapshots from current mock state: paid sales, product/daily/monthly aggregates are explicit design snapshots; current inventory, ledger, returns, shifts/receiving rows are read from shared mock state. Partial transaction fixtures cannot independently reconstruct every report aggregate.
+- Exact checks: direct Rp3.975.000 + pickup Rp850.000 = paid Rp4.825.000; expected cash Rp300.000 + Rp4.825.000 − Rp0 authorized refunds = Rp5.125.000; variance Rp5.120.000 − Rp5.125.000 = −Rp5.000; product/category and weekly totals match source fixtures. Integer IDR formatting only; no rounding step.
+- SHF-080 discrepancy is traced to UX-08 text (48) vs executable POS seed (38 direct + 7 pickup = 45). Amount is Rp5.140.000 in both; no transactions were fabricated. Audit shows 3 seeded actual mock events vs 24 design rows; no missing events were synthesized.
+- Snapshot B is not required as a report selector by UX-08: report spec uses Snapshot A; B is the post-sale POS receipt preview in UX-09. Report date form has Apply/validation/empty states but no explicit Reset/free-text search; audit provides date, actor, action, text search, empty state and Reset.
+- Admin-only report/settings access is checked in route authorization and mock adapters; Operations/cashier direct routes deny without exposing values. Purchase costs are omitted. Policy controls and unsupported writes/export remain disabled.
+- Reviewed every FE-08 changed frontend file since `c08bfb9`: 25 files; maximum 366 lines (`ReportsScreens.tsx`); none exceeds 500. Detailed path/count inventory and screen-level evidence are in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md), targeted verification addendum.
+- No historical fixtures or implementation code changed. This does not approve G1 or alter global gates. Stop for review; do not start FE-09 or backend integration.
+
 - **FE-07 approval:** Product owner approved scoped G1 for verified mock frontend `UI-SU-01`–`UI-SU-08`; implementation/evidence at `c1d8d04` is preserved and FE-07 is not reopened. Global G1 and G2–G4 are unchanged.
 - **Unresolved FE-07:** SJ-2026-041 20-sack design/supplier fixture vs `+40` ledger discrepancy; supplier action-level permissions and separate cost grants; hidden-cost state for authorized supplier readers without HPP; proposed API/backend integration; historical RC 1.1 visual parity. No historical fixtures were changed.
 - **FE-08:** User authorized mock frontend execution from the plan. Implementation and verification for UX-08/09 are complete; closure handoff: [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). Both design handoffs remain draft/pending review. This does not grant G1 or change global gates.
 - **Review boundary:** Stop here. Do not start FE-09, advance global gates, or integrate backend.
 - **Evidence:** [`02-frontend/fe08-parity/captures/`](02-frontend/fe08-parity/captures/) (30 responsive reduced-motion screenshots + result manifest), [`02-frontend/testing-guide.md`](02-frontend/testing-guide.md), and FE-08 implementation in `frontend/src/features/{ReportsScreens.tsx,reports/,settings/}` with typed mock adapter.
 - **Verification:** typecheck/lint PASS; Vitest 25 files/163 tests; mock-preview build PASS; default build correctly blocked; Doctor 17/0/0/12; default 4-worker Playwright 50/50; protected CRM/inventory/POS/supplier source baseline unchanged against `c08bfb9`.
-- **Limits:** SHF-080 design/fixture count differs (48 vs 45); audit uses 3 real seeded activities vs 24 design rows; Snapshot B is not a separate report selector; unresolved report/settings policies, export/backend, and RC 1.1 parity remain pending. No historical fixture edits.
+- **Limits:** SHF-080 design/fixture count differs (48 vs 45); audit uses 3 seeded activities vs 24 design rows; unresolved report/settings policies, export/backend, and RC 1.1 parity remain pending. Snapshot B is not a UX-08 report-selector requirement. No historical fixture edits.
 
 ---
 
