@@ -49,6 +49,28 @@
   --rp-info: #1d4ed8;
   --rp-info-soft: #dbeafe;
 
+  /* Fixed light palette for the marketing landing. */
+  --rp-marketing-accent: #3455eb;
+  --rp-marketing-accent-hover: #2845ce;
+  --rp-marketing-accent-soft: #eef1ff;
+  --rp-marketing-accent-tint: #f3f6ff;
+  --rp-marketing-on-accent: #ffffff;
+  --rp-marketing-canvas: #f6f7f9;
+  --rp-marketing-surface: #ffffff;
+  --rp-marketing-surface-hover: #f3f5fa;
+  --rp-marketing-surface-muted: #edf0f5;
+  --rp-marketing-text: #171a20;
+  --rp-marketing-text-secondary: #475264;
+  --rp-marketing-muted: #5b6472;
+  --rp-marketing-border: #dde1e7;
+  --rp-marketing-border-control: #8792a3;
+  --rp-marketing-success: #166534;
+  --rp-marketing-success-soft: #dcfce7;
+  --rp-marketing-warning: #92400e;
+  --rp-marketing-warning-soft: #fef3c7;
+  --rp-marketing-info: #1d4ed8;
+  --rp-marketing-info-soft: #dbeafe;
+
   /* Notice variants */
   --rp-notice-info-bg: #eef3ff;
   --rp-notice-info-border: #b8cafc;

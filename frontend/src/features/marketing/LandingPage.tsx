@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, Plus, X } from 'lucide-react'
 import { marketingCopy as copy } from '../../copy/marketing'
 import { Button } from '../../design/components'
-import { AIDemoCard, BrandMark, CatalogQueueFigure, CropFrame, DarkScreen, HeroStage, PhoneFrame, StageCaption } from './plates'
-import { initLandingMotion } from './landingMotion'
+import { AIDemoCard, BrandMark, CropFrame, StageCaption } from './plates'
 import { AnimatedHeading } from './AnimatedHeading'
 import './marketing.css'
 
@@ -18,16 +17,6 @@ type LandingProps = Readonly<{
   onOpenDemo: () => void
   onOpenProduct?: (id: string) => void
 }>
-
-function useReveal() {
-  const rootRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    return initLandingMotion(root)
-  }, [])
-  return rootRef
-}
 
 function Header({ onRequestDemo, onOpenDemo }: Pick<LandingProps, 'onRequestDemo' | 'onOpenDemo'>) {
   const [open, setOpen] = useState<string | null>(null)
@@ -119,12 +108,11 @@ function StatusPill({ value }: { value: string }) {
 }
 
 export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }: LandingProps) {
-  const rootRef = useReveal()
   const [showcaseTab, setShowcaseTab] = useState(0)
   const [openFaq, setOpenFaq] = useState(0)
   const heroProducts = products.slice(0, 4)
   return (
-    <div className="mkt-landing" ref={rootRef}>
+    <div className="mkt-landing">
       <Header onRequestDemo={onRequestDemo} onOpenDemo={onOpenDemo} />
       <main id="main-content">
         <section className="mkt-hero" aria-labelledby="mkt-hero-title">
@@ -140,7 +128,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
             </div>
             <div className="mkt-hero-visual">
               <CropFrame>
-                <div role="group" aria-label={copy.heroStageLabel}><HeroStage products={heroProducts as unknown as readonly { id: string; name: string; unit: string; price: number; imageUrl?: string; imageAlt?: string }[]} /></div>
+                <div role="group" aria-label={copy.heroStageLabel}><picture><source media="(max-width: 767px)" srcSet="/marketing/phone-chat.png" /><img className="mkt-figma-hero" src="/marketing/hero.png" alt="" /></picture></div>
               </CropFrame>
               <StageCaption />
             </div>
@@ -153,7 +141,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
             <div className="mkt-showcase-tabs" role="group" aria-label={copy.showcaseTabs}>
               {copy.showcaseTabNames.map((name, index) => <button type="button" key={name} className={index === showcaseTab ? 'is-active' : ''} aria-pressed={index === showcaseTab} onClick={() => setShowcaseTab(index)}>{name}</button>)}
             </div>
-            <CropFrame className="mkt-showcase-frame"><CatalogQueueFigure products={heroProducts} queueTitle={copy.queueTitle} queueUrl={copy.queueUrl} /></CropFrame>
+            <CropFrame className="mkt-showcase-frame"><img className="mkt-figma-showcase" src="/marketing/showcase.png" alt={copy.showcaseTitle} /></CropFrame>
           </div>
         </section>
 
@@ -196,7 +184,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
         <section className="mkt-section mkt-section--dark" aria-labelledby="mkt-multi-title">
           <div className="mkt-container">
             <div className="mkt-heading-row mkt-heading-row--dark"><SectionHeading title={copy.multiTitle} lead={copy.multiLead} /><Button className="mkt-dark-cta" variant="secondary" onClick={onOpenDemo}><span>{copy.learnMultiOutlet}</span></Button></div>
-            <div className="mkt-dark-screens">{copy.multiScreens.map((screen) => <DarkScreen key={screen.title} {...screen} />)}</div>
+            <div className="mkt-dark-screens">{copy.multiScreens.map((screen, index) => <img key={screen.title} className="mkt-figma-screen" src={`/marketing/${index === 0 ? 'multi-overview' : 'multi-stores'}.png`} alt={screen.title} loading="lazy" />)}</div>
             <div className="mkt-dark-pillars">{copy.multiPillars.map((pillar) => <article key={pillar.title}><h3>{pillar.title}</h3><p>{pillar.body}</p></article>)}</div>
           </div>
         </section>
@@ -205,7 +193,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
           <div className="mkt-container">
             <SectionHeading title={copy.mobileTitle} lead={copy.mobileLead} />
             <div className="mkt-phone-grid">
-              {copy.mobileCards.map((card, index) => <article key={card.title}><PhoneFrame label={card.title} image={images[index]?.src} alt={images[index]?.alt} /><h3>{card.title}</h3><p>{card.body}</p></article>)}
+              {copy.mobileCards.map((card, index) => <article key={card.title}><img className="mkt-figma-phone" src={images[index]?.src ?? `/marketing/${['phone-chat', 'phone-catalog', 'phone-stock'][index]}.png`} alt={images[index]?.alt ?? card.title} loading="lazy" /><h3>{card.title}</h3><p>{card.body}</p></article>)}
             </div>
           </div>
         </section>

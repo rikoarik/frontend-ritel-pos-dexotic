@@ -5,6 +5,7 @@
   --rp-motion-standard: 160ms;
   --rp-motion-enter: 200ms;
   --rp-motion-exit: 120ms;
+  --rp-motion-hero: 260ms;
   --rp-motion-ease: cubic-bezier(.2, 0, 0, 1);
   --rp-motion-ease-exit: cubic-bezier(.4, 0, 1, 1);
   --rp-motion-distance: 4px;
@@ -75,6 +76,7 @@
     --rp-motion-standard: .01ms;
     --rp-motion-enter: .01ms;
     --rp-motion-exit: .01ms;
+    --rp-motion-hero: .01ms;
     --rp-motion-distance: 0px;
     --rp-motion-press-scale: 1;
   }
