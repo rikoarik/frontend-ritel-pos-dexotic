@@ -1,4 +1,16 @@
-# UX-10/11/12 storefront verification — 29 November 2026
+## Landing Figma polish — 30 November 2026
+
+Figma `UI-CU-01` desktop (`29:71851`) and mobile (`29:72085`) were rebuilt to the implemented editorial landing. This is a design-canvas change only; no frontend code, business rule, or gate changed.
+
+- Preserved both frame IDs, their 1440×900 / 390×844 viewports, and the two UX-10 flow starting points. Each outer frame now holds one full-page child: `LandingPage · Desktop · Full` (`109:32550`, 1440×1800) and `LandingPage · Mobile · Full` (`110:32706`, 390×1833). The outer frames use `clipsContent=true` with `overflowDirection=VERTICAL` so prototype scrolling stays inside the viewport.
+- **36** landing reactions were reattached: **19** desktop, **17** mobile. `Cara belanja` and the address use `SCROLL_TO`; header nav, CTAs, product names, `Tambah`, and footer links use `NAVIGATE`. The existing global 230-trigger count was not re-audited.
+- Added local `LandingProductCard` (`Size=Desktop` 311×190, `Size=Mobile` 173×196), intentionally local because the shared product card is a horizontal thumbnail card. Added `Display/Landing`, `Heading/Landing`, `Body/Landing`, `Title/Landing`, `Caption/Landing`, `Display/Landing-Mobile`, and `Heading/Landing-Mobile` text styles. Existing Figtree, `--rp-*` semantic colours, and RAUT icon instances were reused.
+- `figma_lint_design` (desktop/mobile): **0 critical**, 22 warnings per frame. Warnings are negative display/heading tracking (intentional), heading-level inference from text-style names, image-alt annotation not read by the linter, default icon vector names from shared instances, the project's screen-name slash convention, and empty dividers/spacers.
+- `figma_audit_adherence`: **86/100**, **0 errors**, 55 spacing/radius properties bound to existing tokens. Remaining hardcoded spacing is the landing-specific 80 px gutter, 112 px section padding, 54 px hero gap, and 14 px button padding copied from `store-landing.css`; not a full token-conformance claim.
+- PNG exports were produced at both viewports. Not performed: independent visual review, 400% zoom reflow, cross-browser checks. The hero photo is the existing `frontend/public/storefront/pantry-still-life.webp`; its source/licence record is still missing. The image carries an alt annotation that the linter does not read.
+- `G1` remains pending. Handoff detail: [`../01-ui-ux/handoff-ux10.md`](../01-ui-ux/handoff-ux10.md).
+
+## UX-10/11/12 storefront verification — 29 November 2026
 
 Implementation handoff: [`fe09-10-closure-report.md`](fe09-10-closure-report.md). Run from `frontend/` against the frozen `mock-preview` build.
 
@@ -277,3 +289,7 @@ Cakupan review lokal adalah halaman publik `/s/harapan-pusat` dan aksi dari bera
 Chromium memuat gambar tanpa galat halaman atau overflow horizontal pada 1440×900, 1024×768, 820×1180, 768×1024, 390×844, dan 320×640. Tombol utama berukuran minimal 44 px. Skip link memindahkan fokus ke konten utama, perubahan preferensi reduced motion langsung menonaktifkan animasi hero, dan penambahan produk di ponsel memperbarui jumlah barang dalam keranjang. Playwright menguji ulang akses ke katalog, chat, keranjang, dan alur checkout mock dari toko.
 
 Root Vercel merespons HTTP 200, sedangkan akses langsung ke `/s/harapan-pusat` mengembalikan HTTP 404. Build lokal merespons HTTP 200 pada rute yang sama. Rewrite disimpan di `frontend/vercel.json` untuk deployment berakar di `frontend/`. Hasil runtime pada Vercel dan perbandingan visual langsung terhadap versi arsip Figma RC 1.1 (`2426561221763865012`) belum terverifikasi.
+
+# PWA setup — 30 November 2026
+
+Detail setup ada di [`pwa-setup.md`](pwa-setup.md). Validasi dari `frontend/` terhadap `npm run preview` (4173): typecheck/lint PASS; Vitest **40 file / 251 tes PASS**; build tetap `mock-preview` PASS dengan `PWA v2.0.0 injectManifest` precache **68 entri (2.303,58 KiB)**; Playwright **71/71 PASS** (termasuk `pwa.spec.ts` 3 tes installable manifest/ikon/SW, precache offline navigation, dan copy terpusat). Bukti live: `navigator.serviceWorker.ready` aktif scope `http://127.0.0.1:4173/`; audit cache: precache 68 entri, `hasApi:false`, `hasOffline:true`, `hasManifest:false` (manifest sengaja tidak di-precache); reload luring `/s/harapan-pusat` dan navigasi luring `/s/harapan-pusat/catalog` tetap render shell precache. Peringatan ukuran chunk >500 kB tetap ada; build non-`mock-preview` tetap ditolak oleh stage guard.

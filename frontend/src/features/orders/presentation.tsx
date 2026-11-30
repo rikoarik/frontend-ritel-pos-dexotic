@@ -40,14 +40,25 @@ export function totalUnits(order: OnlineOrder): number {
   return order.items.reduce((sum, item) => sum + item.qty, 0)
 }
 
+export function queueCounts(orders: readonly OnlineOrder[]) {
+  return {
+    all: orders.length,
+    incoming: orders.filter((order) => order.status === 'NEW').length,
+    preparing: orders.filter((order) => order.status === 'PREPARING').length,
+    ready: orders.filter((order) => order.status === 'READY').length,
+    completed: orders.filter((order) => order.status === 'COMPLETED').length,
+    closed: orders.filter((order) => order.status === 'CANCELLED' || order.status === 'EXPIRED').length,
+  }
+}
+
 export function matchesTab(order: OnlineOrder, tab: string): boolean {
-  const [all, incoming, preparing, ready, completed, closed] = ordersCopy.queue.filterTabs
-  if (tab === all) return true
-  if (tab === incoming) return order.status === 'NEW'
-  if (tab === preparing) return order.status === 'PREPARING'
-  if (tab === ready) return order.status === 'READY'
-  if (tab === completed) return order.status === 'COMPLETED'
-  if (tab === closed) return order.status === 'CANCELLED' || order.status === 'EXPIRED'
+  const [all, incoming, preparing, ready, completed, closed] = ordersCopy.queue.filterTabValues
+  if (tab === all || tab.startsWith(`${all} (`)) return true
+  if (tab === incoming || tab.startsWith(`${incoming} (`)) return order.status === 'NEW'
+  if (tab === preparing || tab.startsWith(`${preparing} (`)) return order.status === 'PREPARING'
+  if (tab === ready || tab.startsWith(`${ready} (`)) return order.status === 'READY'
+  if (tab === completed || tab.startsWith(`${completed} (`)) return order.status === 'COMPLETED'
+  if (tab === closed || tab.startsWith(`${closed} (`) || tab === 'Batal / Kedaluwarsa') return order.status === 'CANCELLED' || order.status === 'EXPIRED'
   return true
 }
 

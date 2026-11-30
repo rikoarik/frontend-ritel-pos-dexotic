@@ -46,3 +46,13 @@ Follow the active stage's `implementation-plan.md` and the user's explicit batch
 - Existing dialogs/drawers must trap focus, close with Escape where policy allows, restore a valid trigger, preserve scroll, and keep background content unavailable to keyboard interaction. Uncertain payment remains nondismissible until checked. Exits must not leave invisible blockers or defer the business operation.
 - Test keyboard, restoration, reduced motion, rapid repeated actions, error/recovery and authoritative status changes. Capture browser video/dynamic assertions for motion; screenshots prove settled layout only. Record the tested browser/viewports and browser-fallback limits.
 - Update DESIGN.md, ARCHITECTURE.md, testing guide and checkpoint with actual results; stop after the assigned batch. This does not approve another feature phase or backend work.
+
+<!-- ryux-rules:start -->
+## RYUX
+
+RYUX is installed as one skill, `ryux`, in this project's agent skills folder. Load it before any
+UI, UX, copy, frontend, or product visual work (illustration, 3D, imagery, motion), even when the
+request does not mention RYUX. Say what you are doing (analyze, design, build, critique, or QA); RYUX
+picks the knowledge it needs and ends with the Delivery Gate. Reference screens and structured review come
+from the ryux MCP when it is connected (early access, by key); RYUX works fully without it.
+<!-- ryux-rules:end -->

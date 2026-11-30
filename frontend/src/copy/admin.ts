@@ -7,6 +7,13 @@ export const adminCopy = {
     stockLookup: 'Cek stok 4 bucket',
     cashierBoundary: 'Kasir hanya membuka Terminal Shift, Pickup, dan Cek Stok Tersedia. Laporan organisasi, HPP beli, dan pengaturan tidak tersedia untuk peran ini.',
     emptyLinks: 'Belum ada tujuan navigasi yang tersedia untuk peran ini.',
+    summaryTitle: 'Ringkasan tugas hari ini',
+    summary: {
+      ordersTitle: 'Pesanan masuk',
+      ordersDetail: 'Menunggu diterima petugas',
+      shiftTitle: 'Kasir POS · Shift aktif',
+      shiftPaid: (amount: number) => `Lunas ${amount.toLocaleString('id-ID')}`,
+    },
   },
   settingsNavAria: 'Pengaturan gerai',
   settingsLabels: {

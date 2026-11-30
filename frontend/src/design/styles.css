@@ -5,27 +5,41 @@
 @import '@fontsource/ibm-plex-mono/400.css';
 
 :root {
-  font-family: 'Figtree Variable', system-ui, sans-serif;
+  /* Typography */
+  --rp-font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --rp-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  font-family: var(--rp-font-sans);
   font-size: 14px;
   line-height: 1.45;
   color: var(--rp-text);
   background: var(--rp-canvas);
   color-scheme: light;
+
+  /* Accent */
   --rp-accent: #3455eb;
   --rp-accent-hover: #2845ce;
   --rp-accent-soft: #eef1ff;
   --rp-accent-tint: #f3f6ff;
   --rp-on-accent: #ffffff;
+
+  /* Surface & canvas */
   --rp-canvas: #f6f7f9;
   --rp-surface: #ffffff;
   --rp-surface-hover: #f3f5fa;
   --rp-surface-muted: #edf0f5;
   --rp-skeleton-sheen: #f7f9fc;
+
+  /* Text */
   --rp-text: #171a20;
   --rp-text-secondary: #475264;
   --rp-muted: #5b6472;
+
+  /* Border */
   --rp-border: #dde1e7;
   --rp-border-control: #8792a3;
+
+  /* Semantic colors */
   --rp-success: #166534;
   --rp-success-soft: #dcfce7;
   --rp-warning: #92400e;
@@ -34,6 +48,8 @@
   --rp-danger-soft: #fee2e2;
   --rp-info: #1d4ed8;
   --rp-info-soft: #dbeafe;
+
+  /* Notice variants */
   --rp-notice-info-bg: #eef3ff;
   --rp-notice-info-border: #b8cafc;
   --rp-notice-info-text: #253b7a;
@@ -43,18 +59,60 @@
   --rp-notice-warning-text: #78350f;
   --rp-notice-danger-border: #f0b4b4;
   --rp-notice-danger-text: #991b1b;
+
+  /* Elevation */
   --rp-shadow-subtle: 0 1px 2px #171a2008;
   --rp-shadow-auth: 0 2px 5px #171a2010;
   --rp-shadow-menu: 0 6px 18px #171a201a;
   --rp-backdrop-dialog: #171a2060;
   --rp-backdrop-drawer: #171a2073;
+
+  /* Shape */
   --rp-radius: 8px;
   --rp-panel-radius: 12px;
   --rp-focus: 2px solid var(--rp-accent);
+
+  /* Layout */
   --rp-gutter: 32px;
   --rp-nav-width: 248px;
   --rp-header-height: 56px;
-  --rp-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Storefront-specific layout dimensions */
+  --rp-storefront-header-height: 64px;
+  --rp-storefront-cart-offset: calc(var(--rp-storefront-header-height) + 24px);
+  --rp-storefront-mobile-nav-height: 65px;
+  --rp-storefront-gutter: clamp(16px, 4vw, 36px);
+
+  /* ── POS Workstation layout dimensions ──────────────────────────────────── */
+  /* Terminal split: catalog | cart */
+  --rp-pos-cart-width: 420px;
+  --rp-pos-cart-width-md: 360px;         /* ≤ 1279px breakpoint */
+  --rp-pos-cart-sticky-top: 72px;        /* header-height + gap */
+  --rp-pos-cart-max-items-height: 360px; /* scrollable items area */
+
+  /* Mobile dock (shown when cart panel is hidden) */
+  --rp-pos-mobile-dock-bottom: 64px;
+  --rp-pos-mobile-dock-bottom-sm: 68px;  /* ≤ 767px */
+
+  /* Touch targets */
+  --rp-pos-touch-target: 44px;           /* stepper buttons, quick-cash, search input */
+  --rp-pos-pay-cta-height: 48px;         /* primary checkout CTA */
+
+  /* Product card */
+  --rp-pos-card-min-height: 148px;
+  --rp-pos-card-min-height-sm: 112px;    /* ≤ 767px */
+  --rp-pos-card-col-min: 192px;          /* auto-fill minmax basis */
+  --rp-pos-thumb-size: 40px;
+
+  /* Drawer / modal */
+  --rp-pos-drawer-width: 460px;
+  --rp-pos-modal-width: 520px;
+
+  /* Centered page wrap (shift-open, success states) */
+  --rp-pos-centered-width: 680px;
+
+  /* 80mm receipt preview */
+  --rp-pos-receipt-width: 320px;
 }
 
 [data-theme='neutral'] {
@@ -287,7 +345,7 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 .rp-nav { display: grid; gap: 2px; align-content: start; padding-block: 12px; }
 .rp-nav-group {
   color: var(--rp-muted); padding: 5px 10px 2px; margin-block-start: 10px;
-  font-size: 11px; line-height: 16px; text-transform: uppercase;
+  font-size: 11px; line-height: 1.45; text-transform: uppercase;
 }
 .rp-nav-item:first-child .rp-nav-group { margin-block-start: 0; }
 .rp-nav-link {
@@ -355,9 +413,9 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 .rp-app[data-rp-surface='workspace'] .rp-side { padding: 12px; }
 .rp-app[data-rp-surface='workspace'] .rp-side-brand { min-height: 61px; padding: 7px 7px 15px; }
 .rp-app[data-rp-surface='workspace'] .rp-nav { gap: 2px; padding-block: 10px; }
-.rp-app[data-rp-surface='workspace'] .rp-nav-group { padding-top: 6px; padding-bottom: 4px; margin-top: 12px; }
-.rp-app[data-rp-surface='workspace'] .rp-nav-link { min-height: 36px; }
-.rp-app[data-rp-surface='workspace'] .rp-side-account { min-height: 64px; }
+.rp-app[data-rp-surface='workspace'] .rp-nav-group { padding: 12px 10px 4px; margin-top: 10px; font-size: 11px; line-height: 1.45; }
+.rp-app[data-rp-surface='workspace'] .rp-nav-link { min-height: 34px; padding: 6px 11px; }
+.rp-app[data-rp-surface='workspace'] .rp-side-account { min-height: 72px; }
 .rp-nav-badge { margin-inline-start: auto; min-width: 20px; height: 20px; display: grid; place-content: center; padding-inline: 5px; border-radius: 50%; background: var(--rp-surface-muted); color: var(--rp-muted); font-size: 11px; font-weight: 600; }
 .rp-app[data-rp-surface='workspace'] .rp-global-header { padding-inline: 24px; }
 .rp-workspace-publication { flex: none; border-radius: 99px; padding: 2px 9px; background: var(--rp-success-soft); color: var(--rp-success); font-size: 12px; }
@@ -624,3 +682,91 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 .rp-error-state-copy { display: grid; gap: 4px; }
 .rp-error-state-copy h2 { margin: 0; font-size: 16px; font-weight: 650; color: var(--rp-text); }
 .rp-error-state-copy p { margin: 0; font-size: 13px; color: var(--rp-text-secondary); }
+
+
+/* =============================================================================
+   Dark mode scaffold
+   Override --rp-* tokens here when dark mode is activated.
+
+   USAGE:
+     Activation strategy A — class on <html>:
+       Add `class="dark"` to <html> and uncomment the first selector.
+
+     Activation strategy B — system preference only:
+       Uncomment the @media block.
+
+     Activation strategy C — both (class overrides system):
+       Uncomment both. The class selector wins due to specificity.
+
+   STATUS: scaffold only — colors are not yet tuned for WCAG contrast.
+           Do not ship until contrast ratios are verified.
+   ============================================================================= */
+
+/*
+  .dark,
+  [data-theme='dark'] {
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    /* Accent — slightly lighter for dark backgrounds */
+    --rp-accent: #6b8aff;
+    --rp-accent-hover: #5577f0;
+    --rp-accent-soft: #1e2a52;
+    --rp-accent-tint: #18213f;
+    --rp-on-accent: #ffffff;
+
+    /* Surface & canvas — inverted hierarchy */
+    --rp-canvas: #0f1117;
+    --rp-surface: #1a1d27;
+    --rp-surface-hover: #22263a;
+    --rp-surface-muted: #1e2130;
+    --rp-skeleton-sheen: #252940;
+
+    /* Text */
+    --rp-text: #e8eaf0;
+    --rp-text-secondary: #9aa3b8;
+    --rp-muted: #6b7694;
+
+    /* Border */
+    --rp-border: #2a2f45;
+    --rp-border-control: #404a65;
+
+    /* Semantic — keep hue, adjust lightness for dark bg */
+    --rp-success: #4ade80;
+    --rp-success-soft: #052e16;
+    --rp-warning: #fbbf24;
+    --rp-warning-soft: #2d1f02;
+    --rp-danger: #f87171;
+    --rp-danger-soft: #2d0a0a;
+    --rp-info: #60a5fa;
+    --rp-info-soft: #0c1f3f;
+
+    /* Notice variants */
+    --rp-notice-info-bg: #0f1e40;
+    --rp-notice-info-border: #2a4080;
+    --rp-notice-info-text: #93b4fc;
+    --rp-notice-success-border: #145228;
+    --rp-notice-success-text: #4ade80;
+    --rp-notice-warning-border: #5c3d08;
+    --rp-notice-warning-text: #fbbf24;
+    --rp-notice-danger-border: #5c1414;
+    --rp-notice-danger-text: #f87171;
+
+    /* Elevation — stronger shadows on dark */
+    --rp-shadow-subtle: 0 1px 3px #00000030;
+    --rp-shadow-auth: 0 2px 8px #00000040;
+    --rp-shadow-menu: 0 8px 24px #00000060;
+    --rp-backdrop-dialog: #00000080;
+    --rp-backdrop-drawer: #00000090;
+  }
+}
+
+/*
+  NOTE: When enabling class-based dark mode (strategy A or C), replace the
+  @media block above with the .dark / [data-theme='dark'] selector and
+  move :root { ... } inside it. The @media block is used here as a safe
+  scaffold that works immediately without JS, but it cannot be overridden
+  by a user preference toggle without switching to a class-based approach.
+*/

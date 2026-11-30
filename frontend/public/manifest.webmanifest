@@ -1,0 +1,33 @@
+{
+  "name": "Ritel POS",
+  "short_name": "Ritel POS",
+  "description": "Belanja kebutuhan pokok lewat katalog atau Chat Belanja. Ambil di gerai dan bayar tunai di kasir.",
+  "lang": "id",
+  "start_url": "/s/harapan-pusat",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F7F9",
+  "theme_color": "#3455EB",
+  "categories": ["shopping", "business"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

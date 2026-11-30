@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { type OnlineOrder } from '../../application/contracts'
 import { commonCopy } from '../../copy/common'
 import { ordersCopy } from '../../copy/orders'
-import { Badge, Button, LinkButton, Notice, number, Page, Panel, rupiah, Table, Timeline, workspace } from '../ui'
+import { Badge, Button, LinkButton, Notice, number, Page, Panel, rupiah, Timeline, workspace } from '../ui'
 import { CancelOrderDialog } from './CancelOrderDialog'
 import { EscalationDialog } from './EscalationDialog'
 import {
@@ -117,30 +117,30 @@ export function OrderDetail(ctx: OrdersContext & { order: OnlineOrder }) {
       <div className="feature-split">
         <div className="feature-stack">
           <Panel title={ordersCopy.detail.customerPanelTitle}>
-            <dl className="orders-summary-grid">
-              <div className="orders-summary-item">
+            <dl className="orders-customer-grid">
+              <div className="orders-customer-item">
                 <dt>{ordersCopy.detail.fields.customer}</dt>
                 <dd>{order.customerName}</dd>
               </div>
-              <div className="orders-summary-item">
+              <div className="orders-customer-item">
                 <dt>{ordersCopy.detail.fields.phone}</dt>
                 <dd>{order.customerPhoneMasked}</dd>
               </div>
-              <div className="orders-summary-item">
+              <div className="orders-customer-item">
                 <dt>{ordersCopy.detail.fields.memberId}</dt>
-                <dd className="orders-code">{order.memberId ?? commonCopy.dash}</dd>
+                <dd>{order.memberId ? { 'KSU-1048': 'Ajuan KSU-1048 (Menunggu Review)', 'KSU-ANG-0019': 'Anggota KSU-ANG-0019' }[order.memberId] ?? order.memberId : commonCopy.dash}</dd>
               </div>
-              <div className="orders-summary-item">
+              <div className="orders-customer-item">
+                <dt>{ordersCopy.detail.fields.locker}</dt>
+                <dd>{data.store.name}</dd>
+              </div>
+              <div className="orders-customer-item">
                 <dt>{ordersCopy.detail.fields.deadline}</dt>
                 <dd>{order.pickupDeadline ?? commonCopy.dash}</dd>
               </div>
-              <div className="orders-summary-item">
-                <dt>{ordersCopy.detail.fields.pickupCode}</dt>
-                <dd className="orders-code">{order.pickupCode ?? commonCopy.dash}</dd>
-              </div>
-              <div className="orders-summary-item">
-                <dt>{ordersCopy.detail.fields.locker}</dt>
-                <dd>{order.locker ?? commonCopy.dash}</dd>
+              <div className="orders-customer-item">
+                <dt>{ordersCopy.detail.fields.paymentStatus}</dt>
+                <dd>Tunai di Kasir ({order.paymentStatus})</dd>
               </div>
             </dl>
           </Panel>
@@ -148,27 +148,36 @@ export function OrderDetail(ctx: OrdersContext & { order: OnlineOrder }) {
           <Panel
             title={ordersCopy.detail.itemsPanelTitle}
             description={ordersCopy.detail.itemsPanelDescription}
+            actions={<Badge tone="success">Reservasi Aktif · {number(units)} unit</Badge>}
           >
-            <Table
-              columns={ordersCopy.detail.itemColumns}
-              rows={order.items.map((item) => ({
-                id: item.productId,
-                cells: [
-                  <>
+            <div className="orders-detail-items">
+              {order.items.map((item) => (
+                <article key={item.productId} className="orders-detail-item">
+                  <div>
                     <strong>{item.name}</strong>
-                    <small className="orders-code">{item.sku}</small>
-                  </>,
-                  ordersCopy.detail.itemQty(number(item.qty), item.unit),
-                  rupiah(item.unitPrice),
-                  <strong className="rp-numeric">{rupiah(item.subtotal)}</strong>,
-                ],
-              }))}
-            />
+                    <span>SKU: {item.sku} · {rupiah(item.unitPrice)} × {number(item.qty)} {item.unit}</span>
+                  </div>
+                  <div>
+                    <strong>{rupiah(item.subtotal)}</strong>
+                    <span className="orders-detail-item-note">Reservasi {number(item.qty)} {item.unit} · Di rak {number(item.qty)}, bebas 0</span>
+                  </div>
+                </article>
+              ))}
+            </div>
             <div className="orders-total-bar">
-              <span>{ordersCopy.detail.totalRowLabel}</span>
+              <span>{ordersCopy.detail.totalRowLabel} ({number(order.items.length)} jenis produk, {number(units)} unit)</span>
               <strong>{rupiah(order.totalAmount)}</strong>
             </div>
           </Panel>
+
+          {order.status === 'NEW' && (
+            <Panel title={ordersCopy.detail.rulesPanelTitle}>
+              <ul className="orders-rules">
+                <li>{ordersCopy.detail.rulesBulletOne}</li>
+                <li>{ordersCopy.detail.rulesBulletTwo}</li>
+              </ul>
+            </Panel>
+          )}
         </div>
 
         <div className="feature-stack">

@@ -1,0 +1,42 @@
+/* Banner pembaruan PWA: mengikuti permukaan dan token --rp-* yang ada. */
+.rp-pwa-update {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 16px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--rp-border-control);
+  border-radius: var(--rp-panel-radius);
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  box-shadow: var(--rp-shadow-menu);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.rp-pwa-update-button {
+  min-height: 44px;
+  flex: none;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--rp-radius);
+  background: var(--rp-accent);
+  color: var(--rp-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rp-pwa-update-button:focus-visible {
+  outline: var(--rp-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-pwa-update { animation: none; }
+}

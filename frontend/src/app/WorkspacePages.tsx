@@ -176,7 +176,10 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
       ? roleLinks.filter(({ to }) => to === `${base}/pos` || to === `${base}/pos/pickup`)
       : roleLinks).map(({ label, to }) => ({ label, to }))
     if (session.role === 'admin' || session.role === 'operations') links.splice(Math.min(2, links.length), 0, { label: adminCopy.mobileHub.stockLookup, to: `${base}/inventory/lookup` })
-    content = <StaffMobileHub storeName={store.name} roleLabel={session.roleLabel} links={links} isCashier={session.role === 'cashier'} />
+    const ordersData = api.orders(session, props.scope)
+    const posData = api.pos(session, props.scope)
+    content = <StaffMobileHub storeName={store.name} roleLabel={session.roleLabel} links={links} isCashier={session.role === 'cashier'}
+      summary={{ incoming: ordersData.summary.newCount, ready: ordersData.summary.readyCount, paidTotal: posData.activeShift?.paidTotal, shiftId: posData.activeShift?.id }} />
   } else if (section === 'inventory/lookup') {
     const inventory = api.inventory(session, props.scope)
     const products = (session.role === 'admin' || session.role === 'operations')
@@ -223,7 +226,7 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
     )
   }
 
-  const items = [{ label: adminCopy.mobileHub.title, to: `${base}/mobile-hub` }, ...getWorkspaceLinks(session, base)]
+  const items = getWorkspaceLinks(session, base).filter(item => item.to !== `${base}/account`)
   const mobileItems = session.role === 'admin'
     ? [
         { label: commonCopy.navLabels.overview, to: `${base}/overview` },

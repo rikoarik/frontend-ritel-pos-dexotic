@@ -48,6 +48,16 @@ export function Metrics({ items }: Readonly<{ items: readonly { label: string; v
     </div>)}</dl>
 }
 
+export function Pagination({ page = 1, pageCount = 3 }: Readonly<{ page?: number; pageCount?: number }>) {
+  return (
+    <div className="feature-pagination">
+      <Button disabled={page <= 1}>{commonCopy.actions.previousPage}</Button>
+      <span aria-current="page">{page}</span>
+      <Button disabled={page >= pageCount}>{commonCopy.actions.nextPage}</Button>
+    </div>
+  )
+}
+
 export function LinkButton({ to, children, primary = false }: Readonly<{ to: string; children: ReactNode; primary?: boolean }>) {
   return <Link className={`feature-button ${primary ? 'feature-button--primary' : ''}`} to={to}>{children}</Link>
 }

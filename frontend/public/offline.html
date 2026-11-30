@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3455EB" />
+    <title>Ritel POS — Sedang luring</title>
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #f6f7f9;
+        color: #171a20;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        box-sizing: border-box;
+      }
+      main { max-width: 28rem; text-align: center; }
+      img { width: 72px; height: 72px; border-radius: 18px; }
+      h1 { font-size: 1.25rem; margin: 16px 0 8px; }
+      p { margin: 0 0 20px; color: #475264; line-height: 1.5; }
+      button {
+        min-height: 44px;
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 8px;
+        background: #3455eb;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:focus-visible { outline: 2px solid #3455eb; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icons/icon-192x192.png" alt="" width="72" height="72" />
+      <h1>Koneksi terputus</h1>
+      <p>Anda sedang luring. Periksa koneksi Anda lalu coba muat ulang data ini. Perubahan belum tersimpan akan tetap ada di perangkat ini.</p>
+      <button type="button" onclick="location.reload()">Coba Lagi</button>
+    </main>
+  </body>
+</html>

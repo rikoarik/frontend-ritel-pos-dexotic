@@ -47,6 +47,7 @@ export function getWorkspaceLinks(session: Session, base: string): NavItem[] {
   if (session.role === 'admin') {
     return [
       { label: commonCopy.navLabels.overview, to: `${base}/overview`, group: commonCopy.navGroups.main },
+      { label: commonCopy.navLabels.hub, to: `${base}/mobile-hub`, group: commonCopy.navGroups.main },
       { label: commonCopy.navLabels.approvals, to: `${base}/approvals`, group: commonCopy.navGroups.main },
       { label: commonCopy.navLabels.pos, to: `${base}/pos`, group: commonCopy.navGroups.operations, activePrefixes: [`${base}/pos`] },
       { label: commonCopy.navLabels.orders, to: `${base}/orders`, group: commonCopy.navGroups.operations, activePrefixes: [`${base}/orders`] },

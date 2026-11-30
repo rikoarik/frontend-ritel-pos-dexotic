@@ -307,7 +307,7 @@ Viewport: D/M (`1440×900`, `1280×800`, Landing Mobile `390×844`; mobile shopp
 
 | ID | Screen | Route / posisi | Node Figma (`2:3`, `Sec 26` / lintas) | Aksi utama | Status & acceptance khusus |
 |---|---|---|---|---|---|
-| `UI-CU-01` | Landing publik | `/` | `29:71851` (`1440`), `29:72085` (`390`) | Buka gerai, masuk, lihat produk | **Draft / Review Selesai / G1 Pending** · Tautan staf sekunder; zero backend diagram |
+| `UI-CU-01` | Landing publik | `/` | `29:71851` (`1440`, scroll), `29:72085` (`390`, scroll) | Lihat katalog, belanja lewat chat, pilih gerai | **Draft / Review Selesai / G1 Pending** · Hero editorial; halaman penuh di child frame `109:32550` / `110:32706`; tautan staf di footer |
 | `UI-CU-02` | Pilih/buka gerai | `/stores` | `29:75666` (`Default`), `29:73847` (`Tidak Ditemukan`) | Cari slug `/s/harapan-pusat` | **Draft / Review Selesai / G1 Pending** · Tidak membocorkan direktori privat |
 | `UI-CU-03` | Chat awal | `/s/:slug/chat` | `29:76815` (`1440`) | Ketik daftar belanja, pilih saran | **Draft / Review Selesai / G1 Pending** · Panel keranjang bersama persisten |
 | `UI-CU-04` | Chat aktif | `/s/:slug/chat` | `29:76947` (`Belanja`), `29:77126` (`Status`), `29:77413` (`1280`) | Pilih ukuran, konfirmasi daftar, cek pesanan | **Draft / Review Selesai / G1 Pending** · Gula `Stok habis` dilewati otomatis |

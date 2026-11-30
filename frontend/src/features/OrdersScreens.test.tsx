@@ -46,10 +46,10 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
     setupOrders('orders', 'budi@harapan.test')
 
     expect(screen.getByRole('heading', { name: 'Antrean Pesanan Online' })).toBeInTheDocument()
-    expect(screen.getByText(/3 pesanan belum lunas \(Rp 263\.000\) masih mereservasi stok/)).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: 'Cari Kode Ambil di POS' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Pesanan belum lunas \(Rp 263\.000 · 3 pesanan\)/)).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Cari kode ambil' })).not.toBeInTheDocument()
 
-    const search = screen.getByRole('searchbox', { name: 'Cari nomor pesanan, nama pelanggan, atau kode ambil' })
+    const search = screen.getByRole('searchbox', { name: 'Cari kode pesanan atau nama pelanggan' })
     await user.type(search, 'AMB-4821')
     expect(screen.getByRole('link', { name: 'ORD-2026-0211' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'ORD-2026-0214' })).not.toBeInTheDocument()
@@ -66,7 +66,7 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
 
   it('shows POS Pickup Lookup quick link for cashier/admin on UI-OR-01', () => {
     setupOrders('orders', 'andi@harapan.test')
-    const link = screen.getByRole('link', { name: 'Cari Kode Ambil di POS' })
+    const link = screen.getByRole('link', { name: 'Cari kode ambil' })
     expect(link).toHaveAttribute('href', '/workspace/harapan-pusat/pos/pickup')
   })
 
@@ -75,7 +75,7 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
     setupOrders('orders/ORD-2026-0214', 'budi@harapan.test')
 
     expect(screen.getByRole('heading', { name: 'Pesanan ORD-2026-0214' })).toBeInTheDocument()
-    expect(screen.getByText(/Reservasi Stok Aktif/)).toBeInTheDocument()
+    expect(screen.getByText(/Barang Pesanan Sudah Diamankan/)).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Terima & Siapkan' }))
     expect(screen.getByRole('heading', { name: 'Siapkan Pesanan ORD-2026-0214' })).toBeInTheDocument()
@@ -97,7 +97,7 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
     await user.type(within(dialog).getByLabelText('Catatan audit tambahan (opsional)'), 'Pelanggan batal mengambil')
     await user.click(within(dialog).getByRole('button', { name: 'Konfirmasi Pembatalan' }))
 
-    expect(screen.getByText(/Pesanan Dibatalkan · Reservasi Dilepas 1×/)).toBeInTheDocument()
+    expect(screen.getByText(/Pesanan Dibatalkan · Barang Kembali Tersedia/)).toBeInTheDocument()
     const afterInv = api.inventory(session, scope)
     const gulaAfter = afterInv.products.find((p) => p.sku === 'GUL-PAS-1KG')!
     expect(gulaAfter.reserved).toBe(gulaBefore.reserved - 2)
@@ -142,7 +142,7 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
     const handoverLinks = screen.getAllByRole('link', { name: 'Teruskan ke Kasir POS' })
     expect(handoverLinks[0]).toHaveAttribute('href', '/workspace/harapan-pusat/pos/pickup/ORD-2026-0211')
     expect(screen.getByRole('button', { name: 'Batalkan Pesanan' })).toHaveAttribute('aria-disabled', 'true')
-    expect(screen.getByText(/Barang tambahan yang diminta pelanggan/)).toBeInTheDocument()
+    expect(screen.getByText(/Barang tambahan di luar pesanan ini/)).toBeInTheDocument()
   })
 
   it('shows COMPLETED receipt link, blocks cancellation, and supports complaint escalation note', async () => {
@@ -150,7 +150,7 @@ describe('OrdersScreens (FE-06 UI-OR-01..UI-OR-08)', () => {
     setupOrders('orders/ORD-2026-0194', 'ratna@harapan.test')
 
     expect(screen.getByRole('link', { name: 'Buka Arsip Struk' })).toHaveAttribute('href', '/workspace/harapan-pusat/pos/sales/TRX-079-018')
-    expect(screen.getByRole('button', { name: 'Terkunci · Sudah Lunas' })).toHaveAttribute('aria-disabled', 'true')
+    expect(screen.getByRole('button', { name: 'Sudah Lunas · Tidak Dapat Dibatalkan' })).toHaveAttribute('aria-disabled', 'true')
     expect(screen.getAllByText(/#KLH-2026-042/).length).toBeGreaterThan(0)
 
     await user.click(screen.getByRole('button', { name: 'Catat Eskalasi Bantuan' }))

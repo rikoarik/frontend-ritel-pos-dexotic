@@ -16,6 +16,14 @@
 - **Batasan:** header HTTPS/Vercel untuk `sw.js` belum dikonfigurasi; bukan jaminan produksi atau parity historis RC 1.1. Detail: [`02-frontend/pwa-setup.md`](02-frontend/pwa-setup.md).
 - **Commit/push:** belum dilakukan — menunggu review. Berhenti untuk review; tidak ada perubahan gate.
 
+## Web ↔ Figma parity pass · 30 November 2026
+
+- **Scope:** live product frames in `Ritel POS — UI/UX` (`e7EEYLU4Z3V6CxIwEXPoXw`): dashboard, POS, orders, CRM, inventory, reports, supplier, staff account and mobile hub. Landing/marketing was excluded.
+- **Changes:** workspace shell/header, dashboard density, order queue/detail, inventory ledger terms, POS card/toolbar polish, and StaffMobileHub summary. Internal terminology (`Snapshot`, `Stock Ledger`, `Checkout`, `slug`, `sinkron`) was removed from reviewed screens.
+- **Evidence:** 10 web screenshots in `frontend/parity-web-figma/web2/` plus [`02-frontend/web-figma-parity-pass.md`](02-frontend/web-figma-parity-pass.md).
+- **Verification:** lint, mock-preview build, `OrdersScreens.test.tsx` 8/8, targeted screenshot runs with no console errors.
+- **Residual:** remaining type errors are in `src/features/marketing/`, outside this batch. Hairline border contrast, 11 px labels and historical RC 1.1 comparison remain open. No delivery gate changed.
+
 ## Figma polish pass · 30 November 2026
 
 - **Scope:** live product pages in `Ritel POS — UI/UX` (`e7EEYLU4Z3V6CxIwEXPoXw`): foundations, Platform Admin and Staff Admin. Landing/marketing sections (`86:*`) and `UI-CU-01` frames were excluded.

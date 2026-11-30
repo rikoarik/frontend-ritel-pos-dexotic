@@ -6,9 +6,9 @@ import {
   Badge,
   Button,
   LinkButton,
-  Metrics,
   Notice,
   Page,
+  Pagination,
   Panel,
   Search,
   Table,
@@ -19,17 +19,22 @@ import {
 } from '../ui'
 import {
   type OrdersContext,
-  PaymentPill,
   StatusPill,
   matchesTab,
   orderPath,
   posPickupPath,
+  queueCounts,
   preparePath,
   totalUnits,
 } from './presentation'
 
+function accountsLabel(count: number) {
+  return `${number(count)} pesanan`
+}
+
 export function OrdersQueue({ data, scope, session }: OrdersContext) {
-  const [tab, setTab] = useState<string>(ordersCopy.queue.filterTabs[0])
+  const counts = queueCounts(data.orders)
+  const [tab, setTab] = useState<string>(ordersCopy.queue.filterTabValues[0])
   const filter = useFilter()
   const scopeId = scope.storeId
   const canUsePos = session.role === 'cashier' || session.role === 'admin'
@@ -53,48 +58,49 @@ export function OrdersQueue({ data, scope, session }: OrdersContext) {
         ) : undefined
       }
     >
-      <Metrics
-        items={[
-          {
-            label: ordersCopy.queue.metrics.incomingLabel,
-            value: number(data.summary.newCount),
-            detail: ordersCopy.queue.metrics.incomingDetail,
-            badge: <Badge tone="info">{ordersCopy.statusLabels.NEW}</Badge>,
-          },
-          {
-            label: ordersCopy.queue.metrics.preparingLabel,
-            value: number(data.summary.preparingCount),
-            detail: ordersCopy.queue.metrics.preparingDetail,
-            badge: <Badge tone="warning">{ordersCopy.statusLabels.PREPARING}</Badge>,
-          },
-          {
-            label: ordersCopy.queue.metrics.readyLabel,
-            value: number(data.summary.readyCount),
-            detail: ordersCopy.queue.metrics.readyDetail,
-            badge: <Badge tone="success">{ordersCopy.statusLabels.READY}</Badge>,
-          },
-          {
-            label: ordersCopy.queue.metrics.completedLabel,
-            value: number(data.summary.completedCount),
-            detail: ordersCopy.queue.metrics.completedDetail(rupiah(data.summary.completedPaidTotal)),
-            badge: <Badge tone="success">{ordersCopy.paymentLabels.paid}</Badge>,
-          },
-        ]}
-      />
+      <div className="orders-metric-grid">
+        <div className="orders-metric">
+          <span>{ordersCopy.queue.metrics.incomingLabel}</span>
+          <Badge tone="info">Baru</Badge>
+        </div>
+        <strong>{accountsLabel(counts.incoming)}</strong>
+        <small>{ordersCopy.queue.metrics.incomingDetail}</small>
 
-      <Notice tone="warning">
+        <div className="orders-metric">
+          <span>{ordersCopy.queue.metrics.preparingLabel}</span>
+          <Badge tone="warning">Diproses</Badge>
+        </div>
+        <strong>{accountsLabel(counts.preparing)}</strong>
+        <small>{ordersCopy.queue.metrics.preparingDetail}</small>
+
+        <div className="orders-metric">
+          <span>{ordersCopy.queue.metrics.readyLabel}</span>
+          <Badge tone="success">Siap</Badge>
+        </div>
+        <strong>{accountsLabel(counts.ready)} · {rupiah(data.orders.filter(order => order.status === 'READY').reduce((sum, order) => sum + order.totalAmount, 0))}</strong>
+        <small>{ordersCopy.queue.metrics.readyDetail}</small>
+
+        <div className="orders-metric">
+          <span>{ordersCopy.queue.metrics.completedLabel}</span>
+          <Badge tone="success">Lunas</Badge>
+        </div>
+        <strong>{accountsLabel(counts.completed)} · {rupiah(data.summary.completedPaidTotal)}</strong>
+        <small>{ordersCopy.queue.metrics.completedDetail(rupiah(data.summary.completedPaidTotal))}</small>
+      </div>
+
+      <Notice tone="info">
         <strong>{ordersCopy.queue.integrityTitle}</strong>
         <p>{ordersCopy.queue.integrityBody(number(data.summary.unpaidCount), rupiah(data.summary.unpaidTotal))}</p>
       </Notice>
 
       <Panel>
-        <Tabs items={ordersCopy.queue.filterTabs} selected={tab} onSelect={setTab} label={ordersCopy.queue.filterTabsAria} />
+        <Tabs items={ordersCopy.queue.filterTabs(counts)} selected={tab} onSelect={setTab} label={ordersCopy.queue.filterTabsAria} />
 
-        <div className="feature-toolbar">
+        <div className="orders-filter-bar">
           <Search value={filter.query} onChange={filter.setQuery} label={ordersCopy.queue.searchLabel} />
           <Button
             onClick={() => {
-              setTab(ordersCopy.queue.filterTabs[0])
+              setTab(ordersCopy.queue.filterTabValues[0])
               filter.setQuery('')
             }}
           >
@@ -140,8 +146,25 @@ export function OrdersQueue({ data, scope, session }: OrdersContext) {
                       <span className="feature-sr"> {order.id}</span>
                     </LinkButton>
                   )
+                } else if (order.status === 'EXPIRED' && canFulfill) {
+                  primaryAction = (
+                    <LinkButton primary to={orderPath(scopeId, order.id)}>
+                      {ordersCopy.queue.actionReviewDeadline}
+                      <span className="feature-sr"> {order.id}</span>
+                    </LinkButton>
+                  )
+                } else if (order.status === 'COMPLETED') {
+                  primaryAction = (
+                    <LinkButton primary to={orderPath(scopeId, order.id)}>
+                      {ordersCopy.queue.actionReceipt}
+                      <span className="feature-sr"> {order.id}</span>
+                    </LinkButton>
+                  )
                 }
 
+                const deadline = order.pickupDeadline ? order.pickupDeadline : commonCopy.dash
+                const deadlineToday = order.pickupDeadline && /hari ini/i.test(order.pickupDeadline)
+                const deadlineYesterday = order.pickupDeadline && /kemarin/i.test(order.pickupDeadline)
                 return {
                   id: order.id,
                   cells: [
@@ -149,28 +172,19 @@ export function OrdersQueue({ data, scope, session }: OrdersContext) {
                       <Link to={orderPath(scopeId, order.id)} className="orders-code">
                         {order.id}
                       </Link>
-                      <small>{order.createdAt}</small>
+                      <small>{order.customerName} · {order.customerPhoneMasked}</small>
                     </>,
                     <>
-                      <strong>{order.customerName}</strong>
-                      <small>{order.customerPhoneMasked}</small>
+                      <span>{order.items.map((item) => `${item.name.split(' ').slice(0, 2).join(' ')} ${number(item.qty)} ${item.unit}`).join(' + ')}</span>
+                      <small>{ordersCopy.queue.unitsSummary(number(units), number(order.items.length))}</small>
                     </>,
-                    <>
-                      <span>{ordersCopy.queue.unitsSummary(number(units), number(order.items.length))}</span>
-                      <small>
-                        {rupiah(order.totalAmount)} · {reservationNote}
-                      </small>
-                    </>,
-                    <PaymentPill status={order.paymentStatus} />,
+                    <span className={deadlineYesterday ? 'orders-deadline--overdue' : !deadlineToday ? '' : 'orders-deadline'}>{deadline}</span>,
                     <StatusPill status={order.status} />,
-                    order.pickupCode ? (
-                      <>
-                        <span className="orders-code">{order.pickupCode}</span>
-                        {order.locker && <small>{order.locker}</small>}
-                      </>
-                    ) : (
-                      commonCopy.dash
-                    ),
+                    <>
+                      <span className={order.paymentStatus === 'Lunas' ? 'orders-payment--paid' : 'orders-payment--unpaid'}>{order.paymentStatus}</span>
+                      <small>{order.locker ? ordersCopy.queue.readyLockerNote(order.locker) : reservationNote}</small>
+                    </>,
+                    <strong className="orders-total">{rupiah(order.totalAmount)}</strong>,
                     <div className="orders-row-actions">
                       {primaryAction}
                       <LinkButton to={orderPath(scopeId, order.id)}>
@@ -189,7 +203,7 @@ export function OrdersQueue({ data, scope, session }: OrdersContext) {
           <p className="feature-muted">
             {commonCopy.pagination.summary(filtered.length, data.orders.length, ordersCopy.queue.paginationEntity)}
           </p>
-          <span className="feature-muted">{commonCopy.pagination.pageOne}</span>
+          <Pagination />
         </div>
       </Panel>
     </Page>

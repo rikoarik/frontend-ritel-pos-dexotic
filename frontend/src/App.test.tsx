@@ -75,12 +75,12 @@ describe('FE-00 auth, shell routing, and access isolation', () => {
 
     await user.click(screen.getByText('Bagus Prasetyo', { selector: '.rp-account-name' }))
     await user.click(screen.getByRole('button', { name: 'Keluar' }))
-    expect(await screen.findByRole('heading', { name: 'Masuk ke Ruang Kerja' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Masuk Staf & Operator' })).toBeInTheDocument()
   })
 
   it('drops disallowed cross-surface returnPath on login and blocks direct unpermitted platform access', async () => {
     renderApp(['/platform/organizations'])
-    expect(await screen.findByRole('heading', { name: 'Masuk ke Ruang Kerja' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Masuk Staf & Operator' })).toBeInTheDocument()
 
     await signInUi('ratna@harapan.test')
     expect(await screen.findByRole('heading', { name: 'Pilih Ruang Kerja' })).toBeInTheDocument()
@@ -119,7 +119,7 @@ describe('FE-00 auth, shell routing, and access isolation', () => {
 
     await user.click(screen.getByText('Ratna Sari', { selector: '.rp-account-name' }))
     await user.click(screen.getByRole('button', { name: 'Keluar' }))
-    expect(await screen.findByRole('heading', { name: 'Masuk ke Ruang Kerja' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Masuk Staf & Operator' })).toBeInTheDocument()
 
     await signInUi('dewi@harapan.test')
     expect(await screen.findByRole('heading', { name: 'Pilih Ruang Kerja' })).toBeInTheDocument()
