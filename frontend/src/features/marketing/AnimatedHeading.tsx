@@ -1,7 +1,3 @@
-import { MOTION_TOKENS } from './motionTokens'
-
-export const TOKENS = MOTION_TOKENS
-
 export type SplitMode = 'chars' | 'words' | 'lines'
 type MotionEngine = 'split' | 'blur' | 'scroll'
 
@@ -26,7 +22,7 @@ export function renderSplitUnits(text: string, mode: 'chars' | 'words', ariaHidd
     <span
       className="mkt-motion-unit"
       data-motion-unit={key}
-      data-motion-blank={value === ' ' ? 'true' : undefined}
+      data-motion-blank={/^\s+$/.test(value) ? 'true' : undefined}
       aria-hidden={ariaHidden ? 'true' : undefined}
       key={key}
     >
@@ -54,7 +50,12 @@ export function AnimatedHeading({
         {text.split('\n').map((line, lineIndex) => (
           <span className="mkt-split-line" data-motion-line={lineIndex} key={`line-${lineIndex}`}>
             {line.split(/(\s+)/).filter(Boolean).map((word, wordIndex) => (
-              <span className="mkt-split-word" data-motion-word={`${lineIndex}-${wordIndex}`} key={`word-${lineIndex}-${wordIndex}`}>
+              <span
+                className="mkt-split-word"
+                data-motion-word={`${lineIndex}-${wordIndex}`}
+                data-motion-blank={/^\s+$/.test(word) ? 'true' : undefined}
+                key={`word-${lineIndex}-${wordIndex}`}
+              >
                 {Array.from(word).map((char, charIndex) => (
                   <span
                     className="mkt-motion-unit"

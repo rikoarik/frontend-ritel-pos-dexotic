@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Menu, Plus, X } from 'lucide-react'
 import { marketingCopy as copy } from '../../copy/marketing'
 import { Button } from '../../design/components'
 import { AIDemoCard, BrandMark, CropFrame, StageCaption } from './plates'
 import { AnimatedHeading } from './AnimatedHeading'
+import { useMarketingMotion } from './landingMotion'
 import './marketing.css'
 
 type Product = Readonly<{ id: string; name: string; unit: string; price: number; imageUrl?: string; imageAlt?: string }>
@@ -22,11 +23,19 @@ function Header({ onRequestDemo, onOpenDemo }: Pick<LandingProps, 'onRequestDemo
   const [open, setOpen] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const sentinelRef = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
+    const sentinel = sentinelRef.current
+    if (!sentinel) return
+    if (typeof IntersectionObserver !== 'function') {
+      const update = () => setScrolled(window.scrollY > 8)
+      update()
+      window.addEventListener('scroll', update, { passive: true })
+      return () => window.removeEventListener('scroll', update)
+    }
+    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry.isIntersecting), { threshold: 0 })
+    observer.observe(sentinel)
+    return () => observer.disconnect()
   }, [])
   useEffect(() => {
     if (!open && !mobileOpen) return
@@ -40,6 +49,8 @@ function Header({ onRequestDemo, onOpenDemo }: Pick<LandingProps, 'onRequestDemo
     <button type="button" className="mkt-menu-trigger" aria-expanded={open === key} aria-controls={key === 'produk' ? 'mkt-products-menu' : 'mkt-solutions-menu'} onClick={() => setOpen((current) => current === key ? null : key)}>{label}<ChevronDown size={14} aria-hidden="true" /></button>
   )
   return (
+    <>
+    <span ref={sentinelRef} className="mkt-scroll-sentinel" aria-hidden="true" />
     <header className={`mkt-site-header${scrolled ? ' mkt-site-header--scrolled' : ''}`}>
       <div className="mkt-container mkt-header-row">
         <Link className="mkt-brand" to="/" aria-label={copy.brand}>
@@ -90,6 +101,7 @@ function Header({ onRequestDemo, onOpenDemo }: Pick<LandingProps, 'onRequestDemo
         </div>
       )}
     </header>
+    </>
   )
 }
 
@@ -110,23 +122,25 @@ function StatusPill({ value }: { value: string }) {
 export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }: LandingProps) {
   const [showcaseTab, setShowcaseTab] = useState(0)
   const [openFaq, setOpenFaq] = useState(0)
+  const landingRef = useRef<HTMLDivElement>(null)
+  useMarketingMotion(landingRef)
   const heroProducts = products.slice(0, 4)
   return (
-    <div className="mkt-landing">
+    <div className="mkt-landing" ref={landingRef}>
       <Header onRequestDemo={onRequestDemo} onOpenDemo={onOpenDemo} />
       <main id="main-content">
         <section className="mkt-hero" aria-labelledby="mkt-hero-title">
           <div className="mkt-container mkt-hero-grid">
             <div className="mkt-hero-copy">
-              <p className="mkt-eyebrow" data-reveal>{copy.heroEyebrow}</p>
-              <AnimatedHeading text={copy.heroTitle} tag="h1" mode="chars" engine="split" />
-              <p className="mkt-hero-lead" data-reveal>{copy.heroLead}</p>
-              <div className="mkt-hero-actions" data-reveal>
+              <p className="mkt-eyebrow" data-motion-reveal>{copy.heroEyebrow}</p>
+              <div data-motion-hero><AnimatedHeading text={copy.heroTitle} tag="h1" mode="words" engine="split" /></div>
+              <p className="mkt-hero-lead" data-motion-hero-lead>{copy.heroLead}</p>
+              <div className="mkt-hero-actions" data-motion-hero-actions>
                 <Button variant="primary" onClick={onRequestDemo}><span>{copy.requestDemo}</span></Button>
                 <Button variant="secondary" onClick={onOpenDemo}><span>{copy.viewInteractiveDemo}</span></Button>
               </div>
             </div>
-            <div className="mkt-hero-visual">
+            <div className="mkt-hero-visual" data-motion-hero-visual>
               <CropFrame>
                 <div role="group" aria-label={copy.heroStageLabel}><picture><source media="(max-width: 767px)" srcSet="/marketing/phone-chat.png" /><img className="mkt-figma-hero" src="/marketing/hero.png" alt="" /></picture></div>
               </CropFrame>
@@ -155,7 +169,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
         <section className="mkt-section mkt-section--subtle" aria-labelledby="mkt-workflow-title">
           <div className="mkt-container">
             <div className="mkt-heading-row"><SectionHeading title={copy.workflowTitle} lead={copy.workflowLead} /><a className="mkt-link-action" href="#faq" onClick={(event) => event.preventDefault()}>{copy.simulateWorkflow}</a></div>
-            <ol className="mkt-workflow-stages">
+            <ol className="mkt-workflow-stages" data-motion-trigger="" data-motion-group="">
               {copy.workflowStages.map((stage, index) => <li key={stage.title}><span className="mkt-stage-index mkt-mono">{String(index + 1).padStart(2, '0')}</span><span className="mkt-stage-arrow" aria-hidden="true">→</span><h3>{stage.title}</h3><p>{stage.body}</p></li>)}
             </ol>
           </div>
@@ -164,10 +178,10 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
         <section className="mkt-section" aria-labelledby="mkt-modules-title">
           <div className="mkt-container">
             <SectionHeading title={copy.modulesTitle} lead={copy.modulesLead} />
-            <div className="mkt-module-anchors">
+            <div className="mkt-module-anchors" data-motion-trigger="" data-motion-group="">
               {copy.coreModules.map((module) => <article className="mkt-module-card" key={module.title}><p className="mkt-module-eyebrow mkt-mono">{module.eyebrow}</p><StatusPill value={module.status} /><h3>{module.title}</h3><p>{module.body}</p><ul>{module.points.map((point) => <li key={point}><Check size={15} aria-hidden="true" />{point}</li>)}</ul><button type="button" className="mkt-text-link" onClick={onOpenDemo}>{copy.learnModule}</button></article>)}
             </div>
-            <div className="mkt-module-rows">
+            <div className="mkt-module-rows" data-motion-trigger="" data-motion-group="">
               {[copy.secondaryModules.slice(0, 3), copy.secondaryModules.slice(3)].map((row, rowIndex) => <div className="mkt-module-row" key={rowIndex}>{row.map((module) => <article key={module.title}><h3>{module.title}</h3><p>{module.body}</p><button type="button" className="mkt-text-link" onClick={onOpenDemo}>{copy.viewDetail}</button></article>)}</div>)}
             </div>
           </div>
@@ -177,7 +191,7 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
           <div className="mkt-container">
             <SectionHeading title={copy.industryTitle} lead={copy.industryLead} />
             <article className="mkt-industry-active"><div><StatusPill value="Tersedia Sekarang" /><h3>{copy.activeIndustryTitle}</h3><p>{copy.activeIndustryBody}</p><button type="button" className="mkt-text-link" onClick={onOpenDemo}>{copy.viewIndustryFlow}</button></div><aside><p className="mkt-capabilities-label">{copy.activeCapabilities}</p><p>{copy.activeCapabilitiesBody}</p></aside></article>
-            <div className="mkt-roadmap-grid">{copy.roadmapIndustries.map((industry) => <article key={industry.name}><StatusPill value={industry.status} /><h3>{industry.name}</h3><p>{industry.body}</p></article>)}</div>
+            <div className="mkt-roadmap-grid" data-motion-trigger="" data-motion-group="">{copy.roadmapIndustries.map((industry) => <article key={industry.name}><StatusPill value={industry.status} /><h3>{industry.name}</h3><p>{industry.body}</p></article>)}</div>
           </div>
         </section>
 
@@ -185,14 +199,14 @@ export function LandingPage({ products, onRequestDemo, onOpenDemo, images = [] }
           <div className="mkt-container">
             <div className="mkt-heading-row mkt-heading-row--dark"><SectionHeading title={copy.multiTitle} lead={copy.multiLead} /><Button className="mkt-dark-cta" variant="secondary" onClick={onOpenDemo}><span>{copy.learnMultiOutlet}</span></Button></div>
             <div className="mkt-dark-screens">{copy.multiScreens.map((screen, index) => <img key={screen.title} className="mkt-figma-screen" src={`/marketing/${index === 0 ? 'multi-overview' : 'multi-stores'}.png`} alt={screen.title} loading="lazy" />)}</div>
-            <div className="mkt-dark-pillars">{copy.multiPillars.map((pillar) => <article key={pillar.title}><h3>{pillar.title}</h3><p>{pillar.body}</p></article>)}</div>
+            <div className="mkt-dark-pillars" data-motion-trigger="" data-motion-group="">{copy.multiPillars.map((pillar) => <article key={pillar.title}><h3>{pillar.title}</h3><p>{pillar.body}</p></article>)}</div>
           </div>
         </section>
 
         <section className="mkt-section" aria-labelledby="mkt-mobile-title">
           <div className="mkt-container">
             <SectionHeading title={copy.mobileTitle} lead={copy.mobileLead} />
-            <div className="mkt-phone-grid">
+            <div className="mkt-phone-grid" data-motion-trigger="" data-motion-group="">
               {copy.mobileCards.map((card, index) => <article key={card.title}><img className="mkt-figma-phone" src={images[index]?.src ?? `/marketing/${['phone-chat', 'phone-catalog', 'phone-stock'][index]}.png`} alt={images[index]?.alt ?? card.title} loading="lazy" /><h3>{card.title}</h3><p>{card.body}</p></article>)}
             </div>
           </div>

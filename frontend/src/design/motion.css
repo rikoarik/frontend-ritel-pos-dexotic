@@ -6,6 +6,11 @@
   --rp-motion-enter: 200ms;
   --rp-motion-exit: 120ms;
   --rp-motion-hero: 260ms;
+  --rp-motion-reveal: 400ms;
+  --rp-motion-stagger: 45ms;
+  --rp-motion-hero-stagger: 12ms;
+  --rp-motion-reduced: 150ms;
+  --rp-motion-reveal-distance: 14px;
   --rp-motion-ease: cubic-bezier(.2, 0, 0, 1);
   --rp-motion-ease-exit: cubic-bezier(.4, 0, 1, 1);
   --rp-motion-distance: 4px;
@@ -77,6 +82,9 @@
     --rp-motion-enter: .01ms;
     --rp-motion-exit: .01ms;
     --rp-motion-hero: .01ms;
+    --rp-motion-reveal: .01ms;
+    --rp-motion-stagger: 0ms;
+    --rp-motion-reveal-distance: 0px;
     --rp-motion-distance: 0px;
     --rp-motion-press-scale: 1;
   }
