@@ -3,6 +3,7 @@ import type { OnlineOrder } from '../contracts'
 export const onlineOrdersSeed: readonly OnlineOrder[] = [
   {
     id: 'ORD-2026-0214',
+    storeId: 'harapan-pusat',
     customerId: 'siti-aminah',
     customerName: 'Ibu Siti Aminah',
     customerPhoneMasked: '08••-••••-1048',
@@ -21,6 +22,8 @@ export const onlineOrdersSeed: readonly OnlineOrder[] = [
   },
   {
     id: 'ORD-2026-0213',
+    storeId: 'harapan-pusat',
+    customerId: 'rina-kusuma',
     customerName: 'Mbak Rina Kusuma',
     customerPhoneMasked: '08••-••••-7721',
     status: 'PREPARING',
@@ -41,6 +44,7 @@ export const onlineOrdersSeed: readonly OnlineOrder[] = [
   },
   {
     id: 'ORD-2026-0211',
+    storeId: 'harapan-pusat',
     pickupCode: 'AMB-4821',
     locker: 'Loker B-04',
     customerId: 'ahmad-fauzi',
@@ -63,6 +67,7 @@ export const onlineOrdersSeed: readonly OnlineOrder[] = [
   },
   {
     id: 'ORD-2026-0209',
+    storeId: 'harapan-pusat',
     pickupCode: 'AMB-4807',
     locker: 'Loker C-01',
     customerName: 'Bapak Slamet Riyadi',
@@ -82,6 +87,7 @@ export const onlineOrdersSeed: readonly OnlineOrder[] = [
   },
   {
     id: 'ORD-2026-0194',
+    storeId: 'harapan-pusat',
     pickupCode: 'AMB-4789',
     locker: 'Loker A-02',
     customerId: 'sri-wahyuni',
@@ -101,6 +107,27 @@ export const onlineOrdersSeed: readonly OnlineOrder[] = [
     createdAt: '24 Nov 2026 · 13:20 WIB',
     timeline: [
       { id: 'ord-194-1', title: 'Selesai · Lunas Tunai', detail: 'Struk TRX-079-018 diterbitkan di kasir. Terkait keluhan #KLH-2026-042.', time: '24 Nov · 15:10 WIB' },
+    ],
+  },
+  {
+    // Historical order retained for owner access after the secondary storefront closed.
+    id: 'ORD-2026-0188',
+    storeId: 'sembako-barat',
+    pickupCode: 'AMB-4761',
+    locker: 'Loker A-01',
+    customerId: 'siti-aminah',
+    customerName: 'Ibu Siti Aminah',
+    customerPhoneMasked: '08••-••••-1048',
+    status: 'COMPLETED',
+    paymentStatus: 'Lunas',
+    receiptId: 'TRX-078-011',
+    items: [
+      { productId: 'brs-pnd-5kg', sku: 'BRS-PND-5KG', name: 'Beras Pandan Wangi 5 kg', unit: 'sak', qty: 1, unitPrice: 72000, subtotal: 72000 },
+    ],
+    totalAmount: 72000,
+    createdAt: '20 Nov 2026 · 09:10 WIB',
+    timeline: [
+      { id: 'ord-188-1', title: 'Selesai · Lunas Tunai', detail: 'Struk TRX-078-011 diterbitkan sebelum gerai berhenti menerima pesanan baru.', time: '20 Nov · 10:02 WIB' },
     ],
   },
 ]

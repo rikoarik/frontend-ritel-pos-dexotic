@@ -1,0 +1,102 @@
+import { useState, type FormEvent } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { ApiError, type CustomerApi, type CustomerSession } from '../../application/contracts'
+import { Button } from '../ui'
+import { customerAuthCopy as copy } from '../../copy/customerAuth'
+import { CustomerAuthShell } from './CustomerAuthShell'
+import { safeCustomerNext } from './navigation'
+
+export type CustomerAuthRouteProps = Readonly<{
+  api: CustomerApi
+  session: CustomerSession | null
+  onSignIn: (session: CustomerSession) => void
+  onSignOut?: () => void
+  storeSlug?: string
+  storeName?: string
+}>
+
+export function CustomerAuthRoute(props: CustomerAuthRouteProps) {
+  const location = useLocation()
+  // A new form instance clears credentials and feedback on auth route changes.
+  return <CustomerAuthForm key={`${location.pathname}${location.search}`} {...props} />
+}
+
+function CustomerAuthForm({ api, session, onSignIn, onSignOut, storeSlug, storeName }: CustomerAuthRouteProps) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const query = new URLSearchParams(location.search)
+  const next = safeCustomerNext(query.get('next'), '/customer/account')
+  const inferredSlug = next.startsWith('/s/') ? next.split('/')[2] : undefined
+  const slug = storeSlug ?? inferredSlug ?? copy.storeSlug
+  const mode = location.pathname.endsWith('/register') ? 'register'
+    : location.pathname.endsWith('/reset') || location.pathname.endsWith('/reset-password') ? 'reset'
+      : location.pathname.endsWith('/recovery') || location.pathname.endsWith('/forgot-password') ? 'recovery' : 'login'
+  const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [visible, setVisible] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState(query.get('reset') === 'success' ? copy.resetSuccess : '')
+  const [done, setDone] = useState(false)
+  const title = mode === 'register' ? copy.registerTitle : mode === 'recovery' ? copy.recoveryTitle : mode === 'reset' ? copy.resetTitle : copy.loginTitle
+  const description = mode === 'register' ? copy.registerDescription : mode === 'recovery' ? copy.recoveryDescription : mode === 'reset' ? copy.resetDescription : copy.loginDescription
+  const authPath = (path: string) => `/customer/${path}?next=${encodeURIComponent(next)}`
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    setError('')
+    setNotice('')
+    try {
+      if ((mode === 'register' || mode === 'reset') && password !== confirmPassword) {
+        setError(copy.passwordMismatch)
+        return
+      }
+      if (mode === 'recovery') {
+        api.customerRequestPasswordReset(email)
+        setNotice(copy.resetNeutral)
+        setDone(true)
+      } else if (mode === 'reset') {
+        api.customerResetPassword({ token: query.get('token') ?? '', password })
+        onSignOut?.()
+        navigate(`${authPath('login')}&reset=success`, { replace: true })
+      } else {
+        const result = mode === 'register'
+          ? api.customerRegister({ name, email, phone, password })
+          : api.customerLogin(email, password)
+        onSignIn(result.session)
+        navigate(next, { replace: true })
+      }
+    } catch (failure) {
+      setError(failure instanceof ApiError ? failure.message : copy.genericError)
+    }
+  }
+
+  return <CustomerAuthShell title={title} description={description} storeName={storeName ?? copy.storeName} storeSlug={slug}>
+    {session && mode === 'login' ? <div className="customer-auth-form">
+      <p>{copy.accountLabel(session.name)}</p>
+      {!session.emailVerified && <p className="customer-auth-notice">{copy.unverifiedNotice}</p>}
+      <Button primary onClick={() => navigate(next)}>{copy.backToStore}</Button>
+      <Button onClick={() => { api.customerSignOut(session); onSignOut?.() }}>{copy.signOut}</Button>
+    </div> : <form className="customer-auth-form customer-form" onSubmit={submit}>
+      {error && <p role="alert" className="customer-auth-error">{error}</p>}
+      {notice && <p role="status" className="customer-auth-notice">{notice}</p>}
+      {mode === 'register' && <>
+        <label>{copy.name}<input required autoComplete="name" value={name} onChange={e => setName(e.currentTarget.value)} /></label>
+        <label>{copy.phone}<input required type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.currentTarget.value)} /></label>
+      </>}
+      {mode !== 'reset' && <label>{copy.email}<input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.currentTarget.value)} /></label>}
+      {mode !== 'recovery' && <>
+        <label>{copy.password}<input required minLength={mode === 'login' ? undefined : 8} type={visible ? 'text' : 'password'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.currentTarget.value)} /></label>
+        {mode !== 'login' && <><small>{copy.passwordHint}</small><label>{copy.confirmPassword}<input required minLength={8} type={visible ? 'text' : 'password'} autoComplete="new-password" value={confirmPassword} onChange={e => setConfirmPassword(e.currentTarget.value)} /></label></>}
+        <Button variant="ghost" onClick={() => setVisible(value => !value)}>{visible ? copy.hidePassword : copy.showPassword}</Button>
+      </>}
+      {mode === 'reset' && !query.get('token') && <p className="customer-auth-notice">{copy.resetTokenHint}</p>}
+      <Button primary type="submit" disabled={done || (mode === 'reset' && !query.get('token'))}>{mode === 'register' ? copy.register : mode === 'recovery' ? copy.sendReset : mode === 'reset' ? copy.savePassword : copy.signIn}</Button>
+      <nav className="customer-auth-links">
+        {mode === 'login' ? <><Link to={authPath('register')}>{copy.createAccount}</Link><Link to={authPath('recovery')}>{copy.forgotPassword}</Link></> : <Link to={authPath('login')}>{copy.backToSignIn}</Link>}
+      </nav>
+    </form>}
+  </CustomerAuthShell>
+}

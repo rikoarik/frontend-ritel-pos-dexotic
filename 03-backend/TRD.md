@@ -32,7 +32,7 @@ Matriks berikut usulan minimal; hak detail, pemisahan approver dan role resmi pe
 | Aksi | Tamu | Pelanggan/member | Kasir | Petugas stok/pesanan | Admin/pengurus |
 |---|---|---|---|---|---|
 | Katalog, chat, draft cart | Ya | Ya | — | — | — |
-| Konfirmasi order dan lihat pesanan sendiri | Login (usulan) | Ya | — | — | — |
+| Quote/konfirmasi order dan lihat pesanan sendiri | Tidak; login customer diperlukan | Quote/confirm perlu email terverifikasi; history owner-only | — | — | — |
 | Ajukan verifikasi anggota | — | Ya | — | — | Review |
 | Buka shift, transaksi, pickup | — | — | Ya | — | Sesuai izin |
 | Siapkan order, tandai siap | — | — | Sesuai izin | Ya | Sesuai izin |
@@ -135,3 +135,30 @@ Semua state reset, auth mobile, konflik harga/stok, quote expiry, no-show, statu
 
 ## 12. Boundary delivery
 TRD dan kontrak kandidat tersedia sebelum frontend untuk mock. Implementasi Go baru dilakukan setelah gate frontend; finalisasi kontrak bersama, revisi mock dan frontend secara terkendali. Jangan memindahkan harga, otorisasi, stok, settlement atau audit ke browser. Tidak ada asumsi repo atau server sudah berjalan.
+
+## 13. D1–D12 amendment — 29 November 2026
+
+[Product-owner record](../00-product/customer-auth-checkout-approved.md) authorizes Stage 02 mock behavior; this TRD edit is specification reconciliation, **not Go implementation or contract/security sign-off**.
+
+- R02/R05: customer identity separate from staff; verified email required for quote/create. Guest draft IDs/quantities only, local seven-day expiry, explicit same-store duplicate resolution; no silent clamp or discard. Mock registration is unverified; password recovery returns neutral, truthful no-delivery response.
+- R06/BR-02: five-minute immutable quote, revalidated at confirmation; quote has no reservation. All lines validate before any reservation/order write. Price/stock conflict or expiry returns reviewable affected lines and requires a fresh quote/confirmation.
+- R07/BR-03: customer owner cancellation only NEW; release once. Post-preparation cancellation/no-show/automatic release disabled. Twenty-four-hour READY deadline is a proposal, not an enabled transition.
+- R08/BR-04/05: Operations prepare/ready; authorized store cashier and active shift settle cash. One settlement per order, atomic inventory/cash/receipt/report effect, unpaid orders excluded from revenue.
+- BR-06/09: customer/create/cancel and staff/settlement keys scoped by principal/store/operation, canonical hash mismatch conflicts, status query before retry, durable order/settlement uniqueness beyond key expiry.
+- D9/D10: new eight-digit numeric codes unique among active store orders, five failures per order per 15 minutes; invalid after cancel/settlement. Code is not a staff grant. Owner DTO allowlist excludes internal SKU, HPP, staff notes/audit; receipts only after payment; historical access survives closure.
+
+### Candidate customer API refinement (not a deployed HTTP API)
+
+Typed executable mock signatures are in `frontend/src/application/contracts/customer.ts` and `api.ts`; transport mapping below remains for FE/BE review:
+
+| Resource | Candidate HTTP mapping | Rules |
+|---|---|---|
+| Customer identity | POST /customer/auth/login, /register, /refresh, /logout, /password/reset-request, /password/reset | Separate principal, rotation/revocation; neutral recovery |
+| Profile | GET/PATCH /customer/me | Derive owner from session; immutable verified email in current mock profile editor |
+| Store cart | GET/PUT /customer/stores/{storeId}/cart; POST .../cart/merge | Integer lines, explicit choices, no reservation |
+| Quote | POST /customer/stores/{storeId}/quotes | Verified customer; expiresAt; affected-line conflict details |
+| Create/status | POST /customer/stores/{storeId}/orders; GET .../order-requests/{key} | quoteId + key; original request retained through uncertainty |
+| Owner orders | GET /customer/orders, /customer/orders/{id}; POST .../{id}/cancel | Owner-safe allowlist, NEW cancellation; non-enumerating missing/foreign |
+| Pickup | POST /stores/{storeId}/orders/{id}/pickup-verification, /settlement | Authorized staff, rate-limited code, settlement key/hash and active shift |
+
+Proposed settings pending production security review: 15-minute access, rotating 30-day refresh with 12-hour idle, 30-minute one-use reset, 90-day idempotency retention. No real email provider, secure token storage, DB locking/concurrency, transport security or production durability is proven by the mock. Other open policies in §10 remain blocked unless specifically resolved by D1–D12. G1/G2 remain unchanged.

@@ -1,5 +1,16 @@
 # Frontend implementation plan — tahap 02
 
+## Active batch — D1–D12 customer authentication/checkout, 29 November 2026
+
+**Authorized mock implementation, in progress.** [Approved decisions](../00-product/customer-auth-checkout-approved.md) supersede the old unavailable-only boundary below for customer auth/cart/quote/order/POS integration. No global gate advances; no Go backend implementation.
+
+1. Coordinator: shared typed contracts/state, route composition, decision/spec reconciliation and consolidated verification/handoff.
+2. Subagent 01: customer identity/account, session/reset, owner-safe history/profile and focused regression tests.
+3. Subagent 02: local guest draft/explicit merge, quote/confirmation/conflict/uncertain recovery, atomic reservations and tests.
+4. Subagent 03: fulfillment/pickup verification and existing POS settlement, inventory/cash/report reconciliation and tests.
+5. Integrate one shared adapter instance; preserve historical fixtures and policy-disabled actions. Run full typecheck/lint/unit/build/default guard/Doctor, frozen four-worker browser suite, desktop/tablet/mobile/keyboard/reduced-motion QA, coverage and performance measurements.
+6. Record actual results and residual limits in testing guide, progress/tasks/checkpoint and final handoff. Atomic commit/push only in existing repository, then stop at G2 for explicit frontend handoff review. Production security/concurrency and historical Figma parity are not inferred from mock tests.
+
 > **Greenfield:** semua desain dan kode aplikasi dibuat baru; tidak ada repo, UI, API, database atau migrasi aplikasi existing. Referensi eksternal opsional; semua status pekerjaan belum dimulai.
 
 Ikuti persetujuan pada delivery gates. Product owner memberi otorisasi khusus untuk FE-00–FE-03 sebelum G1 final. React 19+ / Astryx sebagai target; bundler, router, state/query library ditentukan via ADR sesuai repo aktual. Tidak membuat backend Go pada tahap ini. Kontrak awal berasal dari TRD dan disepakati bersama sebelum coding; mock adalah adapter yang dapat diganti, bukan sumber bisnis produksi. Jangan menambah screen dari screenshot referensi atau membuat flow baru tanpa review desain.

@@ -1,3 +1,7 @@
+# Stage 02 — Ilustrasi empty state — 30 November 2026
+
+Empat ilustrasi asli terpasang pada mock preview. Typecheck, lint, 234 tes Vitest, build, Astryx Doctor, 67 tes E2E, dan pemeriksaan visual responsif lulus. [Bukti pengujian](02-frontend/testing-guide.md#ilustrasi-empty-state--30-november-2026).
+
 # Stage 02 — customer auth/checkout decision handoff & performance continuation — 29 November 2026
 
 Decision-ready customer authentication and checkout requirements are documented for review; no executable contracts or customer auth/checkout flows were added. The proposed high-level lifecycle aligns with existing PRD/TRD invariants: guest draft cart and quote do not reserve; confirmation can create an unpaid order/reservation only under separately approved identity/quote rules; cashier settlement owns sale/revenue. PRD/TRD remain unchanged because product choices are still pending. See [`00-product/customer-auth-checkout-decision.md`](00-product/customer-auth-checkout-decision.md).
@@ -162,3 +166,10 @@ Verification: typecheck/lint PASS; 86 unit/integration tests PASS; 29 E2E PASS; 
   - Inspected Desktop (`1440×900`), Tablet (`820×900`), and Mobile (`390×844`) across `andi@harapan.test` (`/pos`, `/pos/pickup`) and `budi@harapan.test` (`/orders`, `/inventory`) (`12/12` FE-06 viewport checks passed: `0` console errors, `0` horizontal overflow).
   - Visually verified rendered screenshots against Figma RC 1.1 (`2426561221763865012`).
 
+## Active D1–D12 mock customer authentication/checkout — 29 November 2026
+
+Implementation **in progress**, authorized by product owner; no gate advanced. [Decision register](00-product/customer-auth-checkout-approved.md), [execution plan](02-frontend/implementation-plan.md), [current checkpoint](CHECKPOINT.md). Shared typed customer identity/cart/quote/order contracts and in-memory state are implemented preliminarily; three parallel owners complete customer account, checkout and existing POS integration. Full frozen-build verification, evidence, commit/push and final G2 review handoff remain pending. Prior results below apply only to their historical builds.
+
+## Harapan Pusat landing polish — 30 November 2026
+
+Implemented and locally tested the public landing polish with editorial pantry artwork, clearer catalog and chat actions, a live cart count, and pickup information from the public store view. Added scoped customer deep-link rewrites for Vercel. [Verification and review boundary](02-frontend/testing-guide.md).

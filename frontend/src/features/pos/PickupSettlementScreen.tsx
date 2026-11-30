@@ -11,7 +11,7 @@ import {
 import { posCopy } from '../../copy/pos'
 import { Badge, Button, LinkButton, Notice, Page, Panel, Table, rupiah, workspace } from '../ui'
 import { POSShiftTopBar } from './PosShiftTopBar'
-import { FIXED_CASH_DENOMS, makeIdempotencyKey, parseNonNegativeInt } from './presentation'
+import { FIXED_CASH_DENOMS, integerInputText, makeIdempotencyKey, parseNonNegativeInt } from './presentation'
 
 export function PickupSettlementScreen({
   data,
@@ -38,7 +38,10 @@ export function PickupSettlementScreen({
     )
   }, [data.pickupLookupOrders, initialOrderId])
 
-  const [codeInput, setCodeInput] = useState(initialOrder?.pickupCode ?? '')
+  const [codeInput, setCodeInput] = useState('')
+  const [enteredCode, setEnteredCode] = useState('')
+  const [verifiedCode, setVerifiedCode] = useState('')
+  const [uncertain, setUncertain] = useState(false)
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(
     initialOrder?.status === 'READY' ? initialOrder.id : null,
   )
@@ -60,7 +63,8 @@ export function PickupSettlementScreen({
 
   function selectReadyOrder(order: OnlineOrder) {
     setSelectedOrderId(order.id)
-    setCodeInput(order.pickupCode ?? order.id)
+    setEnteredCode('')
+    setVerifiedCode('')
     setLookupFeedback(null)
     setCheckedIdentity(false)
     setCheckedItems(false)
@@ -106,12 +110,44 @@ export function PickupSettlementScreen({
       return
     }
     selectReadyOrder(matched)
+    if (matched.id.toUpperCase() !== normalized) {
+      setEnteredCode(normalized)
+      verifyCode(matched, normalized)
+    }
+  }
+
+  function verifyCode(order: OnlineOrder, code: string) {
+    setVerifiedCode('')
+    setSettleError('')
+    try {
+      api.verifyPickupCode(session, scope, { orderId: order.id, pickupCode: code })
+      setVerifiedCode(code.trim())
+    } catch (cause) {
+      if (!(cause instanceof ApiError)) throw cause
+      setSettleError(cause.message)
+    }
+  }
+
+  function checkSettlementStatus() {
+    try {
+      const sale = api.checkPosTransactionStatus(session, scope, settlementKey, 'pickup')
+      if (sale) {
+        onRefresh()
+        navigate(workspace(scope.storeId, `pos/sales/${sale.id}/success`))
+      } else {
+        setUncertain(false)
+        setSettleError(posCopy.paymentDialog.recoveryNotRecorded)
+      }
+    } catch (cause) {
+      if (!(cause instanceof ApiError)) throw cause
+      setSettleError(cause.message)
+    }
   }
 
   const parsedCash = parseNonNegativeInt(cashText) ?? 0
   const isCashSufficient = selectedOrder ? parsedCash >= selectedOrder.totalAmount : false
   const canSettle =
-    Boolean(data.activeShift) && Boolean(selectedOrder) && checkedIdentity && checkedItems && isCashSufficient
+    !uncertain && Boolean(verifiedCode) && Boolean(data.activeShift) && Boolean(selectedOrder) && checkedIdentity && checkedItems && isCashSufficient
 
   function handleSettle(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -120,6 +156,7 @@ export function PickupSettlementScreen({
     try {
       const sale = api.settlePickupOrder(session, scope, {
         orderId: selectedOrder.id,
+        pickupCode: verifiedCode,
         idempotencyKey: settlementKey,
         cashTendered: parsedCash,
       })
@@ -127,6 +164,7 @@ export function PickupSettlementScreen({
       navigate(workspace(scope.storeId, `pos/sales/${sale.id}/success`))
     } catch (cause) {
       if (!(cause instanceof ApiError)) throw cause
+      if (cause.code === 'NETWORK_UNCERTAIN') setUncertain(true)
       setSettleError(cause.message)
     }
   }
@@ -147,9 +185,10 @@ export function PickupSettlementScreen({
                   aria-label={posCopy.pickup.lookupLabel}
                   placeholder={posCopy.pickup.lookupPlaceholder}
                   value={codeInput}
+                  disabled={uncertain}
                   onChange={(event) => setCodeInput(event.currentTarget.value)}
                 />
-                <Button type="submit" primary>
+                <Button type="submit" primary disabled={uncertain}>
                   {posCopy.pickup.lookupCta}
                 </Button>
               </form>
@@ -161,12 +200,14 @@ export function PickupSettlementScreen({
                     data.readyOrders.map((order) => (
                       <button
                         key={order.id}
-                        type="button"
+                         type="button"
+                        disabled={uncertain}
                         className="pos-chip"
+                        aria-label={`${order.id} · ${order.customerName}`}
                         aria-pressed={selectedOrder?.id === order.id}
                         onClick={() => selectReadyOrder(order)}
                       >
-                        {order.pickupCode ?? order.id} · {order.customerName}
+                        {order.customerName}
                         {order.locker ? ` · ${order.locker}` : ''}
                       </button>
                     ))
@@ -203,7 +244,7 @@ export function PickupSettlementScreen({
                 <div className="feature-record">
                   <div>
                     <strong className="rp-mono">
-                      {selectedOrder.id} · {selectedOrder.pickupCode}
+                      {selectedOrder.id}
                     </strong>
                     <div className="feature-muted">
                       {selectedOrder.customerName} ({selectedOrder.customerPhoneMasked})
@@ -240,9 +281,32 @@ export function PickupSettlementScreen({
 
                 <div className="feature-stack">
                   <h3>{posCopy.pickup.checklistTitle}</h3>
+                  <label className="rp-field">
+                    {posCopy.pickup.credentialLabel}
+                    <input
+                      className="feature-input rp-mono"
+                      value={enteredCode}
+                      disabled={uncertain}
+                      autoComplete="off"
+                      onChange={(event) => {
+                        setEnteredCode(event.currentTarget.value)
+                        setVerifiedCode('')
+                        setCheckedIdentity(false)
+                      }}
+                    />
+                  </label>
+                  <Button
+                    type="button"
+                    disabled={uncertain || !enteredCode.trim()}
+                    onClick={() => verifyCode(selectedOrder, enteredCode.trim().toUpperCase())}
+                  >
+                    {posCopy.pickup.verifyCodeCta}
+                  </Button>
+                  {verifiedCode && <Notice tone="info">{posCopy.pickup.codeVerified}</Notice>}
                   <label className="pos-check-row">
                     <input
                       type="checkbox"
+                      disabled={uncertain || !verifiedCode}
                       checked={checkedIdentity}
                       onChange={(event) => setCheckedIdentity(event.currentTarget.checked)}
                     />
@@ -251,6 +315,7 @@ export function PickupSettlementScreen({
                   <label className="pos-check-row">
                     <input
                       type="checkbox"
+                      disabled={uncertain}
                       checked={checkedItems}
                       onChange={(event) => setCheckedItems(event.currentTarget.checked)}
                     />
@@ -282,17 +347,16 @@ export function PickupSettlementScreen({
                     step={1}
                     inputMode="numeric"
                     value={cashText}
+                    disabled={uncertain}
                     placeholder={posCopy.paymentDialog.cashTenderedPlaceholder}
-                    onChange={(event) => {
-                      const value = event.currentTarget.valueAsNumber
-                      setCashText(Number.isFinite(value) ? String(Math.max(0, Math.trunc(value))) : '')
-                    }}
+                    onChange={(event) => setCashText(integerInputText(event.currentTarget))}
                   />
                 </label>
 
                 <div className="pos-quick-cash" role="group" aria-label={posCopy.paymentDialog.quickCashAria}>
                   <button
                     type="button"
+                    disabled={uncertain}
                     className="pos-quick-cash-btn"
                     onClick={() => setCashText(String(selectedOrder.totalAmount))}
                   >
@@ -300,6 +364,7 @@ export function PickupSettlementScreen({
                   </button>
                   <button
                     type="button"
+                    disabled={uncertain}
                     className="pos-quick-cash-btn"
                     onClick={() => setCashText(String(selectedOrder.totalAmount + 10_000))}
                   >
@@ -309,6 +374,7 @@ export function PickupSettlementScreen({
                     <button
                       key={denom}
                       type="button"
+                      disabled={uncertain}
                       className="pos-quick-cash-btn"
                       onClick={() => setCashText(String(denom))}
                     >
@@ -333,6 +399,14 @@ export function PickupSettlementScreen({
                 )}
 
                 {settleError && <Notice tone="error">{settleError}</Notice>}
+                {uncertain && (
+                  <Notice tone="warning">
+                    <p>{posCopy.paymentDialog.recoveryWarning}</p>
+                    <Button type="button" onClick={checkSettlementStatus}>
+                      {posCopy.paymentDialog.recoveryCheckStatusCta}
+                    </Button>
+                  </Notice>
+                )}
 
                 <Button type="submit" primary disabled={!canSettle}>
                   {posCopy.pickup.settleCta}
@@ -347,4 +421,3 @@ export function PickupSettlementScreen({
     </div>
   )
 }
-

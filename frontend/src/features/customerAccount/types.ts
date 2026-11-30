@@ -6,18 +6,21 @@ export type CustomerOrderItemView = Readonly<{ name: string; quantity: number; u
 export type CustomerOrderView = Readonly<{
   id: string; status: string; paymentStatus: string; total: number; createdAt: string; channel?: string
   pickupCode?: string; locker?: string; receiptId?: string; cashTendered?: number; change?: number
-  items: readonly CustomerOrderItemView[]
+   items: readonly CustomerOrderItemView[]
+   canCancel?: boolean
+   cancelBlockedReason?: string
   timeline?: readonly Readonly<{ id: string; title: string; detail?: string; time?: string }>[]
 }>
 export type MembershipView = Readonly<{ status: string; memberId?: string; applicationId?: string; bookNumber?: string; submittedAt?: string; publicReason?: string }>
 export type PublicSupportView = Readonly<{ id: string; title: string; status: string; updatedAt?: string; messages: readonly Readonly<{ id: string; author: string; body: string; sentAt?: string }>[] }>
 export type CustomerAccountScreensProps = Readonly<{
   section: CustomerAccountSection
+  basePath?: string
   profile: CustomerProfileView
   orders?: readonly CustomerOrderView[]
   membership?: MembershipView
   supportThreads?: readonly PublicSupportView[]
-  onSaveProfile?: (values: Pick<CustomerProfileView, 'name' | 'email' | 'phone' | 'address'>) => void
+  onSaveProfile?: (values: Pick<CustomerProfileView, 'name' | 'phone' | 'address'>) => void
   onCancelOrder?: (orderId: string) => void
   onSignOut?: () => void
 }>

@@ -244,3 +244,36 @@ Untuk review lokal, jalankan `npm run dev`. Halaman masuk staf tersedia di `/sta
   - `src/features/InventoryScreens.test.tsx`: `8`
 - **Browser E2E (`npm run test:e2e` · Playwright):** `6` berkas uji, **`29/29` skenario LULUS** dalam `11,7 dtk` (`platform.spec.ts`: `4`, `admin.spec.ts`: `7`, `crm.spec.ts`: `8`, `pos.spec.ts`: `4`, `orders.spec.ts`: `4`, `inventory.spec.ts`: `2`).
 - **Visual QA Desktop, Tablet & Mobile:** Terverifikasi pada `http://127.0.0.1:4173` di desktop (`1440×900`), tablet (`820×900`), dan mobile (`390×844`) untuk `andi@harapan.test` (`/pos`, `/pos/pickup`) dan `budi@harapan.test` (`/orders`, `/inventory`) (`12/12` pemeriksaan FE-06: `0` console error, `0` horizontal overflow; screenshot diperiksa terhadap Figma RC 1.1).
+# Active D1–D12 verification matrix — 29 November 2026
+
+**Implementation in progress; final verification not yet run.** Previous results below describe earlier builds, not this batch. [Approved decisions](../00-product/customer-auth-checkout-approved.md) authorize mock frontend only.
+
+Deterministic customer accounts use `Ritel-Demo-2026`: `siti.aminah@wargamandiri.id`, `rina.kusuma@wargamandiri.id`, `ahmad.fauzi@wargamandiri.id`, `sri.wahyuni@wargamandiri.id` are verified; `budi.unverified@wargamandiri.id` is unverified. New registrations remain unverified; no email is sent. These are mock credentials, not production accounts. Customer sessions never authorize staff routes.
+
+| Scope | Required evidence |
+|---|---|
+| Guest/auth | Empty initial guest cart, catalog/chat same draft, local reload persistence, seven-day expiry, store separation, IDs/qty-only storage; login/register/logout/recovery/expiry; no real delivery |
+| Merge | Explicit review; sum/guest/account duplicate choice, no silent discard/clamp, invalid/unavailable/overstock recovery leaves drafts intact |
+| Quote/create | Verified principal before quote, five-minute boundary, live price/stock/publication validation, all-or-none reservation, unpaid/non-revenue and immutable lines |
+| Ownership | Cross-customer missing/foreign equivalence, customer-to-staff denial, store/tenant separation, profile whitelist and historical owner access after closure |
+| Retry/cancel | Same key/request original result, mismatch conflict, distinct operation scopes, uncertainty status-before-retry; NEW cancellation releases exactly once, prepare/cancel conflict |
+| Pickup | Eight-digit new codes, active-store uniqueness, five failed attempts/15-minute boundary, valid code alone insufficient, authorization/store/shift checks, cancellation/settlement invalidation |
+| Complete chain | Guest storefront → chat → shared cart → login → merge → quote → confirm → reserve → Operations PREPARING/READY → code verify → existing cashier cash settlement → receipt → ledger → cash/report → owner history |
+| UX | Desktop/tablet/mobile, keyboard/focus restoration, live reduced motion, rapid cart edits, loading/empty/error/conflict/recovery; no business action gated on animation |
+| Final tools | Typecheck, lint, full unit/integration, frozen mock-preview build, default-mode rejection, Astryx Doctor, full four-worker Playwright, coverage and measured performance |
+
+No-show/auto-expiry/reminders/post-prepare cancellation and proposed deadline enforcement remain policy-disabled. Mock tests do not establish database concurrency, production email/security, durable retention, or historical RC 1.1 visual parity. Current live Figma checkout frame `29:79073` is a layout reference, not a versioned approval.
+
+# Ilustrasi empty state — 30 November 2026
+
+- Mock preview lulus typecheck, lint, build, 234/234 tes Vitest, 67/67 Playwright Chromium dengan dua worker, dan Astryx Doctor (17 lulus, 0 peringatan, 0 gagal, 12 informasi). Build masih melaporkan peringatan ukuran chunk di atas 500 kB.
+- Pemeriksaan Chromium pada 1440×900, 768×1024, dan 390×844 memuat keempat ilustrasi, memeriksa keterbacaan teks, serta menjalankan reset filter dan tombol kembali ke katalog. Keranjang POS juga diperiksa di panel desktop dan drawer mobile. Area yang diuji muat tanpa overflow horizontal.
+- Tampilan diperiksa dengan referensi Figma live `29:77759`, `29:78265`, `29:76947`, dan `29:74184`. Ilustrasi produk merupakan penyesuaian yang diminta, dan perbandingan langsung dengan versi arsip RC 1.1 (`2426561221763865012`) belum terverifikasi.
+
+## Beranda Harapan Pusat — 30 November 2026
+
+Cakupan review lokal adalah halaman publik `/s/harapan-pusat` dan aksi dari beranda ke katalog, chat, dan keranjang. Pratinjau memakai data mock. Produk terpilih berasal dari stok publik berketersediaan normal. Ilustrasi editorial buatan untuk hero tersedia sebagai WebP 640w dan 1200w. Riwayat pesanan dan checkout tetap memakai jalur yang sudah ada.
+
+Chromium memuat gambar tanpa galat halaman atau overflow horizontal pada 1440×900, 1024×768, 820×1180, 768×1024, 390×844, dan 320×640. Tombol utama berukuran minimal 44 px. Skip link memindahkan fokus ke konten utama, perubahan preferensi reduced motion langsung menonaktifkan animasi hero, dan penambahan produk di ponsel memperbarui jumlah barang dalam keranjang. Playwright menguji ulang akses ke katalog, chat, keranjang, dan alur checkout mock dari toko.
+
+Root Vercel merespons HTTP 200, sedangkan akses langsung ke `/s/harapan-pusat` mengembalikan HTTP 404. Build lokal merespons HTTP 200 pada rute yang sama. Rewrite disimpan di `frontend/vercel.json` untuk deployment berakar di `frontend/`. Hasil runtime pada Vercel dan perbandingan visual langsung terhadap versi arsip Figma RC 1.1 (`2426561221763865012`) belum terverifikasi.

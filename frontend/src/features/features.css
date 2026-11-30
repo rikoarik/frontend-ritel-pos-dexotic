@@ -114,34 +114,15 @@
 .feature-breadcrumb a { color: var(--rp-accent-hover); }
 .feature-identity { display: flex; align-items: center; gap: 12px; }
 .feature-avatar { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; flex: none; background: var(--rp-accent-soft); color: var(--rp-accent-hover); font-weight: 650; }
-.staff-account-page { max-width: 1040px; margin-inline: auto; }
-.staff-account-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr); gap: 16px; }
-.staff-account-identity, .staff-account-access { align-content: start; gap: 18px; }
-.staff-account-hero { display: flex; align-items: center; gap: 14px; padding: 4px 0 16px; border-bottom: 1px solid var(--rp-border); }
-.staff-account-avatar { width: 56px; height: 56px; font-size: 16px; box-shadow: 0 0 0 5px var(--rp-accent-tint); }
-.staff-account-hero strong, .staff-account-hero span:not(.feature-avatar) { display: block; }
-.staff-account-hero strong { font-size: 18px; }
-.staff-account-hero div > span { color: var(--rp-muted); margin-top: 3px; }
-.staff-account-grid h2 { margin: 0; font-size: 15px; }
-.staff-account-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.staff-account-facts > div { min-width: 0; padding: 12px; border-radius: var(--rp-radius); background: var(--rp-surface-muted); }
-.staff-account-facts > div:last-child { grid-column: 1 / -1; }
-.staff-account-facts dt { color: var(--rp-muted); font-size: 12px; }
-.staff-account-facts dd { margin: 5px 0 0; font-weight: 600; overflow-wrap: anywhere; }
-.staff-account-store { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: var(--rp-radius); background: var(--rp-accent-tint); color: var(--rp-accent-hover); }
-.staff-account-access p { color: var(--rp-muted); font-size: 13px; line-height: 1.55; margin: 0; }
 .feature-dialog { width: min(520px, calc(100vw - 32px)); max-height: 85dvh; border: 1px solid var(--rp-border); border-radius: 12px; padding: 20px; }
 .feature-dialog::backdrop { background: var(--rp-backdrop-dialog); }
 .feature-dialog .feature-heading { margin-bottom: 14px; }
 @media (max-width: 920px) {
   .feature-page { padding: 0; }
   .feature-split { grid-template-columns: minmax(0, 1fr); }
-  .staff-account-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
   .feature-page { padding: 0; gap: 12px; }
-  .staff-account-facts { grid-template-columns: minmax(0, 1fr); }
-  .staff-account-facts > div:last-child { grid-column: auto; }
   .feature-heading { flex-direction: column; }
   .feature-panel-head { flex-wrap: wrap; gap: 8px 12px; }
   .feature-toolbar .feature-text-link { min-height: 44px; padding-inline: 10px; }

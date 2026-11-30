@@ -143,6 +143,7 @@ describe('FE-06 cross-module retail operations invariants', () => {
 
     const sale = api.settlePickupOrder(cashier, central, {
       orderId: 'ORD-2026-0211',
+      pickupCode: 'AMB-4821',
       idempotencyKey: 'pickup-key-211',
       cashTendered: 110000,
     })
@@ -152,6 +153,7 @@ describe('FE-06 cross-module retail operations invariants', () => {
     // Retry with same idempotencyKey returns existing receipt without duplicate deduction
     const retry = api.settlePickupOrder(cashier, central, {
       orderId: 'ORD-2026-0211',
+      pickupCode: 'AMB-4821',
       idempotencyKey: 'pickup-key-211',
       cashTendered: 110000,
     })
@@ -161,6 +163,7 @@ describe('FE-06 cross-module retail operations invariants', () => {
     expect(() =>
       api.settlePickupOrder(cashier, central, {
         orderId: 'ORD-2026-0211',
+        pickupCode: 'AMB-4821',
         idempotencyKey: 'pickup-key-211-second',
         cashTendered: 110000,
       }),

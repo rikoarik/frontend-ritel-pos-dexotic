@@ -2,6 +2,12 @@
 
 Draft template. Initial endpoint candidates and data model are in [TRD](../03-backend/TRD.md); do not treat as finalized OpenAPI. FE fills during mock implementation, BE reviews before coding. UI visual changes reviewed with design. No mock-derived financial rules override TRD.
 
+## Current D1–D12 reconciliation — 29 November 2026
+
+Customer mock contracts are being implemented under [approved mock-only decisions](../00-product/customer-auth-checkout-approved.md). Earlier unavailable-only customer notes are historical. `frontend/src/application/contracts/customer.ts` defines customer sessions/profile, store carts/merge, quotes/conflict lines, create/status/cancel and owner order DTOs. `api.ts` adds scoped pickup verification and required pickup credential for settlement. Candidate wire mapping and pending security settings are in [TRD §13](../03-backend/TRD.md).
+
+New errors: `EMAIL_UNVERIFIED`, `QUOTE_CONFLICT`, `QUOTE_EXPIRED`, `CART_CONFLICT`, `IDEMPOTENCY_CONFLICT`, `PICKUP_CODE_INVALID`, `RATE_LIMITED`; existing `UNAUTHENTICATED`, safe `NOT_FOUND`, `FORBIDDEN`, validation/conflict and `NETWORK_UNCERTAIN` remain. Quote and create responses never authorize staff. Customer order history is an allowlist, not serialization of staff `OnlineOrder`. Separate create/cancel/settlement scopes and canonical request hashes are required. Proposed 90-day key retention does not replace durable unique settlement/order identities. No deployed endpoint, production transaction/security sign-off or G2 approval is claimed.
+
 | Operation/route | UI IDs & role | Request DTO | Response DTO | Errors & recovery | Idempotency/version | Test ID | Status |
 |---|---|---|---|---|---|---|---|
 | GET /me | Shell auth | — | Identity + scoped grants | 401 re-login; 403 safe | Read | T01–03/T28 | Candidate |

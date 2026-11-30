@@ -1,12 +1,22 @@
-import { useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { AuthShell, Button, Panel } from '../design'
+import { ArrowLeft, ArrowRight, MapPin, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
+import { AuthShell, Button } from '../design'
+import { EmptyStateArtwork } from '../design/EmptyStateArtwork'
 import { customerStoreCopy as copy } from '../copy/customerStore'
-import { StoreCatalogScreen, StoreLookupScreen, PublicLandingScreen, ClosedStoreScreen, UnknownStoreScreen, ProductDetailScreen, cartLineForProduct, CustomerHeader } from '../features/storefront/StorefrontScreens'
+import { StoreCatalogScreen, StoreLookupScreen, PublicLandingScreen, ClosedStoreScreen, UnknownStoreScreen, ProductDetailScreen, CustomerHeader } from '../features/storefront/StorefrontScreens'
 import type { PublicCartLineView, PublicProductView, PublicStoreView, StorefrontActions } from '../features/storefront/types'
 import { ShoppingChat } from '../features/customerChat/ShoppingChat'
 import type { ChatDraftLine, ChatMessage, ChatProduct } from '../features/customerChat/types'
 import { rupiah } from '../features/ui'
+import type { CustomerApi, CustomerSession } from '../application/contracts/customer'
+import { useCustomerCart } from '../features/storefront/useCustomerCart'
+import { loginPath } from '../features/customerAuth/navigation'
+import { clearStoredCustomerSession, readStoredCustomerSession, writeStoredCustomerSession } from '../features/customerAuth/sessionStore'
+import { CustomerAuthRoute } from '../features/customerAuth/CustomerAuthRoute'
+import { CustomerAccountRoute } from '../features/customerAccount/CustomerAccountRoute'
+import { CheckoutScreen } from '../features/storefront/CheckoutScreen'
+import { CartMergeScreen } from '../features/storefront/CartMergeScreen'
 
 type CustomerPreview = {
   stores: () => readonly PublicStoreView[]
@@ -24,59 +34,57 @@ function requestedQuantity(text: string, product: ChatProduct) {
   return 1
 }
 
-export function CustomerWorkspace({ preview }: { preview: CustomerPreview }) {
-  const [cart, setCart] = useState<PublicCartLineView[]>(() => {
-    const products = preview.products('harapan-pusat')
-    const rice = products.find((product) => product.id === 'brs-pnd-5kg')
-    const cookingOil = products.find((product) => product.id === 'myk-grg-1l')
-    return [rice && cartLineForProduct(rice, 1), cookingOil && cartLineForProduct(cookingOil, 2)].filter((line): line is PublicCartLineView => Boolean(line))
-  })
+export function CustomerWorkspace({ api, preview }: { api: CustomerApi; preview: CustomerPreview }) {
+  const [session, setSession] = useState<CustomerSession | null>(readStoredCustomerSession)
   const navigate = useNavigate()
+  const location = useLocation()
+  const onSessionExpired = useCallback(() => {
+    clearStoredCustomerSession()
+    setSession(null)
+  }, [])
+  function onSignIn(next: CustomerSession) {
+    writeStoredCustomerSession(next)
+    setSession(next)
+  }
+  function onSignOut() {
+    if (session) api.customerSignOut(session)
+    onSessionExpired()
+    navigate('/customer/login')
+  }
   return <Routes>
     <Route path="/" element={<Navigate replace to="/s/harapan-pusat" />} />
     <Route path="/stores" element={<StoreLookupScreen stores={preview.stores()} onOpenStore={(slug) => navigate(`/s/${slug}`)} />} />
-    <Route path="/s/:slug/*" element={<StoreRoutes preview={preview} cart={cart} setCart={setCart} />} />
-    <Route path="/customer/*" element={<CustomerAuthRoute />} />
+    <Route path="/s/:slug/*" element={<StoreRoutes key={location.pathname.split('/')[2]} api={api} preview={preview} session={session} onSessionExpired={onSessionExpired} />} />
+    <Route path="/customer/*" element={/^\/customer\/(?:account|orders)(?:\/|$)/.test(location.pathname)
+      ? session ? <main className="storefront-simple-page" id="main-content"><CustomerAccountRoute api={api} session={session} onSignOut={onSignOut} onSessionExpired={onSessionExpired} /></main> : <Navigate replace to={loginPath(location.pathname)} />
+      : <CustomerAuthRoute api={api} session={session} onSignIn={onSignIn} onSignOut={onSignOut} storeSlug={preview.stores()[0]?.slug} storeName={preview.stores()[0]?.name} />} />
     <Route path="*" element={<CustomerUnavailable />} />
   </Routes>
 }
 
-function StoreRoutes({ preview, cart, setCart }: { preview: CustomerPreview; cart: PublicCartLineView[]; setCart: Dispatch<SetStateAction<PublicCartLineView[]>> }) {
+function StoreRoutes({ api, preview, session, onSessionExpired }: { api: CustomerApi; preview: CustomerPreview; session: CustomerSession | null; onSessionExpired: () => void }) {
   const { slug = '' } = useParams()
   const store = preview.store(slug)
-  const products = preview.products(slug)
+  const products = useMemo(() => preview.products(slug), [preview, slug])
+  const cartState = useCustomerCart({ api, session, storeId: store?.id ?? slug, products, onSessionExpired })
+  const cart = cartState.lines
   const navigate = useNavigate()
   const location = useLocation()
   const activeProductId = location.pathname.match(/\/products\/([^/]+)/)?.[1]
   const activeProduct = products.find((product) => product.id === activeProductId)
   const [messages, setMessages] = useState<ChatMessage[]>([])
-  const productById = (id: string) => products.find((product) => product.id === id)
-  const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const actions: StorefrontActions = {
+    accountLabel: session ? copy.navAccount : undefined,
     onOpenStorePicker: () => navigate('/stores'),
     onOpenCatalog: () => navigate(`/s/${slug}/catalog`),
     onOpenChat: () => navigate(`/s/${slug}/chat`),
-    onOpenOrders: () => navigate('/customer/login?next=orders'),
-    onOpenAccount: () => navigate('/customer/login'),
+    onOpenOrders: () => navigate(session ? '/customer/orders' : loginPath('/customer/orders')),
+    onOpenAccount: () => navigate(session ? '/customer/account' : loginPath('/customer/account')),
     onOpenCart: () => navigate(`/s/${slug}/cart`),
     onOpenProduct: (id) => navigate(`/s/${slug}/products/${encodeURIComponent(id)}`),
-    onAddToCart: (id, quantity = 1) => {
-      const product = productById(id)
-      if (!product || product.availability === 'out') return
-      const stockLimit = Number(product.availabilityLabel.match(/\d+/)?.[0] ?? 0)
-      setCart((current) => {
-        const existing = current.find((line) => line.productId === id)
-        const nextQuantity = Math.min(stockLimit, (existing?.quantity ?? 0) + quantity)
-        return existing ? current.map((line) => line.productId === id ? { ...line, quantity: nextQuantity } : line) : [...current, cartLineForProduct(product, nextQuantity)]
-      })
-    },
-    onChangeCartQuantity: (id, quantity) => setCart((current) => {
-      if (quantity <= 0) return current.filter((line) => line.productId !== id)
-      const product = productById(id)
-      const limit = Number(product?.availabilityLabel.match(/\d+/)?.[0] ?? 0)
-      return current.map((line) => line.productId === id ? { ...line, quantity: Math.min(limit, quantity) } : line)
-    }),
-    onCheckout: () => navigate(`/s/${slug}/checkout`),
+    onAddToCart: (id, quantity = 1) => { cartState.add(id, quantity) },
+    onChangeCartQuantity: (id, quantity) => { cartState.setQuantity(id, quantity) },
+    onCheckout: () => navigate(!session ? loginPath(`/s/${slug}/checkout`) : `/s/${slug}/${cartState.guestLines.length ? 'merge' : 'checkout'}`),
   }
   const chatProducts: ChatProduct[] = products.map((product) => ({
     id: product.id, name: product.name, unit: product.unit, price: product.price,
@@ -97,40 +105,89 @@ function StoreRoutes({ preview, cart, setCart }: { preview: CustomerPreview; car
       : { id: `assistant-${Date.now()}`, role: 'assistant', text: copy.chatNoMatch }
     setMessages((current) => [...current, customerMessage, assistantMessage])
   }
+  if (slug === 'harapan-barat') return <Navigate replace to={location.pathname.replace('/s/harapan-barat', '/s/sembako-barat') + location.search} />
   if (!store) return <UnknownStoreScreen onFindStore={() => navigate('/stores')} />
+  if (/\/(?:orders|account)(?:\/|$)/.test(location.pathname)) {
+    const destination = location.pathname.replace(`/s/${slug}`, '/customer')
+    return <Navigate replace to={session ? destination : loginPath(destination)} />
+  }
   if (store.publication !== 'public') return <ClosedStoreScreen store={store} onOpenOrders={actions.onOpenOrders} />
 
-  return <Routes>
+  return <>{cartState.notice && <p className="storefront-inline-error" role="alert">{cartState.notice}</p>}<Routes>
     <Route path="" element={<PublicLandingScreen store={store} products={products} cart={cart} actions={actions} />} />
     <Route path="catalog" element={<StoreCatalogScreen store={store} products={products} cart={cart} actions={actions} />} />
     <Route path="products/:productId" element={activeProduct ? <ProductDetailScreen product={activeProduct} storeName={store.name} onBack={actions.onOpenCatalog} onAdd={actions.onAddToCart} /> : <UnknownStoreScreen onFindStore={actions.onOpenCatalog} />} />
     <Route path="chat" element={<ShoppingChat store={{ name: store.name, hours: store.hoursLabel ?? '', address: store.address ?? '', isOpen: true }} messages={messages} cartLines={cartLines} onSend={sendChat} onPrompt={sendChat} onSelectProduct={(id) => setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, selectedProductId: id, draftLines: [{ product: chatProducts.find((item) => item.id === id)!, quantity: requestedQuantity(current.at(-2)?.text.toLocaleLowerCase('id') ?? '', chatProducts.find((item) => item.id === id)!) }] } : message))} onAddDraft={(lines: readonly ChatDraftLine[]) => { lines.forEach((line) => actions.onAddToCart(line.product.id, line.quantity)); setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, draftLines: undefined } : message)) }} onChangeQty={actions.onChangeCartQuantity} onRemoveLine={(id) => actions.onChangeCartQuantity(id, 0)} onContinueCheckout={actions.onCheckout} onOpenCatalog={actions.onOpenCatalog} onRetry={() => undefined} onNewConversation={() => setMessages([])} onOpenOrders={actions.onOpenOrders} onOpenAccount={actions.onOpenAccount} onSignIn={actions.onOpenAccount} />} />
     <Route path="cart" element={<CartScreen store={store} cart={cart} actions={actions} />} />
-    <Route path="checkout" element={<CheckoutScreen store={store} cart={cart} actions={actions} total={cartTotal} />} />
-    <Route path="orders/*" element={<CustomerAuthRequired />} />
-    <Route path="account/*" element={<CustomerAuthRequired />} />
+    <Route path="checkout" element={!session ? <Navigate replace to={loginPath(`/s/${slug}/checkout`)} />
+      : cartState.guestLines.length ? <Navigate replace to={`/s/${slug}/merge`} />
+        : <CheckoutScreen api={api} session={session} store={store} cart={cart} onBack={actions.onOpenCart} onReload={cartState.reload} onSessionExpired={onSessionExpired} onCreated={(order) => { cartState.reload(); navigate(`/customer/orders/${encodeURIComponent(order.id)}`) }} />} />
+    <Route path="merge" element={!session ? <Navigate replace to={loginPath(`/s/${slug}/checkout`)} />
+      : cartState.accountCart ? <CartMergeScreen store={store} products={products} guestLines={cartState.guestLines} accountCart={cartState.accountCart} notice={cartState.notice} onMerge={cartState.mergeGuest} onBack={actions.onOpenCart} onContinue={() => navigate(`/s/${slug}/checkout`)} /> : <p role="status">{copy.cartLoading}</p>} />
     <Route path="*" element={<UnknownStoreScreen onFindStore={actions.onOpenCatalog} />} />
-  </Routes>
+  </Routes></>
 }
 
 function CartScreen({ store, cart, actions }: { store: PublicStoreView; cart: readonly PublicCartLineView[]; actions: StorefrontActions }) {
-  return <><CustomerHeader store={store} active="catalog" cartCount={cart.reduce((sum, line) => sum + line.quantity, 0)} actions={actions} /><main className="storefront-simple-page"><h1>{copy.cartScreenTitle}</h1>{cart.length ? <Panel title={copy.cartItems}><ul>{cart.map((line) => <li key={line.productId}>{line.name} · {line.quantity} {line.unit} · {rupiah(line.price * line.quantity)} <Button variant="secondary" onClick={() => actions.onChangeCartQuantity(line.productId, line.quantity - 1)}>{copy.decrease}</Button><Button variant="secondary" onClick={() => actions.onChangeCartQuantity(line.productId, line.quantity + 1)}>{copy.increase}</Button></li>)}</ul><p>{copy.totalEstimate} <strong>{rupiah(cart.reduce((sum, line) => sum + line.price * line.quantity, 0))}</strong></p><Button variant="primary" onClick={actions.onCheckout}>{copy.continueCheckout}</Button></Panel> : <p>{copy.emptyCart}</p>}<Button variant="secondary" onClick={actions.onOpenCatalog}>{copy.continueShopping}</Button></main></>
-}
+  const itemCount = cart.reduce((sum, line) => sum + line.quantity, 0)
+  const total = cart.reduce((sum, line) => sum + line.price * line.quantity, 0)
+  return <>
+    <CustomerHeader store={store} active="catalog" cartCount={itemCount} actions={actions} />
+    <main className="storefront-simple-page storefront-shopping-page">
+      <button className="storefront-back-link storefront-shopping-back" type="button" onClick={actions.onOpenCatalog}>
+        <ArrowLeft size={16} aria-hidden="true" />{copy.continueShopping}
+      </button>
+      <header className="storefront-shopping-heading">
+        <div>
+          <h1>{copy.cartScreenTitle}</h1>
+          <p>{copy.cartLineCount(cart.length)}</p>
+        </div>
+        {cart.length > 0 && <span className="storefront-shopping-count">{copy.unitCount(itemCount)}</span>}
+      </header>
 
-function CheckoutScreen({ store, cart, actions, total }: { store: PublicStoreView; cart: readonly PublicCartLineView[]; actions: StorefrontActions; total: number }) {
-  return <><CustomerHeader store={store} active="catalog" cartCount={cart.reduce((sum, line) => sum + line.quantity, 0)} actions={actions} /><main className="storefront-simple-page"><h1>{copy.checkoutTitle}</h1>{cart.length ? <Panel title={copy.summary}><ul>{cart.map((line) => <li key={line.productId}>{line.name} · {line.quantity} {line.unit} · {rupiah(line.price * line.quantity)}</li>)}</ul><p>{copy.checkoutMethod}</p><strong>{copy.totalEstimate} {rupiah(total)}</strong><p role="status">{copy.checkoutLocked}</p><Button variant="primary" disabled>{copy.orderUnsupported}</Button></Panel> : <p>{copy.emptyCart}</p>}<Button variant="secondary" onClick={actions.onOpenCart}>{copy.backToCart}</Button></main></>
-}
+      {cart.length ? <div className="storefront-purchase-layout">
+        <section className="storefront-purchase-lines" aria-label={copy.cartItems}>
+          <ul>
+            {cart.map((line) => <li className="storefront-purchase-line" key={line.productId}>
+              <div className="storefront-purchase-thumb" aria-hidden="true"><ShoppingBag size={22} strokeWidth={1.5} /></div>
+              <div className="storefront-purchase-detail">
+                <h2>{line.name}</h2>
+                <p>{copy.cartPricePerUnit(line.unit)} · {rupiah(line.price)}</p>
+                <div className="storefront-cart-stepper" role="group" aria-label={`${copy.quantity}: ${line.name}`}>
+                  <button type="button" aria-label={`${copy.decrease} ${line.name}`} onClick={() => actions.onChangeCartQuantity(line.productId, line.quantity - 1)}>
+                    <Minus size={15} aria-hidden="true" />
+                  </button>
+                  <span aria-live="polite">{line.quantity}</span>
+                  <button type="button" aria-label={`${copy.increase} ${line.name}`} onClick={() => actions.onChangeCartQuantity(line.productId, line.quantity + 1)}>
+                    <Plus size={15} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+              <div className="storefront-purchase-line-total">
+                <strong>{rupiah(line.price * line.quantity)}</strong>
+                <button type="button" aria-label={copy.removeCartItem(line.name)} onClick={() => actions.onChangeCartQuantity(line.productId, 0)}>
+                  <Trash2 size={16} aria-hidden="true" /><span>{copy.removeItem}</span>
+                </button>
+              </div>
+            </li>)}
+          </ul>
+          <p className="storefront-cart-note">{copy.cartAvailabilityNote}</p>
+        </section>
 
-function CustomerAuthRoute() {
-  const location = useLocation()
-  const path = location.pathname
-  const title = path.includes('register') ? copy.registerTitle : path.includes('password') || path.includes('recovery') ? copy.recoveryTitle : copy.loginTitle
-  return <AuthShell title={title} description={copy.loginDescription}><p>{copy.loginBoundary}</p><form className="rp-stack" onSubmit={(event) => event.preventDefault()}><label className="rp-field">{copy.email}<input type="email" required autoComplete="email" /></label>{!path.includes('password') && <label className="rp-field">{copy.password}<input type="password" required autoComplete="current-password" /></label>}<Button type="submit" disabled>{copy.previewUnavailable}</Button><p><Link to="/customer/forgot-password">{copy.forgotPassword}</Link> · <Link to="/customer/register">{copy.createAccount}</Link></p></form><p><Link to="/s/harapan-pusat">{copy.backToStore}</Link></p></AuthShell>
-}
-
-function CustomerAuthRequired() {
-  const navigate = useNavigate()
-  return <AuthShell title={copy.unavailableTitle} description={copy.accountRequired}><p>{copy.accountRequired}</p><Button variant="secondary" onClick={() => navigate('/customer/login')}>{copy.signInAction}</Button></AuthShell>
+        <aside className="storefront-purchase-summary" aria-label={copy.summary}>
+          <h2>{copy.summary}</h2>
+          <div className="storefront-pickup-detail">
+            <span><MapPin size={17} aria-hidden="true" /></span>
+            <div><strong>{store.name}</strong><p>{copy.pickupCash}</p></div>
+          </div>
+          <div className="storefront-summary-row"><span>{copy.cartLineCount(cart.length)}</span><span>{copy.unitCount(itemCount)}</span></div>
+          <div className="storefront-summary-total"><span>{copy.totalEstimate}</span><strong>{rupiah(total)}</strong></div>
+          <Button className="storefront-summary-action" variant="primary" onClick={actions.onCheckout}>{copy.continueCheckout}<ArrowRight size={16} aria-hidden="true" /></Button>
+          <button className="storefront-summary-secondary" type="button" onClick={actions.onOpenCatalog}>{copy.continueShopping}</button>
+        </aside>
+      </div> : <div className="storefront-purchase-empty"><EmptyStateArtwork kind="cart" /><h2>{copy.emptyCart}</h2><Button variant="primary" onClick={actions.onOpenCatalog}>{copy.browseCatalog}<ArrowRight size={16} aria-hidden="true" /></Button></div>}
+    </main>
+  </>
 }
 
 function CustomerUnavailable() {

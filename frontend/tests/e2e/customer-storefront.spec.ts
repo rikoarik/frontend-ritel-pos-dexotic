@@ -1,19 +1,29 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const evidenceDir = resolve(process.cwd(), '../02-frontend/fe09-10-parity')
 mkdirSync(evidenceDir, { recursive: true })
 
+async function addBasket(page: Page) {
+  const rice = page.locator('.storefront-product-card').filter({ has: page.getByRole('button', { name: 'Beras Pandan Wangi 5 kg', exact: true }) })
+  const oil = page.locator('.storefront-product-card').filter({ has: page.getByRole('button', { name: 'Minyak Goreng 1 L', exact: true }) })
+  await rice.getByRole('button', { name: '+ Tambah', exact: true }).click()
+  await oil.getByRole('button', { name: '+ Tambah', exact: true }).click()
+  await oil.getByRole('button', { name: '+ Tambah', exact: true }).click()
+}
+
 test('public landing and catalog preserve published fixture values and route correctly', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: 'Belanja kebutuhan harian koperasi, siap diambil di toko' })).toBeVisible()
+  await page.goto('/s/harapan-pusat')
+  await expect(page.getByRole('heading', { name: 'Belanja kebutuhan pokok' })).toBeVisible()
   await page.screenshot({ path: resolve(evidenceDir, 'customer-landing-1440.png'), fullPage: true })
-  await page.getByRole('button', { name: 'Katalog Produk' }).first().click()
+  await page.getByRole('button', { name: 'Lihat katalog' }).first().click()
   await expect(page.getByRole('heading', { name: 'Katalog Toko Harapan Pusat' })).toBeVisible()
   await expect(page.getByText('Tersedia 97 sak')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Stok habis' })).toBeVisible()
+  await expect(page.locator('.storefront-cart')).toContainText('0 produk · 0 unit')
+  await addBasket(page)
   await expect(page.locator('.storefront-cart')).toContainText('2 produk · 3 unit')
   await expect(page.locator('.storefront-cart')).toContainText('Rp 107.000')
   await expect(page.getByText(/HPP|SKU|Fisik|Reserved|Rusak/i)).toHaveCount(0)
@@ -27,9 +37,27 @@ test('public landing and catalog preserve published fixture values and route cor
   await expect(page.locator('.storefront-product-title', { hasText: 'Beras Pandan Wangi 5 kg' })).toBeVisible()
 })
 
-test('catalog cart survives chat navigation and checkout truth remains locked', async ({ page }) => {
+test('landing cart reflects a featured item and opens the existing cart at mobile width', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/s/harapan-pusat')
+  const image = page.getByRole('img', { name: 'Ilustrasi beras, telur, dan minyak goreng' })
+  await expect(image).toBeVisible()
+  await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0)
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'Langsung ke belanja' })).toBeFocused()
+  const card = page.getByRole('article').filter({ has: page.getByRole('button', { name: 'Beras Pandan Wangi 5 kg', exact: true }) })
+  await card.getByRole('button', { name: '+ Tambah', exact: true }).click()
+  await expect(page.getByRole('status').filter({ hasText: '1 unit di keranjang' })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Keranjang (1)', exact: true }).click()
+  await expect(page).toHaveURL(/\/s\/harapan-pusat\/cart$/)
+  await expect(page.getByRole('heading', { name: 'Beras Pandan Wangi 5 kg' })).toBeVisible()
+})
+
+test('guest cart survives chat navigation and authenticates before requesting a quote', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/s/harapan-pusat/catalog')
+  await addBasket(page)
   await expect(page.locator('.storefront-cart')).toContainText('Rp 107.000')
   await page.getByRole('navigation', { name: 'Navigasi belanja' }).getByRole('button', { name: 'Chat Belanja' }).first().click()
   await expect(page.getByRole('heading', { name: /Halo! Mau belanja apa hari ini\?/i })).toBeVisible()
@@ -43,18 +71,19 @@ test('catalog cart survives chat navigation and checkout truth remains locked', 
   await page.getByRole('button', { name: 'Masukkan ke Keranjang' }).click()
   await expect(page.locator('.customer-chat-cart')).toContainText('Rp 116.000')
   await page.getByRole('button', { name: 'Lanjut ke Checkout' }).first().click()
-  await expect(page.getByText(/Stok belum dipesan dan belum ada pesanan yang dibuat/i)).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Konfirmasi dinonaktifkan' })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByRole('heading', { name: 'Masuk ke akun pelanggan' })).toBeVisible()
+  const stored = await page.evaluate(() => JSON.stringify(localStorage))
+  expect(stored).toContain('brs-pnd-5kg')
+  expect(stored).not.toMatch(/72000|password|email|accessToken/)
   await page.screenshot({ path: resolve(evidenceDir, 'customer-checkout-1440.png'), fullPage: true })
 })
 
-test('customer order routes stay private and login does not claim real authentication', async ({ page }) => {
+test('customer order routes require customer login and retain truthful mock boundary', async ({ page }) => {
   await page.goto('/s/harapan-pusat/orders')
-  await expect(page.getByRole('heading', { name: 'Fitur akun belum tersedia' })).toBeVisible()
-  await page.getByRole('button', { name: 'Masuk' }).click()
   await expect(page.getByRole('heading', { name: 'Masuk ke akun pelanggan' })).toBeVisible()
-  await expect(page.getByText(/Tidak ada email yang dikirim/i)).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Belum tersedia di pratinjau' })).toHaveAttribute('aria-disabled', 'true')
+  await expect(page.getByText(/Tidak ada email|tidak mengirim email/i)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Masuk', exact: true })).toBeEnabled()
+  await expect(page.getByText('ORD-2026-0214')).toHaveCount(0)
 })
 
 test('closed store blocks new orders and remains discoverable as unavailable', async ({ page }) => {

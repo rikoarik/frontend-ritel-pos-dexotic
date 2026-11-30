@@ -20,6 +20,7 @@ export function createCustomerPreviewApi(context: MockContext): CustomerPreviewA
       category: product.category,
       unit: product.unit,
       price: product.price,
+      availableQuantity: product.sellable,
       availability: product.sellable <= 0 ? 'out' : product.sellable <= 5 ? 'low' : 'available',
       availabilityLabel: product.sellable <= 0
         ? 'Stok habis'
@@ -32,9 +33,12 @@ export function createCustomerPreviewApi(context: MockContext): CustomerPreviewA
   return {
     customerPreview: {
       stores: () => stores,
-      products: (slug: string) => stores.find((store) => store.slug === slug && store.publication === 'public') ? publicProducts() : [],
+      // Only Toko Harapan Pusat has a published catalog in this mock. A public
+      // storefront without a catalog must not leak another store's products.
+      products: (slug: string) => slug === 'harapan-pusat' && stores.some((store) => store.slug === slug && store.publication === 'public')
+        ? publicProducts()
+        : [],
       store: (slug: string) => stores.find((store) => store.slug === slug),
     },
   }
 }
-

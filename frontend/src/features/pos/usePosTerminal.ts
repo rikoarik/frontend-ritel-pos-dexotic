@@ -203,7 +203,7 @@ export function usePosTerminal({ data, session, scope, api, onRefresh }: PosTerm
 
   function handleCheckPaymentStatus(): boolean {
     if (!paymentKey) return false
-    const sale = api.checkPosTransactionStatus(session, scope, paymentKey)
+    const sale = api.checkPosTransactionStatus(session, scope, paymentKey, 'direct')
     if (!sale) return false
     setCart([])
     setSelectedCustomer(null)

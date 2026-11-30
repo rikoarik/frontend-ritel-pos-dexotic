@@ -194,6 +194,22 @@ Viewport: R (`1440×900`, `1280×800` sidebar ciut, tablet `1024×768` & `768×1
 
 **Gate fase:** Order masuk mereservasi, prepare/ready tidak memposting sale, pickup menyelesaikan sekali. Race antar kasir/gerai dan expired order memiliki state aman; kasir dapat menemukan struk yang sudah tercatat setelah retry (`19:30614`). T09–13/T14–20/T30.
 
+### D1–D12 customer-flow reconciliation — 29 November 2026
+
+[Approved mock decisions](../00-product/customer-auth-checkout-approved.md) activate customer identity/checkout implementation, not design approval. Existing UX-10/11/12 Figma references remain visual references; no new Figma nodes/version or historical RC 1.1 parity is claimed.
+
+| Existing surface | Runtime mapping / consolidated states |
+|---|---|
+| UX-10 cart and chat/catalog shared cart | `/s/:slug/cart`; same store-scoped draft, seven-day guest persistence; no seeded guest purchase or reservation |
+| UX-11 login/register/recovery | `/customer/login`, `/customer/register`, `/customer/forgot-password`, `/customer/reset-password`; separate customer principal, mock no-email boundary and unverified state |
+| UX-10 guest merge | `/s/:slug/merge`; both draft quantities, explicit duplicate resolution and stock conflict; no cross-store merge |
+| UX-10 checkout/quote | `/s/:slug/checkout`; verified session, five-minute quote, conflict/expiry review, confirmation and uncertain status recovery consolidated instead of separate test-case routes |
+| UX-11 account and own orders | `/customer/account/*`, `/customer/orders/*`; safe owner projection, NEW cancel, settled-only receipt, access after closure |
+| UI-OR-02/03/04 and UI-OR-05/06 | Existing staff preparation/READY and POS pickup routes; new scoped code verification reuses existing settlement |
+| UI-IN-08 and UI-RP-01/02/03 | Existing ledger/report routes show actual new mock reservation/settlement effects; no duplicate financial posting or rewritten historical snapshot |
+
+The proposed 24-hour pickup deadline, post-preparation cancellation, no-show, reminders and auto-release remain disabled. Source requirements PR-01–07/09/19, R01/02/05–08/18 and BR-02–06/09 remain mapped to existing screens; this is not fabricated designer/FE/BE sign-off.
+
 ### Fase 6 — Produk dan inventori
 
 Viewport: R (`1440×900`, `1280×800` sidebar ciut, tablet `1024×768` & `768×1024`, mobile `390×844` & `360×800`). Requirement: R03/R11/R12/R18.

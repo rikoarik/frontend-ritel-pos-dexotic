@@ -6,7 +6,7 @@ Versi 0.7 · Alur kandidat untuk produk baru. Rujukan requirement: [TRD.md](../0
 
 Landing → masukkan slug → storefront gerai → katalog atau chat. Keputusan pengguna UX-13B untuk Unit Sembako Barat: `/s/sembako-barat` kanonik dan `/s/harapan-barat` alias lama menuju gerai yang sama; detail redirect teknis belum ditetapkan. Gerai non-publik: blokir pemesanan baru, tampilkan akses pesanan/struk lama hanya milik pengguna. Slug invalid: not found, kembali ke landing. Tamu dapat membuat draf cart, bukan akun staf. Ini rancangan alur, bukan bukti route sudah diimplementasi.
 
-Login/daftar pelanggan → autentikasi → pilih cart merge bila ada dua draf pada gerai yang sama → kembali ke langkah sebelumnya. Undangan staf: token + identitas + kredensial → validasi token/scope → grant resmi → workspace. Token tidak valid/kedaluwarsa/terpakai: tidak memberi grant. Reset password: respons netral → token valid → password baru → login ulang. Aturan auth checkout masih perlu persetujuan (usulan login wajib saat konfirmasi).
+Login/daftar pelanggan → autentikasi → pilih cart merge eksplisit pada gerai yang sama → kembali ke langkah sebelumnya. D1 mewajibkan customer login dan email terverifikasi **sebelum quote**; akun staf bukan identitas customer. Undangan staf: token + identitas + kredensial → validasi token/scope → grant resmi → workspace. Token tidak valid/kedaluwarsa/terpakai: tidak memberi grant. Reset password: respons netral → token valid → password baru → login ulang; mock tidak mengirim email.
 
 ## F02 — AI dan katalog (R03–R05)
 
@@ -89,9 +89,9 @@ Login platform → daftar organisasi → buat organisasi → buat gerai → unda
 ## Batas perubahan UX (v0.7)
 Alur ini menetapkan fungsi, status dan aturan bisnis, bukan urutan klik atau layout final. Designer boleh mengonsolidasikan route, mengubah navigasi, mengurangi langkah dan memilih modal/drawer/page berdasarkan kebutuhan. Perubahan yang menyentuh BR, scope atau izin memerlukan persetujuan PRD/TRD. Rute dan state teknis bukan teks layar. Handoff UX wajib memperbarui mapping route final.
 
-## Customer identity & checkout decision addendum — usulan untuk review
+## Customer identity & checkout decision addendum — historical proposal
 
-**Status: belum disetujui; tidak mengubah PRD/TRD atau mengaktifkan checkout.** Rincian keputusan ada di [customer-auth-checkout-decision.md](customer-auth-checkout-decision.md). Bagian ini merekam alur yang perlu ditinjau pemilik produk:
+**Historical:** The following proposal is superseded within the mock scope by [approved D1–D12](customer-auth-checkout-approved.md). It is retained for traceability, not as a current implementation block.
 
 1. Tamu dapat membuka katalog, memakai chat belanja, dan mengelola satu draft cart per gerai. Cart dan quote tidak memesan atau mengurangi stok. Lama penyimpanan cart tamu dan lokasi penyimpanannya belum diputuskan.
 2. Jika aturan login wajib checkout disetujui (PD-03), konfirmasi checkout meminta autentikasi customer khusus. Staf login dan grant staf tidak dapat digunakan sebagai identitas customer.
@@ -103,3 +103,9 @@ Alur ini menetapkan fungsi, status dan aturan bisnis, bukan urutan klik atau lay
 8. Riwayat, status dan struk hanya dapat dibaca pemilik order. Kode pickup tidak menjadi izin transaksi kasir dengan sendirinya.
 
 Aturan ini selaras dengan PRD PR-05/06/07/09/19 serta TRD R05/R06/R07/R08/R18 dan BR-02/03/04/05/06/09, tetapi login wajib, quote TTL, guest-cart retention/merge, pickup-code lifecycle dan cancel/expiry policy tetap belum final. Sampai keputusan tersebut disetujui, pertahankan login/checkout/history sebagai unavailable dan jangan simulasi keberhasilan order.
+
+### Current authorized mock journey — D1–D12
+
+Guest storefront → catalog/chat shared local store cart (seven days; IDs/qty only) → customer login → explicit same-store duplicate merge → verified email check → five-minute quote → affected-line review on conflict/expiry → explicit order confirmation → all-or-none reservation → NEW unpaid owner detail → Operations PREPARING → READY and pickup credential → authorized cashier code verification/cash settlement → paid receipt → physical/reserved ledger consumption → cash/revenue reports → owner history.
+
+Quote/draft never reserve. Failed confirmation never partly reserves. NEW cancellation releases once; after preparation, no-show and automatic expiry actions remain unavailable. Code knowledge never authorizes settlement. Uncertain create/settlement retains its original key and checks status before retry; changed request with reused key conflicts. Session expiry restores drafts without automatic submission. Closed storefront blocks creation but not own historical orders/settled receipts. Production security values and the proposed 24-hour READY deadline remain review items. Stage 02 stops at G2, not backend execution.

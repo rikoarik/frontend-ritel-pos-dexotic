@@ -1,5 +1,6 @@
 import { Minus, Plus, UserRound } from 'lucide-react'
 import { posCopy } from '../../copy/pos'
+import { EmptyStateArtwork } from '../../design/EmptyStateArtwork'
 import { Badge, Button, Notice, rupiah } from '../ui'
 
 import { type usePosTerminal } from './usePosTerminal'
@@ -105,7 +106,10 @@ export function PosCart({ cartUnits, selectedCustomer, setDrawer, hasConflicts, 
           ))}
         </div>
       ) : (
-        <p className="feature-empty">{posCopy.cart.emptyCart}</p>
+        <div className="pos-cart-empty">
+          <EmptyStateArtwork kind="cart" compact />
+          <p className="feature-empty">{posCopy.cart.emptyCart}</p>
+        </div>
       )}
 
       <div className="pos-cart-footer">

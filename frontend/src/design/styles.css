@@ -79,6 +79,20 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 .rp-toolbar { gap: 12px; }
 .rp-stack { display: grid; gap: 16px; min-inline-size: 0; }
 
+.rp-empty-art {
+  display: block;
+  inline-size: min(112px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  background-image: url('./assets/empty-states.webp');
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+.rp-empty-art--compact { inline-size: min(80px, 100%); }
+.rp-empty-art[data-kind='search'] { background-position: right top; }
+.rp-empty-art[data-kind='orders'] { background-position: left bottom; }
+.rp-empty-art[data-kind='support'] { background-position: right bottom; }
+
 .rp-button {
   --button-height: 36px;
   display: inline-flex;

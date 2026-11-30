@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { customerChatCopy as copy } from '../../copy/customerChat'
 import type { ChatDraftLine, ChatMessage, ChatProduct, ShoppingChatProps, SharedCartLine } from './types'
 import { useModalFocus } from '../../design/useModalFocus'
+import { EmptyStateArtwork } from '../../design/EmptyStateArtwork'
 import './customer-chat.css'
 
 const money = (amount: number) => `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`
@@ -61,7 +62,7 @@ function Cart({ cartLines: lines, store, onChangeQty, onRemoveLine, onContinueCh
       <div className="customer-chat-cart-detail"><strong>{line.product.name}</strong><small>{money(line.product.price)} / {line.product.unit}</small>
         <div className="customer-chat-stepper"><button aria-label={copy.decrease(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, Math.max(0, line.quantity - 1))}>−</button><span>{line.quantity}</span><button aria-label={copy.increase(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, line.quantity + 1)}>+</button></div>
       </div><div className="customer-chat-cart-price"><b>{money(lineTotal(line))}</b><button type="button" aria-label={copy.remove(line.product.name)} onClick={() => onRemoveLine(line.product.id)}>×</button></div>
-    </article>)}</div> : <div className="customer-chat-empty-cart"><span aria-hidden="true">⌑</span><strong>{copy.cartEmptyTitle}</strong><p>{copy.cartEmptyBody}</p><button type="button" onClick={onOpenCatalog}>{copy.openCatalog}</button></div>}
+    </article>)}</div> : <div className="customer-chat-empty-cart"><EmptyStateArtwork kind="cart" compact /><strong>{copy.cartEmptyTitle}</strong><p>{copy.cartEmptyBody}</p><button type="button" onClick={onOpenCatalog}>{copy.openCatalog}</button></div>}
     {lines.length > 0 && <div className="customer-chat-cart-footer"><div className="customer-chat-pickup">{copy.storePickup(storeName)}</div><div className="customer-chat-cart-total"><span>{copy.totalEstimate}</span><strong>{money(total)}</strong></div><button className="customer-chat-primary" type="button" onClick={onContinueCheckout}>{copy.continueCheckout}</button></div>}
     <div className="customer-chat-mobile-cart"><strong>{copy.viewCart(count, money(total))}</strong><button type="button" onClick={onOpenCatalog}>{copy.cart}</button></div>
   </aside>

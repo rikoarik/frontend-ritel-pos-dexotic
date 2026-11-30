@@ -1,6 +1,6 @@
 # Customer identity and checkout decisions — for product review
 
-**Status:** Decision proposal only; not approved, implemented, or an authorization grant.  
+**Historical proposal:** The current assignment approved D1–D12 for Stage 02 mock frontend; see [the authoritative decision record](customer-auth-checkout-approved.md). The text below preserves the earlier proposal, not current blocking policy. No gate or production-security approval is implied.  
 **Stage:** Stage 02 mock frontend planning.  
 **Baseline:** PRD, TRD and app-flow reviewed 29 Nov 2026; subsequent UX-10/11/12 implementation remains public-preview-only.  
 **Decision owners:** Product owner/pengurus for business rules; FE/BE leads for contract and security design after policy decisions.

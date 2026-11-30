@@ -1,3 +1,12 @@
+## Audit visual lanjutan Stage 02 · 30 November 2026
+
+- [Plan audit Figma dan matriks per screen](02-frontend/figma-parity-plan.md) mencatat bukti yang bisa dipakai, gap POS dan Hub Tugas, serta keadaan yang masih harus dibandingkan.
+- Polish awal mencakup stylesheet Akun Staf saat kunjungan langsung, kepadatan dan feedback tekan Hub Tugas, serta pembungkusan badge stok pada kartu POS. Perbandingan baru menggunakan Figma live. RC 1.1 historis masih terbuka.
+
+# Stage 02 — Ilustrasi empty state — 30 November 2026
+
+- Keranjang pelanggan dan kasir, pencarian produk, riwayat pesanan, dan bantuan memakai ilustrasi sesuai konteks. Status visual dan hasil pengujian ada di [panduan uji](02-frontend/testing-guide.md#ilustrasi-empty-state--30-november-2026). Batch siap direview.
+
 # Session Checkpoint — Stage 02 identity/checkout decisions & final verification — 29 November 2026
 
 - **Baseline:** `fbf19e9767f34c82db03f9c07db4b014960cab70`; preserved existing one-border fix at `049bbe7430c5051232d9fd0da4131cda4fd663cf` on `main`.
@@ -153,3 +162,16 @@ No approval gate changed. No Git repository exists; no commit or initialization 
   - Zero hardcoded colors outside `:root` `--rp-*` tokens in `src/design/styles.css`, zero hardcoded UI labels outside `src/copy/`, and zero hardcoded operational data in presentation components.
   - `03-backend/` remains untouched in Stage 02.
 
+# Active checkpoint — D1–D12 implementation — 29 November 2026
+
+- User approved [D1–D12](00-product/customer-auth-checkout-approved.md) for customer authentication/checkout **mock frontend**, including documentation and full verification/handoff. This supersedes the prior unavailable-only stopping point below; G1/G2 are not approved.
+- Work in progress in existing repository on `main`; do not discard uncommitted work or restart completed modules.
+- Three isolated subagents own customer auth/account, cart/checkout/commerce and fulfillment/POS respectively. Main coordinates shared contracts/context, app routes, documentation and final E2E/QA.
+- New typed customer contracts, deterministic customer seeds, single shared mock state, initial auth/cart/quote/create/cancel/pickup services and local guest-cart utilities are present. App composition integration remains in progress.
+- Current edits have **not** passed final typecheck/lint/full browser/build verification. An exploratory unit run found old disabled-preview assertions plus architecture-copy import violations; these are being corrected, not waived. No new pass totals are claimed.
+- Decision log/PRD/TRD/app-flow/plan/registry/contract handoff now distinguish approved mock behavior from proposed production security and still-unapproved no-show/deadline/post-prepare policies.
+- Next: finish integrations/tests, freeze build, run full verification and responsive visual QA/coverage/performance, record actual results and commit/push, then submit consolidated Stage 02 handoff and stop at G2.
+
+## Storefront polish checkpoint — 30 November 2026
+
+Reviewed the public landing at `/s/harapan-pusat` as a focused mock-preview change. The published Vercel root responded, while a direct request to the store returned 404. The local change includes customer-route rewrites for the next Vercel build from `frontend/`. See the [testing guide](02-frontend/testing-guide.md) for verification. Publication and historical RC 1.1 comparison remain unverified.

@@ -2,6 +2,7 @@ import type { PublicCartLineView, PublicProductView, PublicStoreView } from '../
 export type { PublicCartLineView, PublicProductView, PublicStoreView } from '../../application/contracts/customer'
 
 export type StorefrontActions = Readonly<{
+  accountLabel?: string
   onOpenStorePicker: () => void
   onOpenCatalog: () => void
   onOpenChat: () => void

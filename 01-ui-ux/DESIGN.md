@@ -1,5 +1,7 @@
 # DESIGN — Product UI/UX standards
 
+Empty state frontend memakai ilustrasi keranjang belanja, pencarian produk, paket dan struk pesanan, atau percakapan bantuan sesuai konteks. Panel sempit memakai ukuran ringkas. Teks dan aksi yang tersedia tetap menyampaikan informasi lengkap tanpa bergantung pada gambar.
+
 > **Status 29 November 2026:** desain greenfield mencakup UX-00..UX-12 sebagai draft editable di Figma (`e7EEYLU4Z3V6CxIwEXPoXw`), handoff per modul, serta refinement terarah. UX-13 menyiapkan **DESIGN RELEASE CANDIDATE — PENDING APPROVAL**. G1 global tetap Pending. Mock frontend Stage 02 mencakup batch yang dicatat di bawah; belum ada backend/integrasi produksi.
 
 > **Catatan implementasi 29 November 2026:** FE-07 (`UI-SU-01`–`UI-SU-08`) mengimplementasikan UX-07 hanya sebagai mock frontend dalam [`02-frontend/supplier-refinement-report.md`](../02-frontend/supplier-refinement-report.md). Figma live UX-07 frames and existing `--rp-*` tokens, Astryx components and Raut thin icon conventions informed the refinement. This scoped implementation does not change the design-release or G1 gate status and does not claim historical RC 1.1 parity.
@@ -133,3 +135,7 @@ CSS tokens in frontend/src/design/motion.css are the implementation source; layo
 Dialogs and drawers preserve keyboard trapping, meaningful focus entry and restoration, scroll, Escape policy and background isolation. Uncertain payment cannot be dismissed as if completed. Filter, quantity and total changes respond to current inputs; completed payment/stock/order feedback follows the authoritative mock response. Loading decoration appears only at a real loading boundary. A missing component in the frontend is recorded as not applicable rather than built during polish.
 
 Review normal and reduced motion in desktop, tablet and mobile Chromium using recordings plus in-flight assertions. Also inspect settled screenshots for layout regressions. Video is evidence of sampled interactions, not exhaustive browser, device, accessibility or historical Figma-version parity.
+
+## Beranda gerai Harapan Pusat — 30 November 2026
+
+Beranda publik memakai Figtree dan aksen biru yang sudah ada. Foto editorial kebutuhan pokok menjadi satu visual utama. Etalase menampilkan nama, harga, dan stok dari data katalog publik. Gambar editorial tidak dipakai sebagai foto SKU. Aksi utama membuka katalog dan aksi kedua membuka Chat Belanja. Informasi pengambilan memuat alamat dan jam operasional gerai dari data publik. Foto masuk dengan perubahan opasitas singkat melalui token bersama saat preferensi gerak mengizinkan.

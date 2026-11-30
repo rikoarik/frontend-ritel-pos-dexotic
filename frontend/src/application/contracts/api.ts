@@ -2,6 +2,7 @@ import type { StoreScope, Session, Store } from './identity'
 import type { PlatformSupportTicket, PlatformData } from './platform'
 import type { AdminData } from './admin'
 import type { Customer, Complaint, CrmData } from './crm'
+import type { PickupVerificationRequest } from './customer'
 import type {
   ProductUnitCode,
   RetailProduct,
@@ -42,8 +43,9 @@ export type CandidateApi = Readonly<{
     cashTendered: number
     simulateNetworkDrop?: boolean
   }): PosSale
-  checkPosTransactionStatus(session: Session, scope: StoreScope, idempotencyKey: string): PosSale | null
-  settlePickupOrder(session: Session, scope: StoreScope, values: { orderId: string; idempotencyKey: string; cashTendered: number }): PosSale
+  checkPosTransactionStatus(session: Session, scope: StoreScope, idempotencyKey: string, operation?: 'direct' | 'pickup'): PosSale | null
+  verifyPickupCode(session: Session, scope: StoreScope, values: PickupVerificationRequest): OnlineOrder
+  settlePickupOrder(session: Session, scope: StoreScope, values: { orderId: string; pickupCode: string; idempotencyKey: string; cashTendered: number }): PosSale
   orders(session: Session, scope: StoreScope): OrdersData
   startOrderPreparation(session: Session, scope: StoreScope, orderId: string): OnlineOrder
   markOrderReady(session: Session, scope: StoreScope, values: { orderId: string; locker: string }): OnlineOrder
@@ -84,7 +86,20 @@ export type PlatformScreenProps = { section: string; session: Session; api: Cand
 
 export type WorkspaceScreenProps = PlatformScreenProps & { scope: StoreScope }
 
-export type ApiErrorCode = 'UNAUTHENTICATED' | 'FORBIDDEN' | 'NOT_FOUND' | 'VALIDATION_ERROR' | 'CONFLICT' | 'NETWORK_UNCERTAIN'
+export type ApiErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'FORBIDDEN'
+  | 'NOT_FOUND'
+  | 'VALIDATION_ERROR'
+  | 'CONFLICT'
+  | 'NETWORK_UNCERTAIN'
+  | 'EMAIL_UNVERIFIED'
+  | 'QUOTE_CONFLICT'
+  | 'QUOTE_EXPIRED'
+  | 'CART_CONFLICT'
+  | 'IDEMPOTENCY_CONFLICT'
+  | 'PICKUP_CODE_INVALID'
+  | 'RATE_LIMITED'
 
 export class ApiError extends Error {
   constructor(readonly code: ApiErrorCode, message: string, readonly detail?: Readonly<Record<string, unknown>>) {

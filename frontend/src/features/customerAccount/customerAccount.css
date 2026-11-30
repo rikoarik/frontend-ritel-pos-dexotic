@@ -37,6 +37,7 @@
 .customer-form textarea { min-height: 88px; resize: vertical; }
 .customer-form-actions { display: flex; gap: 16px; align-items: center; }
 .customer-empty { padding: 24px; text-align: center; color: var(--rp-muted); }
+.customer-empty > p { margin: 8px 0 0; }
 .customer-support-thread + .customer-support-thread { margin-top: 12px; }
 .customer-support-thread h3 { margin: 14px 0; }
 .customer-message { padding: 12px; margin-top: 8px; border-radius: 10px; background: var(--rp-surface-muted); }
@@ -45,3 +46,9 @@
 .customer-receipt-head { padding: 12px 0 18px; }
 @media (max-width: 760px) { .customer-detail-grid, .customer-account-links { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .customer-account-links a { scroll-behavior: auto; } }
+.customer-account-route { max-inline-size: 1120px; margin-inline: auto; padding: 24px; }
+.customer-account-navigation { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-block-end: 24px; }
+.customer-account-navigation a { color: var(--rp-accent); font-weight: 600; }
+.customer-account-route .customer-facts dd { overflow-wrap: anywhere; }
+.customer-cancel-dialog { background: var(--rp-surface); color: var(--rp-text); }
+.customer-cancel-dialog h2 { margin-block-start: 0; }

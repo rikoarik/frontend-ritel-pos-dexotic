@@ -50,6 +50,7 @@ export type OnlineOrderStatus = 'NEW' | 'PREPARING' | 'READY' | 'COMPLETED' | 'C
 
 export type OnlineOrder = Readonly<{
   id: string
+  storeId?: string
   pickupCode?: string
   locker?: string
   customerId?: string

@@ -6,6 +6,14 @@ export type { CustomerSegment, Customer, CustomerOrder, SupportSession, Complain
 export type { ProductUnitCode, RetailProduct, PosProduct, ProductCategory, ProductUnitSummary, OrderItemSnapshot, OnlineOrderStatus, OnlineOrder, PosCustomerLookup, PosShift, PosSale, PosHoldDraft, PosReturnRequest, StockLedgerEntry, StocktakeLine, StocktakeDocument, DamagedStockRecord, PosData, OrdersData, InventoryData } from './contracts/retail'
 export type { Supplier, SupplierPriceEntry, SupplierProduct, ReceivingLine, ReceivingDocument, SupplierRejection, SupplierData } from './contracts/suppliers'
 export type { ReportQuery, ReportPeriodKind, ReportData } from './contracts/reports'
-export type { PublicStoreView, PublicProductView, PublicCartLineView, CustomerPreviewApi } from './contracts/customer'
+export type {
+  PublicStoreView, PublicProductView, PublicCartLineView, CustomerPreviewApi,
+  CustomerSession, CustomerAccountView, CustomerAuthResult, CustomerRegisterValues,
+  CustomerPasswordResetResult, CustomerCartLineInput, CustomerCartLineView, CustomerCartView,
+  CartMergeResolution, CustomerCartMergeRequest, CheckoutQuoteRequest, CheckoutQuoteLine,
+  CheckoutQuote, QuoteConflictReason, QuoteConflictLine, QuoteConflictDetail,
+  CustomerOrderItemView, CustomerOrderView, CustomerCreateOrderRequest, CustomerCancelOrderRequest,
+  PickupVerificationRequest, CustomerApi,
+} from './contracts/customer'
 export type { CandidateApi, PlatformScreenProps, WorkspaceScreenProps, ApiErrorCode } from './contracts/api'
 export { ApiError } from './contracts/api'

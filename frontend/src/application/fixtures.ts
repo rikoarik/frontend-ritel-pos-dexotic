@@ -9,3 +9,5 @@ export { activePosShiftSeed, closedPosShiftsSeed, posSalesSeed, posHoldDraftsSee
 export { stockLedgerSeed, stocktakesSeed, damagedStockSeed } from './fixtures/inventory'
 export { supplierSeed, receivingSeed, supplierRejectionsSeed } from './fixtures/suppliers'
 export { reportSnapshotA, reportDailySalesSeed, reportThirtyDaySalesTotal, reportProductSalesSeed } from './fixtures/reports'
+export { customerAccountsSeed, customerCartSeed } from './fixtures/customerAccounts'
+export type { CustomerAccountSeed } from './fixtures/customerAccounts'

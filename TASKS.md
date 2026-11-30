@@ -1,3 +1,8 @@
+# Stage 02 — Ilustrasi empty state — 30 November 2026
+
+- [x] Pasang ilustrasi keranjang, pencarian, pesanan, dan bantuan pada empty state yang relevan.
+- [x] Verifikasi aset, tampilan responsif, dan aksi kembali ke katalog pada mock preview.
+
 # Current review boundary — Stage 02 customer journey blocked at G2; stopped for review
 
 The UX-10 public storefront/chat/cart and customer-responsive preview are implemented, but the complete UX-11 and customer-to-retail transaction journeys remain blocked. UX-12 staff hub/stock lookup (`UI-MB-ST-01/02`) is now implemented within existing access rules. The three audits are at [`02-frontend/customer-journey-audit.md`](02-frontend/customer-journey-audit.md), [`02-frontend/refinement-backlog-audit.md`](02-frontend/refinement-backlog-audit.md), and [`02-frontend/architecture-performance-audit.md`](02-frontend/architecture-performance-audit.md). No gate is advanced and no backend integration is authorized.
@@ -219,3 +224,18 @@ FE-07+ is paused. No backend or feature expansion is assigned.
 - [ ] Review and approve FE-06 before starting `FE-07+` (Suppliers & Procurement, Reports & Analytics, Settings Consolidation, Customer Storefront)
 - [ ] Stage 03 Golang backend (`03-backend/`) remains blocked until Stage 02 `G2` handoff approval
 
+## Current assigned batch — customer D1–D12 mock frontend
+
+- [x] Record approved decisions and remaining unapproved policies; reconcile PRD/TRD/app-flow and screen/contract mapping.
+- [ ] Finish separate customer auth/account/profile/owner-history and truthful recovery flows.
+- [ ] Finish seven-day guest cart, explicit same-store merge, quote/conflict/expiry, idempotent create/cancel and uncertain recovery.
+- [ ] Integrate Operations READY, scoped throttled pickup verification and existing POS cash/receipt/stock/report logic.
+- [ ] Verify mandatory complete journey and negative cases with frozen full suite, coverage/performance and responsive/keyboard/reduced-motion evidence.
+- [ ] Update final handoff and actual checkpoint/results, atomic commit/push; stop at G2 for explicit review.
+
+## Harapan Pusat storefront polish
+
+- [x] Refine the public landing, including mobile layout and visible cart access.
+- [x] Add customer deep-link rewrites for the Vercel project rooted at `frontend/`.
+- [x] Verify the mock-preview build and shop-entry regression in Chromium.
+- [ ] Verify the direct store URL after a Vercel deployment is approved.

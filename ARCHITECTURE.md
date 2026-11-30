@@ -4,6 +4,8 @@ The current implementation is the Stage 02 mock frontend through the authorized 
 
 ## Composition and dependency direction
 
+`frontend/src/design/EmptyStateArtwork.tsx` menyediakan ilustrasi dekoratif untuk keranjang, pencarian, pesanan, dan bantuan dari satu WebP lokal. Fitur pemilik tampilan menentukan kapan state kosong muncul serta menyediakan teks dan aksi yang sesuai.
+
 ```text
 App.tsx                         session lifetime, router and mock-preview bootstrap
 app/                            auth pages, guarded workspace composition, navigation
@@ -67,3 +69,7 @@ Existing Astryx interaction controllers remain authoritative for their controls.
 Synchronous mock calls stay synchronous: no artificial pending period, skeleton timer or success delay. Suspense loading decoration is rendered only while a real lazy import is pending. Response/error/value feedback is immediate and animation never blocks a financial, quantity or navigation action. Reduced-motion tokens remove travel and scale. Test state and focus during animation, including rapid interruption and invalid payment recovery.
 
 The permanent operational standards are in AGENTS.md and 01-ui-ux/DESIGN.md. FE-08 implementation scope, actual verification, Figma comparison, and remaining gaps are recorded in [`02-frontend/fe08-closure-report.md`](02-frontend/fe08-closure-report.md). UX-10/11/12 scope, verification, reference comparison and remaining gaps are in [`02-frontend/fe09-10-closure-report.md`](02-frontend/fe09-10-closure-report.md). Dynamic motion evidence and the earlier FE-00–FE-06 verification remain in [`02-frontend/interaction-motion-report.md`](02-frontend/interaction-motion-report.md).
+
+## Public storefront landing
+
+`PublicLandingScreen` owns the public landing composition and `store-landing.css` scopes its layout to that screen. It uses the customer storefront view and action props to select up to four products with normal availability and render the existing product actions. The header count and announcement derive from the same cart supplied by `StoreRoutes`. The editorial WebP is a static landing asset. The Vercel configuration under `frontend/` serves the SPA entry file for direct customer routes when deployed from that project root.

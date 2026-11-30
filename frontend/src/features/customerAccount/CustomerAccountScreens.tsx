@@ -2,29 +2,34 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge, Button, Metrics, Notice, Page, Panel, Timeline, rupiah } from '../ui'
 import { customerAccountCopy as copy } from '../../copy/customerAccount'
+import { EmptyStateArtwork } from '../../design/EmptyStateArtwork'
 import type { CustomerAccountScreensProps, CustomerOrderView } from './types'
 import './customerAccount.css'
+import { CancelOrderDialog } from './CancelOrderDialog'
 
-function OrderCard({ order }: Readonly<{ order: CustomerOrderView }>) {
-  const detail = `orders/${encodeURIComponent(order.id)}`
+const path = (basePath: string | undefined, section: string) => `${(basePath ?? '/customer').replace(/\/$/, '')}/${section}`
+
+function OrderCard({ order, basePath }: Readonly<{ order: CustomerOrderView; basePath?: string }>) {
+  const detail = path(basePath, `orders/${encodeURIComponent(order.id)}`)
   return <article className="customer-order-card">
-    <header><div><Link to={detail} className="customer-code">{order.id}</Link><p>{order.createdAt}</p></div><Badge tone={order.paymentStatus.toLowerCase().includes('lunas') ? 'success' : 'warning'}>{order.status}</Badge></header>
+    <header><div><Link to={detail} className="customer-code">{order.id}</Link><p>{order.createdAt}</p></div><Badge tone={order.paymentStatus === copy.status.paid ? 'success' : 'warning'}>{order.status}</Badge></header>
     <div className="customer-order-card__summary"><span>{order.items.length} {copy.labels.types}</span><strong>{rupiah(order.total)}</strong></div>
     <Link className="customer-inline-link" to={detail}>{copy.orders.detail} <span aria-hidden="true">→</span></Link>
   </article>
 }
 
-function Orders({ orders = [] }: Pick<CustomerAccountScreensProps, 'orders'>) {
+function Orders({ orders = [], basePath }: Pick<CustomerAccountScreensProps, 'orders' | 'basePath'>) {
   return <Page title={copy.orders.title} description={copy.account.intro}>
     <Panel title={copy.orders.title}>
-      {orders.length ? <div className="customer-order-list">{orders.map(order => <OrderCard key={order.id} order={order} />)}</div> : <p className="customer-empty">{copy.orders.empty}</p>}
+      {orders.length ? <div className="customer-order-list">{orders.map(order => <OrderCard key={order.id} order={order} basePath={basePath} />)}</div> : <div className="customer-empty"><EmptyStateArtwork kind="orders" /><p>{copy.orders.empty}</p></div>}
     </Panel>
   </Page>
 }
 
-function OrderDetail({ order, onCancelOrder }: Readonly<{ order?: CustomerOrderView; onCancelOrder?: (id: string) => void }>) {
+function OrderDetail({ order, onCancelOrder, basePath }: Readonly<{ order?: CustomerOrderView; onCancelOrder?: (id: string) => void; basePath?: string }>) {
+  const [confirmCancel, setConfirmCancel] = useState(false)
   if (!order) return <Page title={copy.orders.detail}><Notice>{copy.orders.unavailable}</Notice></Page>
-  const canCancel = order.status === copy.status.new && Boolean(onCancelOrder)
+  const canCancel = order.status === copy.status.new && order.canCancel !== false && Boolean(onCancelOrder)
   return <Page title={`${copy.orders.detail} ${order.id}`} description={order.createdAt}>
     <div className="customer-detail-grid">
       <Panel title={copy.orders.detail}>
@@ -34,17 +39,21 @@ function OrderDetail({ order, onCancelOrder }: Readonly<{ order?: CustomerOrderV
         <ul className="customer-item-list">{order.items.map((item, i) => <li key={`${item.name}-${i}`}><span>{item.name}<small>{item.quantity} {item.unit} × {rupiah(item.unitPrice)}</small></span><strong>{rupiah(item.subtotal)}</strong></li>)}</ul>
         <div className="customer-total"><span>{copy.receipt.total}</span><strong>{rupiah(order.total)}</strong></div>
         {order.paymentStatus === copy.status.unpaid && <p className="customer-muted">{copy.labels.storeCash}</p>}
-        {order.status === copy.status.new && <div className="customer-action"><Button variant="destructive" disabled={!canCancel} onClick={() => onCancelOrder?.(order.id)}>{copy.orders.cancel}</Button>{!canCancel && <small>{copy.orders.cancelLocked}</small>}</div>}
+        {order.status === copy.status.new && <div className="customer-action"><Button variant="destructive" disabled={!canCancel} onClick={() => setConfirmCancel(true)}>{copy.orders.cancel}</Button>{!canCancel && <small>{copy.orders.cancelLocked}</small>}</div>}
         {order.status !== copy.status.new && <p className="customer-muted">{copy.orders.cancelLocked}</p>}
-        {order.receiptId && <Link className="customer-inline-link" to={`orders/${encodeURIComponent(order.id)}/receipt`}>{copy.orders.receipt} · {order.receiptId}</Link>}
+        {order.receiptId && order.paymentStatus === copy.status.paid && <Link className="customer-inline-link" to={path(basePath, `orders/${encodeURIComponent(order.id)}/receipt`)}>{copy.orders.receipt} · {order.receiptId}</Link>}
       </Panel>
       <Panel title={copy.orders.timeline}><Timeline items={(order.timeline ?? []).map(item => ({ id: item.id, title: item.title, description: item.detail ?? '', time: item.time }))} empty={copy.orders.unavailable} /></Panel>
     </div>
+    {confirmCancel && canCancel && <CancelOrderDialog orderId={order.id} onDismiss={() => setConfirmCancel(false)} onConfirm={() => {
+      setConfirmCancel(false)
+      onCancelOrder?.(order.id)
+    }} />}
   </Page>
 }
 
 function Receipt({ order }: Readonly<{ order?: CustomerOrderView }>) {
-  if (!order?.receiptId) return <Page title={copy.receipt.title}><Notice>{copy.orders.unavailable}</Notice></Page>
+  if (!order?.receiptId || order.paymentStatus !== copy.status.paid) return <Page title={copy.receipt.title}><Notice>{copy.orders.unavailable}</Notice></Page>
   return <Page title={copy.receipt.title} description={`${order.id} · ${order.receiptId}`}>
     <Panel title={copy.receipt.title} description={copy.receipt.readOnly}>
       <div className="customer-receipt-head"><strong>{order.id}</strong><span>{order.createdAt}</span></div>
@@ -74,61 +83,69 @@ function Membership({ membership }: Pick<CustomerAccountScreensProps, 'membershi
   </Page>
 }
 
-function AccountHome({ profile, membership, onSignOut }: Pick<CustomerAccountScreensProps, 'profile' | 'membership' | 'onSignOut'>) {
+function AccountHome({ profile, membership, onSignOut, basePath }: Pick<CustomerAccountScreensProps, 'profile' | 'membership' | 'onSignOut' | 'basePath'>) {
   return <Page title={copy.account.title} description={copy.account.intro}>
     <Panel title={profile.name} description={profile.email} actions={<Badge tone="success">{membership?.status ?? profile.membershipStatus ?? copy.account.active}</Badge>}>
       <dl className="customer-facts customer-facts--grid"><div><dt>{copy.profile.phone}</dt><dd>{profile.phone}</dd></div>{profile.address && <div><dt>{copy.profile.address}</dt><dd>{profile.address}</dd></div>}<div><dt>{copy.account.member}</dt><dd>{membership?.memberId ?? profile.memberId ?? '—'}</dd></div></dl>
     </Panel>
     <div className="customer-account-links">
-      <Link to="account/membership"><span className="customer-link-icon">01</span><span><strong>{copy.account.member}</strong><small>{membership?.status ?? copy.membership.regular}</small></span><b aria-hidden="true">→</b></Link>
-      <Link to="account/history"><span className="customer-link-icon">02</span><span><strong>{copy.account.history}</strong><small>{copy.labels.historyHint}</small></span><b aria-hidden="true">→</b></Link>
-      <Link to="account/edit"><span className="customer-link-icon">03</span><span><strong>{copy.account.edit}</strong><small>{profile.phone}</small></span><b aria-hidden="true">→</b></Link>
-      <Link to="account/security"><span className="customer-link-icon">04</span><span><strong>{copy.account.security}</strong><small>{copy.labels.securityHint}</small></span><b aria-hidden="true">→</b></Link>
+      <Link to={path(basePath, 'account/membership')}><span className="customer-link-icon">01</span><span><strong>{copy.account.member}</strong><small>{membership?.status ?? copy.membership.regular}</small></span><b aria-hidden="true">→</b></Link>
+      <Link to={path(basePath, 'account/history')}><span className="customer-link-icon">02</span><span><strong>{copy.account.history}</strong><small>{copy.labels.historyHint}</small></span><b aria-hidden="true">→</b></Link>
+      <Link to={path(basePath, 'account/edit')}><span className="customer-link-icon">03</span><span><strong>{copy.account.edit}</strong><small>{profile.phone}</small></span><b aria-hidden="true">→</b></Link>
+      <Link to={path(basePath, 'account/security')}><span className="customer-link-icon">04</span><span><strong>{copy.account.security}</strong><small>{copy.labels.securityHint}</small></span><b aria-hidden="true">→</b></Link>
     </div>
     <Panel title={copy.account.signOut}><p>{copy.account.privacy}</p><Button variant="secondary" disabled={!onSignOut} onClick={onSignOut}>{copy.account.signOut}</Button>{!onSignOut && <small className="customer-muted">{copy.account.signOutLocked}</small>}</Panel>
   </Page>
 }
 
-function EditProfile({ profile, onSaveProfile }: Pick<CustomerAccountScreensProps, 'profile' | 'onSaveProfile'>) {
-  const [name, setName] = useState(profile.name); const [email, setEmail] = useState(profile.email); const [phone, setPhone] = useState(profile.phone); const [address, setAddress] = useState(profile.address ?? '')
-  const submit = (event: FormEvent) => { event.preventDefault(); onSaveProfile?.({ name, email, phone, address }) }
+function EditProfile({ profile, onSaveProfile, basePath }: Pick<CustomerAccountScreensProps, 'profile' | 'onSaveProfile' | 'basePath'>) {
+  const [name, setName] = useState(profile.name); const [phone, setPhone] = useState(profile.phone); const [address, setAddress] = useState(profile.address ?? '')
+  const [feedback, setFeedback] = useState('')
+  const [failed, setFailed] = useState(false)
+  const submit = (event: FormEvent) => {
+    event.preventDefault()
+    if (!onSaveProfile) return
+    try { onSaveProfile({ name, phone, address }); setFailed(false); setFeedback(copy.profile.saved) }
+    catch { setFailed(true); setFeedback(copy.profile.failed) }
+  }
   return <Page title={copy.profile.title}>
     <Panel title={copy.profile.title}><form className="customer-form" onSubmit={submit}>
       <label>{copy.profile.name}<input required value={name} onChange={e => setName(e.currentTarget.value)} /></label>
-      <label>{copy.profile.email}<input required type="email" value={email} onChange={e => setEmail(e.currentTarget.value)} /></label>
+      <label>{copy.profile.email}<input type="email" value={profile.email} readOnly aria-describedby="customer-email-policy" /></label>
+      <small id="customer-email-policy">{copy.profile.emailImmutable}</small>
       <label>{copy.profile.phone}<input required type="tel" value={phone} onChange={e => setPhone(e.currentTarget.value)} /></label>
       <label>{copy.labels.address}<textarea value={address} onChange={e => setAddress(e.currentTarget.value)} /></label>
-      <div className="customer-form-actions"><Button type="submit" primary disabled={!onSaveProfile}>{copy.profile.save}</Button><Link className="customer-inline-link" to="account">{copy.profile.cancel}</Link></div>
+      <div className="customer-form-actions"><Button type="submit" primary disabled={!onSaveProfile}>{copy.profile.save}</Button><Link className="customer-inline-link" to={path(basePath, 'account')}>{copy.profile.cancel}</Link></div>
+      {feedback && <p role={failed ? 'alert' : 'status'}>{feedback}</p>}
       {!onSaveProfile && <Notice>{copy.profile.locked}</Notice>}
     </form></Panel>
   </Page>
 }
 
-function History({ orders = [], supportThreads = [] }: Pick<CustomerAccountScreensProps, 'orders' | 'supportThreads'>) {
+function History({ orders = [], supportThreads = [], basePath }: Pick<CustomerAccountScreensProps, 'orders' | 'supportThreads' | 'basePath'>) {
   return <Page title={copy.account.history} description={copy.account.intro}>
-    <Panel title={copy.orders.title}>{orders.length ? <div className="customer-order-list">{orders.map(order => <OrderCard key={order.id} order={order} />)}</div> : <p className="customer-empty">{copy.orders.empty}</p>}</Panel>
+    <Panel title={copy.orders.title}>{orders.length ? <div className="customer-order-list">{orders.map(order => <OrderCard key={order.id} order={order} basePath={basePath} />)}</div> : <div className="customer-empty"><EmptyStateArtwork kind="orders" /><p>{copy.orders.empty}</p></div>}</Panel>
     <Panel title={copy.support.title} description={copy.support.publicOnly}>
-      {supportThreads.length ? supportThreads.map(thread => <article className="customer-support-thread" key={thread.id}><header><strong>{thread.id}</strong><Badge>{thread.status}</Badge></header><h3>{thread.title}</h3>{thread.messages.map(message => <div className="customer-message" key={message.id}><strong>{message.author}</strong>{message.sentAt && <small>{message.sentAt}</small>}<p>{message.body}</p></div>)}</article>) : <p className="customer-empty">{copy.support.empty}</p>}
+      {supportThreads.length ? supportThreads.map(thread => <article className="customer-support-thread" key={thread.id}><header><strong>{thread.id}</strong><Badge>{thread.status}</Badge></header><h3>{thread.title}</h3>{thread.messages.map(message => <div className="customer-message" key={message.id}><strong>{message.author}</strong>{message.sentAt && <small>{message.sentAt}</small>}<p>{message.body}</p></div>)}</article>) : <div className="customer-empty"><EmptyStateArtwork kind="support" compact /><p>{copy.support.empty}</p></div>}
     </Panel>
   </Page>
 }
 
 function Security() {
-  return <Page title={copy.security.title}><div className="customer-detail-grid"><Panel title={copy.labels.password}><Notice>{copy.security.passwordLocked}</Notice></Panel><Panel title={copy.labels.devices}><Notice>{copy.security.sessionsLocked}</Notice></Panel></div><Panel title={copy.labels.privacy}><p>{copy.security.retention}</p></Panel></Page>
+  return <Page title={copy.security.title}><div className="customer-detail-grid"><Panel title={copy.labels.password}><Notice>{copy.security.passwordLocked}</Notice><Link className="customer-inline-link" to="/customer/recovery">{copy.security.reset}</Link></Panel><Panel title={copy.labels.devices}><Notice>{copy.security.sessionsLocked}</Notice></Panel></div><Panel title={copy.labels.privacy}><p>{copy.security.retention}</p></Panel></Page>
 }
 
 export function CustomerAccountScreens(props: CustomerAccountScreensProps) {
-  const { section, profile, orders = [], membership, supportThreads, onSaveProfile, onCancelOrder } = props
+  const { section, profile, orders = [], membership, supportThreads, onSaveProfile, onCancelOrder, basePath } = props
   const id = section.startsWith('orders/') ? decodeURIComponent(section.split('/')[1] ?? '') : ''
   const order = orders.find(item => item.id === id)
-  if (section === 'orders') return <Orders orders={orders} />
-  if (section === 'orders/history' || section === 'account/history') return <History orders={orders} supportThreads={supportThreads} />
+  if (section === 'orders') return <Orders orders={orders} basePath={basePath} />
+  if (section === 'orders/history' || section === 'account/history') return <History orders={orders} supportThreads={supportThreads} basePath={basePath} />
   if (section.endsWith('/receipt')) return <Receipt order={order} />
   if (section.endsWith('/support')) return <History orders={[]} supportThreads={supportThreads?.filter(thread => thread.id === id)} />
-  if (section.startsWith('orders/')) return <OrderDetail order={order} onCancelOrder={onCancelOrder} />
+  if (section.startsWith('orders/')) return <OrderDetail order={order} onCancelOrder={onCancelOrder} basePath={basePath} />
   if (section === 'account/membership') return <Membership membership={membership} />
   if (section === 'account/security') return <Security />
-  if (section === 'account/edit') return <EditProfile profile={profile} onSaveProfile={onSaveProfile} />
-  return <AccountHome profile={profile} membership={membership} onSignOut={props.onSignOut} />
+  if (section === 'account/edit') return <EditProfile key={profile.email} profile={profile} onSaveProfile={onSaveProfile} basePath={basePath} />
+  return <AccountHome profile={profile} membership={membership} onSignOut={props.onSignOut} basePath={basePath} />
 }
-

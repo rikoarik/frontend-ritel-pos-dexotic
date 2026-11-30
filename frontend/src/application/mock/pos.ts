@@ -4,7 +4,7 @@ import type { CandidateApi, PosHoldDraft, PosShift } from '../contracts'
 import { crmSeed } from '../fixtures'
 
 import type { MockContext } from './context'
-import { stripPrivateHpp } from './helpers'
+import { orderStoreId, stripPrivateHpp } from './helpers'
 
 export function createPosApi(context: MockContext): Pick<CandidateApi, 'pos' | 'openPosShift' | 'savePosHoldDraft' | 'deletePosHoldDraft'> {
   const {
@@ -40,6 +40,7 @@ export function createPosApi(context: MockContext): Pick<CandidateApi, 'pos' | '
         })
       }
       const unpaid = computeUnpaidOrdersStats()
+      const storeOrders = onlineOrders.filter((order) => orderStoreId(order) === scope.storeId)
       return structuredClone({
         store,
         activeShift: state.activeShift,
@@ -52,8 +53,8 @@ export function createPosApi(context: MockContext): Pick<CandidateApi, 'pos' | '
           memberId: c.memberId,
           status: c.status,
         })),
-        readyOrders: onlineOrders.filter((o) => o.status === 'READY'),
-        pickupLookupOrders: onlineOrders.filter((o) => Boolean(o.pickupCode)),
+        readyOrders: storeOrders.filter((o) => o.status === 'READY'),
+        pickupLookupOrders: storeOrders.filter((o) => Boolean(o.pickupCode)),
         sales: posSales,
         holdDrafts,
         returns: posReturns,

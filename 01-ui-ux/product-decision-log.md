@@ -1,5 +1,9 @@
 # UX-13/13B — Log keputusan produk dan tindak lanjut
 
+## Current assignment — 29 November 2026
+
+Product owner approved **D1–D12 for mock frontend execution only**: [full decision register and unresolved policies](../00-product/customer-auth-checkout-approved.md). This resolves PD-03 (verified customer before quote), PD-04 (five-minute quote/revalidation), PD-09 (seven-day local draft, explicit same-store duplicate merge), and the NEW-only portion of PD-07. D4 production security settings and D11 90-day retention remain proposals; D8 no-show/deadline/post-prepare policies remain unapproved. D9 new code format/throttle and D10 owner projection are authorized mock behavior. D12 requires engineering handoff and stopping at G2; no designer/FE/BE sign-off or global gate advancement is recorded. The tables below retain historical decisions and must be interpreted with this addendum.
+
 **27 November 2026 · G0 Approved · G1 final Pending.** Daftar ini merujuk `00-product/PRD.md` §13, `design-audit.md` O-A..K dan `delivery-gates.md`. Dalam sesi ini pengguna menyetujui keputusan PD-05/O-B secara eksplisit: `/s/sembako-barat` kanonik, `/s/harapan-barat` alias lama, akses pesanan lama tetap terjaga. Itu **keputusan produk spesifik**, bukan persetujuan G0/G1. Keputusan slug sudah diterapkan pada teks Figma (16 node kanonik, 0 alias); alias tetap menjadi kewajiban kontrak rute. Keputusan lain tetap menunggu pemilik produk/pengurus/tech lead; jangan mengubah fixture kanonik diam-diam.
 
 | ID | Pertanyaan / pilihan yang harus diputuskan | Dampak sementara dan pemilik yang diusulkan |

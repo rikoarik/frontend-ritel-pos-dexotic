@@ -3,6 +3,7 @@ import { ApiError } from '../contracts'
 import type { CandidateApi, RetailProduct, StocktakeDocument } from '../contracts'
 
 import type { MockContext } from './context'
+import { orderStoreId } from './helpers'
 
 export function createInventoryApi(context: MockContext): Pick<CandidateApi, 'inventory' | 'createProduct' | 'updateProduct' | 'saveProductCategory' | 'deleteProductCategory' | 'createStocktakeDraft'> {
   const {
@@ -41,7 +42,7 @@ export function createInventoryApi(context: MockContext): Pick<CandidateApi, 'in
         products,
         categories: buildCategoriesSummary(),
         units: buildUnitsSummary(),
-        activeOrders: onlineOrders.filter((o) => o.status === 'NEW' || o.status === 'PREPARING' || o.status === 'READY'),
+        activeOrders: onlineOrders.filter((o) => orderStoreId(o) === scope.storeId && (o.status === 'NEW' || o.status === 'PREPARING' || o.status === 'READY')),
         ledger: stockLedger,
         stocktakes,
         damagedRecords,

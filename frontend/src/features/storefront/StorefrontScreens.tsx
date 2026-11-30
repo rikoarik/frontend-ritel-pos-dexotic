@@ -1,11 +1,13 @@
-import { ArrowRight, Banknote, MapPin, MessageCircle, Minus, PackageCheck, Phone, Plus, Search, ShoppingBag, ShoppingCart, Store } from 'lucide-react'
+import { ArrowRight, Banknote, MapPin, MessageCircle, Minus, PackageCheck, Plus, Search, ShoppingBag, ShoppingCart, Store } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../design/components'
+import { EmptyStateArtwork } from '../../design/EmptyStateArtwork'
 import { customerStoreCopy as copy } from '../../copy/customerStore'
 import { rupiah } from '../ui'
 import type { PublicCartLineView, PublicProductView, StorefrontScreenProps } from './types'
 import './storefront.css'
+import './store-landing.css'
 
 const navItems = [
   ['chat', copy.navChat], ['catalog', copy.navCatalog], ['orders', copy.navOrders], ['account', copy.navAccount],
@@ -26,7 +28,7 @@ export function CustomerHeader({ store, active = 'catalog', cartCount, actions }
       }}>{label}</button>)}
     </nav>
     <div className="customer-header-actions">
-      <Button variant="secondary" onClick={actions.onOpenAccount}>{copy.signIn}</Button>
+      <Button variant="secondary" onClick={actions.onOpenAccount}>{actions.accountLabel ?? copy.signIn}</Button>
       <Button variant="primary" onClick={actions.onOpenCart}><ShoppingCart size={16} aria-hidden="true" />{copy.cart}{cartCount > 0 ? ` (${cartCount})` : ''}</Button>
     </div>
     <nav className="customer-mobile-nav" aria-label={copy.shoppingNavigation}>
@@ -67,7 +69,7 @@ function StoreCart({ cart, storeName, onQuantity, onCheckout }: Readonly<{
         <button type="button" aria-label={`Tambah ${item.name}`} onClick={() => onQuantity(item.productId, item.quantity + 1)}><Plus size={14} aria-hidden="true" /></button>
       </div></div>
       <strong className="storefront-line-total">{rupiah(item.price * item.quantity)}</strong>
-    </li>)}</ul> : <p className="storefront-cart-empty">{copy.cartEmpty}</p>}
+    </li>)}</ul> : <div className="storefront-cart-empty"><EmptyStateArtwork kind="cart" compact /><p>{copy.cartEmpty}</p></div>}
     <div className="storefront-cart-bottom">
       <p className="storefront-pickup-note"><Store size={14} aria-hidden="true" />{copy.pickupAt(storeName)}</p>
       <div className="storefront-cart-total"><span>{copy.totalEstimate}</span><strong>{rupiah(subtotal)}</strong></div>
@@ -76,16 +78,17 @@ function StoreCart({ cart, storeName, onQuantity, onCheckout }: Readonly<{
   </aside>
 }
 
-function ProductCard({ product, onAdd, onOpen }: Readonly<{
+function ProductCard({ product, onAdd, onOpen, showPlaceholder = true }: Readonly<{
   product: PublicProductView
   onAdd: (id: string, quantity?: number) => void
   onOpen: (id: string) => void
+  showPlaceholder?: boolean
 }>) {
   const out = product.availability === 'out'
   return <article className="storefront-product-card">
-    <button className="storefront-product-open" type="button" onClick={() => onOpen(product.id)} aria-label={copy.viewProduct(product.name)}>
+    {(showPlaceholder || product.imageUrl) && <button className="storefront-product-open" type="button" onClick={() => onOpen(product.id)} aria-label={copy.viewProduct(product.name)}>
       <ProductPhoto product={product} />
-    </button>
+    </button>}
     <div className="storefront-product-info">
       <button className="storefront-product-title" type="button" onClick={() => onOpen(product.id)}>{product.name}</button>
       <p className={`storefront-availability storefront-availability--${product.availability}`}>{product.availabilityLabel}</p>
@@ -114,7 +117,7 @@ export function StoreCatalogScreen({ store, products, cart, actions }: Storefron
         </div>
         <div className="storefront-category-list" role="group" aria-label={copy.productCategories}>{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}{item === 'Semua' ? ` (${products.length})` : ''}</button>)}</div>
         {visibleProducts.length ? <div className="storefront-product-grid">{visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={actions.onAddToCart} onOpen={actions.onOpenProduct} />)}</div>
-          : <div className="storefront-empty"><h2>{copy.productNotFound}</h2><p>{copy.productNotFoundHint}</p><Button variant="secondary" onClick={() => { setQuery(''); setCategory('Semua') }}>{copy.resetFilters}</Button></div>}
+          : <div className="storefront-empty"><EmptyStateArtwork kind="search" /><h2>{copy.productNotFound}</h2><p>{copy.productNotFoundHint}</p><Button variant="secondary" onClick={() => { setQuery(''); setCategory('Semua') }}>{copy.resetFilters}</Button></div>}
       </section>
       <StoreCart cart={cart} storeName={store.name} onQuantity={actions.onChangeCartQuantity} onCheckout={actions.onCheckout} />
     </main>
@@ -138,26 +141,98 @@ export function StoreLookupScreen({ stores, onOpenStore }: Readonly<{ stores: re
   </main>
 }
 
-export function PublicLandingScreen({ store, products, actions }: StorefrontScreenProps) {
-  const featuredIds = ['brs-pnd-5kg', 'myk-grg-1l', 'tlr-aym-1kg', 'kcp-mns-550']
-  const featured = featuredIds.map((id) => products.find((product) => product.id === id)).filter((product): product is PublicProductView => Boolean(product))
-  return <div className="storefront-page">
-    <header className="storefront-landing-header">
-      <Link className="customer-brand" to={`/s/${store.slug}`} aria-label={copy.storeHome(store.name)}><span className="customer-brand-mark"><Store size={19} aria-hidden="true" /></span><span><strong>{store.name}</strong><small>{copy.organizationName}</small></span></Link>
-      <nav aria-label={copy.shoppingNavigation}><a href="#cara-belanja">{copy.landingHowTo}</a><button type="button" onClick={actions.onOpenStorePicker}>{copy.landingStoreInfo}</button><button type="button" onClick={actions.onOpenCatalog}>{copy.landingCatalog}</button></nav>
-      <div><Button variant="secondary" onClick={actions.onOpenAccount}>{copy.signIn}</Button><Button variant="primary" onClick={actions.onOpenChat}>{copy.startShopping}</Button></div>
+export function PublicLandingScreen({ store, products, cart, actions }: StorefrontScreenProps) {
+  const featured = products.filter((product) => product.availability === 'available').slice(0, 4)
+  const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0)
+  const steps = [
+    { icon: MessageCircle, title: copy.landingStepOne, description: copy.landingStepOneInfo },
+    { icon: PackageCheck, title: copy.landingStepTwo, description: copy.landingStepTwoInfo },
+    { icon: Banknote, title: copy.landingStepThree, description: copy.landingStepThreeInfo },
+  ]
+
+  return <div className="store-landing">
+    <a className="store-landing-skip" href="#store-landing-main">{copy.skipToShopping}</a>
+    <header className="store-landing-header">
+      <div className="store-landing-wrap store-landing-header-inner">
+        <Link className="customer-brand" to={`/s/${store.slug}`} aria-label={copy.storeHome(store.name)}>
+          <span className="customer-brand-mark"><Store size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+          <span><strong>{store.name}</strong>{store.organizationName && <small>{store.organizationName}</small>}</span>
+        </Link>
+        <nav aria-label={copy.shoppingNavigation}>
+          <a href="#cara-belanja">{copy.landingHowTo}</a>
+          <button type="button" onClick={actions.onOpenStorePicker}>{copy.landingStoreInfo}</button>
+        </nav>
+        <div className="store-landing-header-actions">
+          <Button variant="ghost" onClick={actions.onOpenAccount}>{actions.accountLabel ?? copy.signIn}</Button>
+          <Button variant="secondary" onClick={actions.onOpenCart} aria-label={cartCount ? copy.landingCartLabel(cartCount) : copy.cart}>
+            <ShoppingCart size={16} aria-hidden="true" /><span className="store-landing-cart-label">{copy.cart}</span>
+            {cartCount > 0 && <span className="store-landing-cart-count">{cartCount}</span>}
+          </Button>
+          <span className="storefront-sr" role="status">{copy.landingCartStatus(cartCount)}</span>
+        </div>
+      </div>
     </header>
-    <main className="storefront-landing">
-      <section className="storefront-landing-hero"><div className="storefront-landing-copy"><span className="storefront-landing-open"><span aria-hidden="true" />{copy.landingOpenHours}</span><h1>{copy.landingHeading}</h1><p>{copy.landingDescription(store.name)}</p><div className="storefront-landing-actions"><Button variant="primary" onClick={actions.onOpenChat}><MessageCircle size={16} aria-hidden="true" />{copy.startShopping}</Button><Button variant="secondary" onClick={actions.onOpenCatalog}>{copy.landingCatalog}</Button><button type="button" className="storefront-link-button" onClick={actions.onOpenStorePicker}><Store size={15} aria-hidden="true" />/s/{store.slug}</button></div>
-        <div className="storefront-landing-contact"><span><MapPin size={15} aria-hidden="true" />{store.address}</span><span><Phone size={15} aria-hidden="true" />{store.phone}</span><span><Banknote size={15} aria-hidden="true" />{copy.pickupCash}</span></div>
-      </div><section className="storefront-featured-preview" aria-label={copy.featuredProducts(store.name)}><div className="storefront-preview-products">{featured.map((product) => <ProductCard key={product.id} product={product} onAdd={actions.onAddToCart} onOpen={actions.onOpenProduct} />)}</div><footer><span>{copy.publicAvailability(store.name)}</span><Button variant="ghost" onClick={actions.onOpenCatalog}>{copy.browseAll}<ArrowRight size={14} aria-hidden="true" /></Button></footer></section></section>
-      <section className="storefront-how-it-works" id="cara-belanja" aria-label={copy.landingHowTo}>
-        <article><span><MessageCircle size={17} aria-hidden="true" /></span><strong>{copy.landingStepOne}</strong><p>{copy.landingStepOneInfo}</p></article>
-        <article><span><PackageCheck size={17} aria-hidden="true" /></span><strong>{copy.landingStepTwo}</strong><p>{copy.landingStepTwoInfo}</p></article>
-        <article><span><Banknote size={17} aria-hidden="true" /></span><strong>{copy.landingStepThree}</strong><p>{copy.landingStepThreeInfo}</p></article>
+    <main id="store-landing-main" tabIndex={-1}>
+      <section className="store-landing-wrap store-landing-hero" aria-labelledby="store-landing-title" data-enter>
+        <div className="store-landing-copy">
+          <h1 id="store-landing-title">{copy.landingHeading}</h1>
+          <p>{copy.landingDescription}</p>
+          <div className="store-landing-actions">
+            <Button variant="primary" onClick={actions.onOpenCatalog}>{copy.landingCatalog}<ArrowRight size={17} aria-hidden="true" /></Button>
+            <Button variant="secondary" onClick={actions.onOpenChat}><MessageCircle size={17} aria-hidden="true" />{copy.landingChat}</Button>
+          </div>
+          {store.address && <a className="store-landing-location" href="#cara-belanja"><MapPin size={17} aria-hidden="true" />{store.address}</a>}
+        </div>
+        <div className="store-landing-image">
+          <img
+            src="/storefront/pantry-still-life.webp"
+            srcSet="/storefront/pantry-still-life-640.webp 640w, /storefront/pantry-still-life.webp 1200w"
+            sizes="(max-width: 760px) 91vw, (max-width: 900px) and (orientation: portrait) 91vw, (max-width: 1406px) 54vw, 750px"
+            alt={copy.landingPhotoAlt}
+            width="1200"
+            height="800"
+            fetchPriority="high"
+          />
+        </div>
+      </section>
+
+      {featured.length > 0 && <section className="store-landing-shelf" aria-labelledby="store-landing-products">
+        <div className="store-landing-wrap">
+          <div className="store-landing-section-heading">
+            <h2 id="store-landing-products">{copy.landingFeatured}</h2>
+            <Button variant="ghost" onClick={actions.onOpenCatalog}>{copy.landingAllProducts}<ArrowRight size={16} aria-hidden="true" /></Button>
+          </div>
+          <div className="store-landing-products">{featured.map((product) =>
+            <ProductCard key={product.id} product={product} onAdd={actions.onAddToCart} onOpen={actions.onOpenProduct} showPlaceholder={false} />
+          )}</div>
+        </div>
+      </section>}
+
+      <section className="store-landing-wrap store-landing-visit" id="cara-belanja" aria-labelledby="store-landing-how">
+        <div className="store-landing-visit-details">
+          <h2 id="store-landing-how">{copy.landingHowTo}</h2>
+          <p className="store-landing-store-name">{store.name}</p>
+          {store.address && <p>{store.address}</p>}
+          {store.hoursLabel && <p><strong>{copy.hours}</strong><br />{store.hoursLabel}</p>}
+        </div>
+        <ol className="store-landing-steps" role="list">{steps.map(({ icon: Icon, title, description }) =>
+          <li key={title}>
+            <Icon size={21} strokeWidth={1.65} aria-hidden="true" />
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </li>
+        )}</ol>
       </section>
     </main>
-    <footer className="storefront-landing-footer"><span>{copy.landingFooterName(store.name, store.slug)}</span><nav aria-label={copy.storeFooterNavigation}><button type="button" onClick={actions.onOpenOrders}>{copy.checkMyOrders}</button><button type="button" onClick={actions.onOpenStorePicker}>{copy.landingStoreInfo}</button><Link to="/staff/login">{copy.staffPortal}</Link></nav></footer>
+    <footer className="store-landing-footer">
+      <div className="store-landing-wrap store-landing-footer-inner">
+        <strong>{store.organizationName ?? store.name}</strong>
+        <nav aria-label={copy.storeFooterNavigation}>
+          <button type="button" onClick={actions.onOpenOrders}>{copy.checkMyOrders}</button>
+          <button type="button" onClick={actions.onOpenStorePicker}>{copy.landingStoreInfo}</button>
+          <Link to="/staff/login">{copy.staffPortal}</Link>
+        </nav>
+      </div>
+    </footer>
   </div>
 }
 

@@ -247,13 +247,13 @@ Detail O-A–O-K tetap di [design-audit.md](../01-ui-ux/design-audit.md); daftar
 |---|---|---|---|
 | PD-01 | Target pilot, gerai, pengguna, perangkat | Belum ada data/komitmen | Pemilik produk & pengurus |
 | PD-02 | Model organisasi/gerai dan superadmin | Scope provisioning minimum; isolasi tenant; suspend/reactivate belum final | Pemilik produk & tech lead |
-| PD-03 | Registrasi dan login sebelum order | Usulan login wajib saat konfirmasi; tamu boleh draf | Pemilik produk |
-| PD-04 | Quote TTL dan perubahan harga/stok (O-A) | Durasi belum final; re-review eksplisit | Pemilik produk & tech lead |
+| PD-03 | Registrasi dan login sebelum order | D1/D4: customer login + email terverifikasi sebelum quote; tamu boleh draf. Disetujui untuk mock frontend | Pemilik produk; production security review pending |
+| PD-04 | Quote TTL dan perubahan harga/stok (O-A) | D5: lima menit, revalidasi quote/confirm, konflik memerlukan review dan konfirmasi baru; tanpa reservasi saat quote | Pemilik produk; kontrak backend kandidat |
 | PD-05 | Slug storefront dan jumlah item (O-B/O-C) | Keputusan pengguna UX-13B: `/s/sembako-barat` kanonik untuk Unit Sembako Barat; `/s/harapan-barat` alias lama; akses order lama milik pelanggan terjaga saat gerai draf/non-publik tanpa menerima order baru. Route umum `/s/{slug}` tetap kandidat kontrak; 2 jenis produk/3 unit contoh cart. Penerapan Figma/alias belum diverifikasi | Pemilik produk & designer; G0/G1 tetap Pending |
 | PD-06 | Harga member (O-D/O-05) | Reguler default, tarif khusus terkunci | Pengurus |
-| PD-07 | Cancel/no-show/expiry (O-E) | Cancel customer sebelum prepare; siapa berwenang setelahnya, deadline dan perlakuan expiry perlu persetujuan | Pengurus & operasional |
+| PD-07 | Cancel/no-show/expiry (O-E) | D8: cancel owner hanya NEW, release sekali; post-prepare/no-show/expiry/deadline enforcement belum disetujui | Pengurus & operasional |
 | PD-08 | Stok layak dan satuan (O-F/O-H/O-09) | Pisahkan non-sellable; bilangan bulat per satuan jual; penimbangan pecahan ditunda | Pengurus & stok |
-| PD-09 | Merge cart mobile (O-G) | Verifikasi paritas dan pilihan eksplisit; tidak lintas gerai | Pemilik produk & designer |
+| PD-09 | Merge cart mobile (O-G) | D2/D3: draft lokal tujuh hari per gerai; merge eksplisit sum/guest/account, tanpa clamp/discard; revalidasi | Pemilik produk & designer |
 | PD-10 | AI limits dan provider (O-I) | Contoh 20 pesan/sesi dan timeout >45 dtk; belum menjadi SLA | Pemilik produk & tech lead |
 | PD-11 | Retur, refund, close shift, approval, laporan, role (O-J) | Rincian retur, approval, member review dan kebijakan operasional belum disetujui | Pengurus & operasional |
 | PD-12 | Tambahan barang ketika pickup (O-K) | Usulan sale langsung terpisah sampai policy disetujui | Pengurus & kasir |
@@ -287,6 +287,8 @@ Detail O-A–O-K tetap di [design-audit.md](../01-ui-ux/design-audit.md); daftar
 - Tanggal rilis, pemilik dukungan, prosedur rollback dan evaluasi pilot ditetapkan. Tidak ada klaim production-ready sebelum bukti tersedia.
 
 ## 15. Hubungan dokumen dan pengendalian perubahan
+
+**Current Stage 02 amendment:** [D1–D12 approved mock-only rules](customer-auth-checkout-approved.md) amend PR-01–07/09/19 and the decision rows above. D6/D7 preserve atomic reservations, unpaid non-revenue creation and existing cashier settlement. D9/D10 require scoped pickup verification and owner-safe histories/receipts. D11 requires idempotent recovery. Production session/reset/retention values remain proposals, unrelated policies remain blocked, and D12 does not approve G1/G2 or authorize backend implementation.
 
 PRD menjawab **mengapa, untuk siapa, apa yang harus dicapai dan bagaimana keberhasilan dinilai**. TRD menetapkan bagaimana sistem memenuhi kebutuhan secara teknis; app-flow menjelaskan langkah dan state; testing-guide memverifikasi; 01-ui-ux/implementation-plan.md menentukan urutan desain; 02-frontend/implementation-plan.md menentukan implementasi frontend; DESIGN mengatur pengalaman visual dan interaksi; backend plan mengatur implementasi Go.
 

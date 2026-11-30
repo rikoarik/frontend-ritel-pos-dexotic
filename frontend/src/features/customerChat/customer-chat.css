@@ -87,7 +87,7 @@
 .customer-chat-cart-footer > button, .customer-chat-fallback button { min-height: 44px; border: 1px solid var(--rp-border-control); border-radius: 8px; background: var(--rp-surface); }
 .customer-chat-cart-footer > button { border: 0; }
 .customer-chat-empty-cart { margin: auto; padding: 24px; text-align: center; }
-.customer-chat-empty-cart > span { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 50%; background: var(--rp-surface-muted); color: var(--rp-muted); font-size: 24px; }
+.customer-chat-empty-cart > .rp-empty-art { margin-block-end: 6px; }
 .customer-chat-empty-cart > strong { font-size: 14px; }
 .customer-chat-empty-cart p { color: var(--rp-muted); font-size: 12px; line-height: 1.5; }
 .customer-chat-empty-cart button { min-height: 40px; padding: 0 14px; border: 1px solid var(--rp-border-control); border-radius: 8px; background: var(--rp-surface); }

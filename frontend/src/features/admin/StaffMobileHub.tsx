@@ -17,7 +17,7 @@ export function StaffMobileHub({
   isCashier?: boolean
 }>) {
   return (
-    <main className="staff-mobile-hub" aria-labelledby="staff-mobile-hub-title">
+    <section className="staff-mobile-hub" aria-labelledby="staff-mobile-hub-title">
       <header className="staff-mobile-hub__header">
         <span>{storeName}</span>
         <h1 id="staff-mobile-hub-title">{adminCopy.mobileHub.title}</h1>
@@ -40,6 +40,6 @@ export function StaffMobileHub({
           </ul>
         ) : <p className="staff-mobile-hub__empty">{adminCopy.mobileHub.emptyLinks}</p>}
       </section>
-    </main>
+    </section>
   )
 }

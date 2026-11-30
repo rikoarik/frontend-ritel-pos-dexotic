@@ -11,6 +11,7 @@ import { suppliersCopy } from '../copy/suppliers'
 import { MessagePage } from './AuthPages'
 import { platformLinks, platformMobileLinks, accountLabel, getWorkspaceLinks } from './navigation'
 import type { PageProps } from './types'
+import './staff-account.css'
 
 const PlatformShell = lazy(() => import('../features/platform/shell/PlatformShell').then(({ PlatformShell }) => ({ default: PlatformShell })))
 const PlatformScreens = lazy(() => import('../features/PlatformScreens').then(({ PlatformScreens }) => ({ default: PlatformScreens })))
@@ -205,7 +206,7 @@ export function WorkspacePage({ api, session, onSignOut }: PageProps) {
         <div className="staff-account-grid">
           <Panel className="staff-account-identity">
             <div className="staff-account-hero">
-              <span className="feature-avatar staff-account-avatar" aria-hidden="true">{initials}</span>
+              <span className="staff-account-avatar" aria-hidden="true">{initials}</span>
               <div><strong>{session.name}</strong><span>{session.roleLabel}</span></div>
             </div>
             <h2>{commonCopy.staffAccount.identityHeading}</h2>
