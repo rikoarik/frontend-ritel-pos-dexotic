@@ -1,4 +1,5 @@
 export { commonCopy } from './common'
+export { marketingCopy } from './marketing'
 export { platformCopy } from './platform'
 export { adminCopy } from './admin'
 export { crmCopy } from './crm'

@@ -1,3 +1,26 @@
+# Stage 01 — Marketing landing polish & technical motif — 30 November 2026
+
+The 1440 homepage (`MKT-HM-01`), the Produk/Solusi Industri mega menus, and Band A `390/360` were polished in Figma. No frontend/backend code, RC version, or delivery gate changed. Pre-polish snapshot: **“Pre-polish Landing Page — 30 Nov 2026”** (`2427508325951239262`). Evidence and limits: [`01-ui-ux/marketing/handoff-qa-report.md`](01-ui-ux/marketing/handoff-qa-report.md) §4.
+
+- Hero `828→720`, H1 56/62, stage `790×419.7`; sample-data caption moved to the plate baseline (`123:33205`); action labels unified; closing CTA band `#EDF0F5`; dark muted copy `#A8B2C2`.
+- Motif: `Mkt/Motif · CropCorner` (`126:33420`, 4 variants) — 1px `#C9CFD9` crop marks, 12px outside the hero and showcase product plates only. No wallpaper, glow, or decorative illustration. ReactBits and 21st.dev glow/beam references reviewed and rejected.
+- Mobile: `MobileCTA` + 44px FAQ row; `MobileFAQ` 390 `370→374`; industry copy now states AI Commerce is still a pilot; pages `3168` and `3135`. Responsive `1280/1024/768` empty tails trimmed to `1640/1541/1807`.
+- Numeric verification: **302** visible text layers, **0** contrast failures, **0** text overflows, **0** stray motif instances; mega-menu backdrops resynced to the current hero/showcase (`948` high).
+- Limits: the agent image channel did not return readable renders, so PNGs were exported for user review; no independent visual review, pixel-parity claim, or page-wide RYUX audit gate line. `copy-guidelines.md` §1 and `sitemap.md` still carry the older “Bisnis berbeda. Satu platform.” hero line; product-owner confirmation is required before frontend.
+- Stopped for review. No Git commit was created.
+
+# Stage 02 — PWA setup (installable + offline shell) — 30 November 2026
+
+PWA mock-preview selesai dan siap direview. Typecheck, lint, Vitest **40 file / 251 tes**, build, dan Playwright **71/71** lulus. Detail di [`02-frontend/pwa-setup.md`](02-frontend/pwa-setup.md).
+
+- `vite-plugin-pwa ^2.0.0` + `workbox-build ^7.4.1` hanya aktif saat `build --mode mock-preview`; strategi `injectManifest`, `registerType: prompt`, precache 68 entri, runtime khusus `/storefront/*` + `NetworkOnly` `/api/*`. Manifest sengaja tidak di-precache.
+- Manifest statis `Ritel POS` (`start_url /s/harapan-pusat`, `standalone`, ikon 192/512 + maskable 512), ikon generatif dari `frontend/public/icons/pwa-icon-source.svg`, head theme/description/apple-icon, registrasi lazy PROD dengan banner `--rp-*` + salinan `commonCopy.pwa`, dan `offline.html` mandiri di-precache.
+- Verifikasi: SW `ready/active` di `http://127.0.0.1:4173/`; reload luring dan navigasi luring `/s/harapan-pusat/catalog` render dari shell precache; tidak ada `API` di precache; `warnings` build >500 kB tetap; build non-mock-preview tetap ditolak. Header HTTPS/Vercel untuk `sw.js` belum dikonfigurasi; ini bukan jaminan produksi atau parity RC 1.1. Tidak ada perubahan gate.
+
+# Stage 01 — Figma landing publik polish — 30 November 2026
+
+`UI-CU-01` desktop (`29:71851`) and mobile (`29:72085`) were rebuilt in Figma to follow the implemented editorial landing. The frames keep their 1440×900 / 390×844 viewports and both flow starting points; each now contains a full-page child (`109:32550` 1440×1800, `110:32706` 390×1833) with vertical prototype scrolling. **36** landing reactions were reattached (**19** desktop, **17** mobile). Added local `LandingProductCard` variants and seven landing text styles. `figma_lint_design`: **0 critical**; 22 warnings per frame (intentional negative tracking, heading-level inference, image-alt annotation not read, shared icon vector names, project screen-name slash, empty dividers/spacers). `figma_audit_adherence`: **86/100, 0 errors**; 55 spacing/radius properties bound; remaining hardcoded spacing is the landing-specific 80/112/54/14 px rhythm from `store-landing.css`. PNG exports were produced; independent visual review, 400% reflow and cross-browser checks were not performed. The hero photo is the existing `pantry-still-life.webp` asset; its licence record remains missing. No G1 change; design review pending.
+
 # Stage 02 — Ilustrasi empty state — 30 November 2026
 
 Empat ilustrasi asli terpasang pada mock preview. Typecheck, lint, 234 tes Vitest, build, Astryx Doctor, 67 tes E2E, dan pemeriksaan visual responsif lulus. [Bukti pengujian](02-frontend/testing-guide.md#ilustrasi-empty-state--30-november-2026).

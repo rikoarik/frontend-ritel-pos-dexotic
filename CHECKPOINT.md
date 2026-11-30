@@ -1,3 +1,37 @@
+## Marketing landing polish & technical motif · 30 November 2026
+
+- **Scope:** `MKT-HM-01` (`88:89750`), `MKT-HM-02/03/04` (`88:91814`, `88:91910`, `88:91985`), and Band A `390/360` (`88:93711`, `88:93830`) only. `2:2`, `2:3`, RC versions, frontend and backend untouched; no gate changed.
+- **Snapshot:** pre-polish `2427508325951239262`. Report: [`01-ui-ux/marketing/handoff-qa-report.md`](01-ui-ux/marketing/handoff-qa-report.md) §4.
+- **Composition:** hero `828→720`; stage `790×419.7`; sample-data caption moved to the plate baseline (`123:33205`, `570/574`); CTA labels unified; closing CTA `#EDF0F5`; dark muted copy `#A8B2C2`; mobile `MobileCTA` + 44px FAQ row; `MobileFAQ` `370→374`; industry copy now marks AI Commerce as a pilot; mobile `3168/3135`; responsive tails `1640/1541/1807`.
+- **Motif:** `Mkt/Motif · CropCorner` set `126:33420` (TL/TR/BR/BL variants, `24×24`, 1px `#C9CFD9`, 12px offset). Instanced only on the hero plate `122:33187` and showcase plate `122:33196`; spec in `DESIGN.md` §5. ReactBits and 21st.dev glow/beam references rejected; an earlier 20px logo-node mark was removed as it read like a checkbox/copy icon.
+- **Verified numerically:** 302 text layers, 0 contrast failures, 0 text overflows, 0 stray motifs; mega backdrops resynced to the current hero/showcase (`948` high, H1 56); crop gaps 12px.
+- **Limits:** agent image channel returned no readable renders; PNGs exported for reviewer, no independent visual/pixel-parity review. The page-wide RYUX Figma audit gate line was not run. `copy-guidelines.md` §1 and `sitemap.md` still carry the older “Bisnis berbeda. Satu platform.” hero line — needs product-owner confirmation before frontend.
+- **Next:** review the live frames; no commit. Do not advance to product/demo pages or frontend implementation.
+
+## PWA setup mock-preview · 30 November 2026
+
+- **Baseline:** `main` saat ini (belum commit PWA). Perubahan PWA terbatas pada `frontend/index.html`, `frontend/package{,-lock}.json`, `frontend/vite.config.ts`, `frontend/src/{main.tsx,vite-env.d.ts,sw.ts,pwa.ts,pwa.css,copy/common.ts}`, `frontend/public/{manifest.webmanifest,offline.html,icons/}`, `frontend/tests/e2e/pwa.spec.ts`, dan dokumen handoff. Tidak menyentuh backend, gate, atau fixture.
+- **Keputusan kunci:** `vite-plugin-pwa` `injectManifest` + `registerType: prompt` hanya di `build --mode mock-preview`; manifest statis (tidak di-precache); runtime `CacheFirst` khusus `/storefront/*`, `NetworkOnly` untuk `/api/*`; registrasi lazy PROD + banner update pakai token `--rp-*` dan salinan `commonCopy.pwa`.
+- **Verifikasi:** typecheck/lint PASS; Vitest **40/251**; build PASS `PWA v2.0.0 injectManifest precache 68 entri (2.303,58 KiB)`; Playwright **71/71 PASS** (termasuk 3 tes `pwa.spec.ts`); SW aktif scope `127.0.0.1:4173`, audit cache `hasApi:false / hasOffline:true / hasManifest:false`, reload luring + navigasi luring render shell precache. Build non-mock-preview tetap ditolak stage guard; peringatan chunk >500 kB tetap.
+- **Batasan:** header HTTPS/Vercel untuk `sw.js` belum dikonfigurasi; bukan jaminan produksi atau parity historis RC 1.1. Detail: [`02-frontend/pwa-setup.md`](02-frontend/pwa-setup.md).
+- **Commit/push:** belum dilakukan — menunggu review. Berhenti untuk review; tidak ada perubahan gate.
+
+## Figma polish pass · 30 November 2026
+
+- **Scope:** live product pages in `Ritel POS — UI/UX` (`e7EEYLU4Z3V6CxIwEXPoXw`): foundations, Platform Admin and Staff Admin. Landing/marketing sections (`86:*`) and `UI-CU-01` frames were excluded.
+- **File hygiene:** eight unused scratch layers were stacked at `0,0` and `2544,6900`, covering the color-token and Astryx component sections. Moved to a labelled `99 — Scratch & Deprecated (Not for Review)` section; nothing deleted. Palette section `2:1121` is fully visible again.
+- **State defect:** 22 Reports tab bars / 198 tab instances had 36 px height with their indicator at `y=40`, so active underlines were clipped. Restored to 42 px; **56 active tabs, 0 clipped**.
+- **Copy:** 144 text layers across both product pages. Removed `Snapshot`, `Stock Ledger`/`Ledger`, `Terkunci Atomik`, `Approval`, `Checkout`, `slug` and truncated `KSU-ANG...`/`AMB-...` placeholders; replaced internal locking/policy notes and `Sinkron` customer language. **0 banned terms remain** in the reviewed pages. `Loket` → `Siap` and `Aktif` → `Diproses` on the order queue.
+- **Verification:** targeted visual review at 1440/1280/1024/768/390/360; 0 font/write errors; before/after evidence in [`01-ui-ux/figma-polish-evidence/`](01-ui-ux/figma-polish-evidence/) (6 before, 13 after).
+- **Residual:** hairline border contrast, 11 px labels without text styles, mixed `#0F1729`/`#171A20` scrims. Intentionally not changed without design-system and frontend-parity approval. Static review only; no historical RC 1.1 comparison.
+- **Report:** [`01-ui-ux/figma-polish-report.md`](01-ui-ux/figma-polish-report.md). No delivery gate changed; review required before continuing.
+
+## Figma landing publik polish · 30 November 2026
+
+- `UI-CU-01` desktop (`29:71851`) and mobile (`29:72085`) were rebuilt to the implemented editorial landing. Each keeps its stated viewport and flow starting point and contains a full-page child (`109:32550` 1440×1800, `110:32706` 390×1833) with vertical prototype scrolling. **36** landing reactions were reattached (**19** desktop, **17** mobile).
+- Added local `LandingProductCard` variants (Desktop 311×190, Mobile 173×196) and seven landing text styles. `figma_lint_design`: **0 critical** / 22 warnings per frame. `figma_audit_adherence`: **86/100, 0 errors**; 55 spacing/radius properties bound; remaining hardcoded spacing is the documented 80/112/54/14 px landing rhythm.
+- Open: independent visual review, 400% reflow, cross-browser checks, and the hero photo's source/licence record. The image has an alt annotation, which the linter does not read. No G1 change; stop for design review.
+
 ## Audit visual lanjutan Stage 02 · 30 November 2026
 
 - [Plan audit Figma dan matriks per screen](02-frontend/figma-parity-plan.md) mencatat bukti yang bisa dipakai, gap POS dan Hub Tugas, serta keadaan yang masih harus dibandingkan.

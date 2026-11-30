@@ -1,3 +1,20 @@
+# Stage 01 — Marketing landing polish & technical motif — 30 November 2026
+
+- [x] Snapshot the pre-polish landing (`2427508325951239262`) and audit the 1440 homepage, mega menus, and 390/360 bands for geometry, contrast, overflow, and stray layers.
+- [x] Refine hero (`828→720`, H1 56/62, stage `790×419.7`), unify `Minta Demo` / `Lihat Demo Interaktif`, set the closing CTA band to `#EDF0F5`, and move the sample-data caption to the plate baseline.
+- [x] Build `Mkt/Motif · CropCorner` (`126:33420`) with TL/TR/BR/BL variants and apply 12px crop marks only to the hero and showcase product plates; remove the earlier 20px logo-node marks.
+- [x] Resync both mega-menu hero backdrops to the current hero + showcase (`948`, H1 56, caption and crop frame present).
+- [x] Polish mobile 390/360: `MobileCTA`, 44px FAQ row, `MobileFAQ` `370→374`, honest AI Commerce pilot copy; trim empty responsive tails to `1640/1541/1807`.
+- [x] Verify numerically: 302 text layers, 0 contrast failures, 0 text overflows, 0 stray motifs; record the limits of visual review.
+- [x] Update `DESIGN.md` (§5 motif), `page-component-registry.md`, `handoff-qa-report.md`, `PROGRESS.md`, `CHECKPOINT.md`, and this task file.
+- [ ] Review the live landing and mega-menu frames; confirm the canonical hero line against `copy-guidelines.md` §1 / `sitemap.md`. Do not start product/demo pages or frontend implementation.
+
+# Stage 02 — PWA setup (installable + offline shell) — 30 November 2026
+
+- [x] Tambah `vite-plugin-pwa ^2.0.0` + `workbox-build ^7.4.1` dan konfigurasi `injectManifest` + `prompt` hanya di `build --mode mock-preview`.
+- [x] Tambah manifest statis, ikon 192/512/maskable 512 dari sumber SVG, meta head, registrasi lazy PROD dengan banner update `--rp-*`, dan `offline.html` di-precache.
+- [x] Verifikasi typecheck/lint, 251 Vitest, 71/71 Playwright (3 tes PWA), SW aktif dan offline shell hidup; dokumentasi di `02-frontend/pwa-setup.md`.
+
 # Stage 02 — Ilustrasi empty state — 30 November 2026
 
 - [x] Pasang ilustrasi keranjang, pencarian, pesanan, dan bantuan pada empty state yang relevan.
@@ -239,3 +256,8 @@ FE-07+ is paused. No backend or feature expansion is assigned.
 - [x] Add customer deep-link rewrites for the Vercel project rooted at `frontend/`.
 - [x] Verify the mock-preview build and shop-entry regression in Chromium.
 - [ ] Verify the direct store URL after a Vercel deployment is approved.
+
+## Figma landing polish
+
+- [x] Rebuild `UI-CU-01` desktop/mobile in Figma to follow the implemented editorial landing; preserve frame IDs/flow starts, add full-page scroll children, and reattach 36 landing reactions.
+- [ ] Review the Figma landing visually and record the hero photo licence/source before `G1`.

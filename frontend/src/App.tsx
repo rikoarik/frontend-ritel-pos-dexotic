@@ -9,6 +9,7 @@ import { SignIn, SessionRequired, MessagePage, WorkspacePicker } from './app/Aut
 import './application/application.css'
 
 const CustomerWorkspace = lazy(() => import('./app/CustomerWorkspace').then(({ CustomerWorkspace }) => ({ default: CustomerWorkspace })))
+const MarketingLanding = lazy(() => import('./features/marketing/LandingPage').then(({ LandingPage }) => ({ default: LandingPage })))
 const PlatformPage = lazy(() => import('./app/WorkspacePages').then(({ PlatformPage }) => ({ default: PlatformPage })))
 const WorkspacePage = lazy(() => import('./app/WorkspacePages').then(({ WorkspacePage }) => ({ default: WorkspacePage })))
 
@@ -18,11 +19,13 @@ export function AppRoutes({ api }: { api: CandidateApi & CustomerPreviewApi & Cu
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const previousPath = useRef(pathname)
+  const landingStore = api.customerPreview.stores()[0]
+  const landingProducts = api.customerPreview.products(landingStore?.slug ?? 'harapan-pusat')
 
   useEffect(() => {
     if (previousPath.current === pathname) return
     previousPath.current = pathname
-    const target = document.getElementById('main-content') ?? document.getElementById('auth-title') ?? document.getElementById('customer-auth-title') ?? document.querySelector<HTMLElement>('h1')
+    const target = document.getElementById('main-content') ?? document.getElementById('auth-title') ?? document.getElementById('customer-auth-title') ?? document.getElementById('mkt-hero-title') ?? document.querySelector<HTMLElement>('h1')
     if (target) {
       target.tabIndex = -1
       target.focus({ preventScroll: true })
@@ -40,6 +43,7 @@ export function AppRoutes({ api }: { api: CandidateApi & CustomerPreviewApi & Cu
   return (
     <Suspense fallback={<PageSkeleton variant="page" label={commonCopy.loading} />}>
     <Routes>
+      <Route path="/" element={<MarketingLanding products={landingProducts} onRequestDemo={() => navigate('/staff/login')} onOpenDemo={() => navigate(landingStore ? `/s/${landingStore.slug}/chat` : '/stores')} onOpenProduct={(id) => navigate(landingStore ? `/s/${landingStore.slug}/products/${encodeURIComponent(id)}` : '/stores')} />} />
       <Route path="/staff/login" element={<SignIn api={api} session={session} onSignIn={setSession} signedOut={signedOut} onClearSignedOut={() => setSignedOut(false)} />} />
       <Route path="/select-workspace" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePicker {...props} /></SessionRequired>} />
       <Route path="/platform/*" element={<SessionRequired session={session} signedOut={signedOut}><PlatformPage {...props} /></SessionRequired>} />

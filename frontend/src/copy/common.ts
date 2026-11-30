@@ -1,6 +1,8 @@
 export const commonCopy = {
   loading: 'Memuat halaman…',
   dash: '—',
+  productImagePending: 'Pratinjau pratinjau produk dengan data contoh.',
+  stageImagePending: 'Pratinjau produk dengan data contoh.',
   actions: {
     backToList: 'Kembali ke Daftar',
     backToOverview: 'Kembali ke Ringkasan',
@@ -11,6 +13,8 @@ export const commonCopy = {
     resetFilter: 'Reset Filter',
     review: 'Tinjau',
     saveChanges: 'Simpan Perubahan',
+    previousPage: 'Sebelumnya',
+    nextPage: 'Berikutnya',
     signIn: 'Masuk',
     signOut: 'Keluar',
     signOutAccount: 'Keluar akun',
@@ -35,8 +39,8 @@ export const commonCopy = {
     platformSubtitle: 'Operator Lintas Organisasi',
     workspaceBrandFallback: 'Ruang Kerja',
     workspaceSubtitle: 'Workspace Gerai',
-    authBrandTitle: 'Portal Operasional Ritel',
-    authBrandSubtitle: 'Masuk Staf & Operator Terdaftar',
+    authBrandTitle: 'KSU Harapan',
+    authBrandSubtitle: 'Workspace Gerai',
     switchStoreAria: 'Pindah gerai',
     storePickerHeading: (organizationName?: string) => organizationName
       ? `Pilih gerai aktif · ${organizationName}`
@@ -63,7 +67,7 @@ export const commonCopy = {
     platformOverviewMobileTitle: 'Ringkasan Platform',
   },
   auth: {
-    signInTitle: 'Masuk ke Ruang Kerja',
+    signInTitle: 'Masuk Staf & Operator',
     signInDescription: 'Gunakan akun staf atau operator yang terdaftar.',
     emailLabel: 'Email',
     emailPlaceholder: 'nama@organisasi.id',
@@ -86,13 +90,13 @@ export const commonCopy = {
     noAccessibleStores: 'Belum ada gerai yang dapat diakses oleh akun ini.',
   },
   staffAccount: {
-    title: 'Akun Staf',
-    description: 'Informasi akun dan ruang kerja yang sedang digunakan.',
+    title: 'Pengaturan Akun Saya',
+    description: 'Kelola profil pribadi, kata sandi masuk, dan sesi perangkat aktif Anda.',
     identityHeading: 'Identitas akun',
-    accessHeading: 'Akses ruang kerja',
-    nameLabel: 'Nama',
+    accessHeading: 'Gerai dalam Kewenangan Anda',
+    nameLabel: 'Nama Lengkap',
     roleLabel: 'Peran aktif',
-    emailLabel: 'Email masuk',
+    emailLabel: 'Email Masuk',
     readOnlyNote: 'Informasi ini ditampilkan sesuai sesi aktif.',
   },
   navGroups: {
@@ -103,7 +107,7 @@ export const commonCopy = {
     operations: 'Operasional Gerai',
     reportsAndControl: 'Laporan & Kontrol',
     customersAndMembers: 'Pelanggan & Anggota',
-  },
+  } as const,
   navLabels: {
     overview: 'Ringkasan',
     platformAnalytics: 'Analitik Platform',
@@ -126,6 +130,7 @@ export const commonCopy = {
     productsAndStock: 'Produk & Stok',
     inventoryBalances: 'Saldo Inventori',
     stocktakes: 'Opname Stok',
+    hub: 'Hub Tugas Staf',
     suppliers: 'Pemasok',
     reports: 'Laporan',
     settings: 'Pengaturan',
@@ -169,5 +174,9 @@ export const commonCopy = {
     closeToast: 'Tutup notifikasi',
     loadErrorTitle: 'Data belum dapat dimuat',
     loadErrorBody: 'Periksa koneksi Anda lalu coba muat ulang data ini.',
+  },
+  pwa: {
+    updateAvailable: 'Versi baru tersedia.',
+    reload: 'Muat Ulang',
   },
 } as const
