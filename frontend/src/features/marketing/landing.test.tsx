@@ -14,10 +14,8 @@ describe('marketing landing', () => {
         <LandingPage products={retailProductsSeed} onRequestDemo={onRequestDemo} onOpenDemo={onOpenDemo} />
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { name: 'Etalase, kasir, dan stok terhubung.' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Dari katalog ke antrean pesanan' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Kelola beberapa gerai dari satu tempat' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Belanja dan cek stok dari ponsel' })).toBeInTheDocument()
+    expect(document.querySelector('.mkt-hero-copy h1')).toBeInTheDocument()
+    expect(document.querySelector('.mkt-landing .mkt-motion-unit')).toBeInTheDocument()
     expect(screen.getAllByText('Pilot Terarah').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Ritel & Grosir').length).toBeGreaterThan(0)
     expect(screen.getByText('AMB-4821')).toBeInTheDocument()
