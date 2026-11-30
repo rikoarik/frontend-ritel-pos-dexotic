@@ -81,4 +81,26 @@ describe('customer shopping chat feature', () => {
     expect(screen.queryByRole('dialog', { name: 'Keranjang Bersama' })).not.toBeInTheDocument()
     expect(trigger).toHaveFocus()
   })
+
+  it('shows assistant thinking indicator while busy and hides it once reply arrives', () => {
+    const { rerender, props } = setup({
+      busy: true,
+      messages: [{ id: 'c1', role: 'customer', text: 'Cari beras 5 kg' }],
+    })
+    expect(screen.getByRole('status')).toHaveTextContent('Memeriksa katalog & stok gerai…')
+    expect(screen.getByRole('textbox', { name: 'Pesan untuk asisten belanja' })).toBeDisabled()
+
+    rerender(
+      <ShoppingChat
+        {...props}
+        busy={false}
+        messages={[
+          { id: 'c1', role: 'customer', text: 'Cari beras 5 kg' },
+          { id: 'a1', role: 'assistant', text: 'Saya menemukan 1 produk yang cocok.' },
+        ]}
+      />,
+    )
+    expect(screen.queryByText('Memeriksa katalog & stok gerai…')).not.toBeInTheDocument()
+    expect(screen.getByText('Saya menemukan 1 produk yang cocok.')).toBeInTheDocument()
+  })
 })

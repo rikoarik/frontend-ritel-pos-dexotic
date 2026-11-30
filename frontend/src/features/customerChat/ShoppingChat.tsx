@@ -1,4 +1,18 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import {
+  AlertTriangle,
+  ClipboardList,
+  Minus,
+  PackageCheck,
+  Plus,
+  Search,
+  SendHorizontal,
+  ShoppingBag,
+  ShoppingCart,
+  Sparkles,
+  Store,
+  X,
+} from 'lucide-react'
 import { customerChatCopy as copy } from '../../copy/customerChat'
 import type { ChatDraftLine, ChatMessage, ChatProduct, ShoppingChatProps, SharedCartLine } from './types'
 import { useModalFocus } from '../../design/useModalFocus'
@@ -7,6 +21,8 @@ import './customer-chat.css'
 
 const money = (amount: number) => `Rp ${new Intl.NumberFormat('id-ID').format(amount)}`
 const lineTotal = (line: SharedCartLine) => line.product.price * line.quantity
+
+const promptIcons = [Search, ClipboardList, PackageCheck, ShoppingBag] as const
 
 function ProductChoice({ product, selected, onSelect }: Readonly<{ product: ChatProduct; selected: boolean; onSelect: () => void }>) {
   return <article className="customer-chat-choice">
@@ -43,7 +59,10 @@ function Message({ message, storeName, onSelectProduct, onAddDraft }: Readonly<{
   message: ChatMessage; storeName: string; onSelectProduct: (id: string) => void; onAddDraft: (lines: readonly ChatDraftLine[]) => void
 }>) {
   return <article className={`customer-chat-message customer-chat-message--${message.role}`}>
-    <div className="customer-chat-message-label">{message.role === 'customer' ? copy.you : copy.assistant}</div>
+    <div className="customer-chat-message-label">
+      {message.role === 'assistant' && <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />}
+      <span>{message.role === 'customer' ? copy.you : copy.assistant}</span>
+    </div>
     <p>{message.text}</p>
     {!!message.productChoices?.length && <div className="customer-chat-choices">{message.productChoices.map(product => <ProductChoice key={product.id} product={product} selected={product.id === message.selectedProductId} onSelect={() => onSelectProduct(product.id)} />)}</div>}
     {!!message.draftLines?.length && <DraftCard lines={message.draftLines} storeName={storeName} onAdd={onAddDraft} />}
@@ -60,8 +79,8 @@ function Cart({ cartLines: lines, store, onChangeQty, onRemoveLine, onContinueCh
     {lines.length ? <div className="customer-chat-cart-lines">{lines.map(line => <article key={line.product.id}>
       {line.product.imageUrl && <img src={line.product.imageUrl} alt="" />}
       <div className="customer-chat-cart-detail"><strong>{line.product.name}</strong><small>{money(line.product.price)} / {line.product.unit}</small>
-        <div className="customer-chat-stepper"><button aria-label={copy.decrease(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, Math.max(0, line.quantity - 1))}>−</button><span>{line.quantity}</span><button aria-label={copy.increase(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, line.quantity + 1)}>+</button></div>
-      </div><div className="customer-chat-cart-price"><b>{money(lineTotal(line))}</b><button type="button" aria-label={copy.remove(line.product.name)} onClick={() => onRemoveLine(line.product.id)}>×</button></div>
+        <div className="customer-chat-stepper"><button aria-label={copy.decrease(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, Math.max(0, line.quantity - 1))}><Minus size={14} strokeWidth={1.7} aria-hidden="true" /></button><span>{line.quantity}</span><button aria-label={copy.increase(line.product.name)} type="button" onClick={() => onChangeQty(line.product.id, line.quantity + 1)}><Plus size={14} strokeWidth={1.7} aria-hidden="true" /></button></div>
+      </div><div className="customer-chat-cart-price"><b>{money(lineTotal(line))}</b><button type="button" aria-label={copy.remove(line.product.name)} onClick={() => onRemoveLine(line.product.id)}><X size={15} strokeWidth={1.7} aria-hidden="true" /></button></div>
     </article>)}</div> : <div className="customer-chat-empty-cart"><EmptyStateArtwork kind="cart" compact /><strong>{copy.cartEmptyTitle}</strong><p>{copy.cartEmptyBody}</p><button type="button" onClick={onOpenCatalog}>{copy.openCatalog}</button></div>}
     {lines.length > 0 && <div className="customer-chat-cart-footer"><div className="customer-chat-pickup">{copy.storePickup(storeName)}</div><div className="customer-chat-cart-total"><span>{copy.totalEstimate}</span><strong>{money(total)}</strong></div><button className="customer-chat-primary" type="button" onClick={onContinueCheckout}>{copy.continueCheckout}</button></div>}
     <div className="customer-chat-mobile-cart"><strong>{copy.viewCart(count, money(total))}</strong><button type="button" onClick={onOpenCatalog}>{copy.cart}</button></div>
@@ -71,8 +90,16 @@ function Cart({ cartLines: lines, store, onChangeQty, onRemoveLine, onContinueCh
 export function ShoppingChat(props: ShoppingChatProps) {
   const [draft, setDraft] = useState('')
   const [cartOpen, setCartOpen] = useState(false)
+  const threadEndRef = useRef<HTMLDivElement>(null)
   const closeCart = () => setCartOpen(false)
   const cartDrawerRef = useModalFocus<HTMLDivElement>(closeCart, cartOpen)
+
+  useEffect(() => {
+    if (props.messages.length > 0 || props.busy) {
+      threadEndRef.current?.scrollIntoView?.({ block: 'end' })
+    }
+  }, [props.messages.length, props.busy])
+
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const text = draft.trim()
@@ -80,22 +107,80 @@ export function ShoppingChat(props: ShoppingChatProps) {
   }
   const total = props.cartLines.reduce((sum, line) => sum + lineTotal(line), 0)
   const count = props.cartLines.reduce((sum, line) => sum + line.quantity, 0)
+  const firstCustomerPrompt = props.messages.find((message) => message.role === 'customer')?.text
+
   return <main className="customer-chat-shell">
-    <header className="customer-chat-topbar"><div className="customer-chat-store"><span aria-hidden="true">⌂</span><div><strong>{props.store.name}</strong><small>{props.store.isOpen ? copy.storeOpen : copy.storeClosed} · {props.store.hours}</small></div></div>
+    <header className="customer-chat-topbar">
+      <div className="customer-chat-store">
+        <span aria-hidden="true"><Store size={18} strokeWidth={1.7} /></span>
+        <div><strong>{props.store.name}</strong><small>{props.store.isOpen ? copy.storeOpen : copy.storeClosed} · {props.store.hours}</small></div>
+      </div>
       <nav aria-label={copy.navigationLabel}><button type="button" aria-current="page">{copy.chatTab}</button><button type="button" onClick={props.onOpenCatalog}>{copy.catalogTab}</button><button type="button" onClick={props.onOpenOrders} disabled={!props.onOpenOrders}>{copy.ordersTab}</button><button type="button" onClick={props.onOpenAccount} disabled={!props.onOpenAccount}>{copy.accountTab}</button></nav>
-      {props.customerName ? <span className="customer-chat-user">{props.customerName}</span> : <button type="button" className="customer-chat-signin" onClick={props.onSignIn} disabled={!props.onSignIn}>{copy.signIn}</button>}
-      <button type="button" className="customer-chat-header-cart" onClick={() => setCartOpen(value => !value)}>{copy.cart} ({count})</button>
+      <div className="customer-chat-actions">
+        {props.customerName ? <span className="customer-chat-user">{props.customerName}</span> : <button type="button" className="customer-chat-signin" onClick={props.onSignIn} disabled={!props.onSignIn}>{copy.signIn}</button>}
+        <button type="button" className="customer-chat-header-cart" onClick={() => setCartOpen(value => !value)}>
+          <ShoppingCart size={15} strokeWidth={1.8} aria-hidden="true" />
+          <span>{copy.cart} ({count})</span>
+        </button>
+      </div>
     </header>
     <div className="customer-chat-layout">
-      <aside className="customer-chat-history"><button type="button" onClick={props.onNewConversation}>＋ {copy.sidebarNewConversation}</button><strong>{copy.sidebarHistory}</strong><div>{copy.historyToday}</div><footer><span aria-hidden="true">●</span> {props.store.name}<small>{props.store.hours}</small><small>{props.store.address} · {copy.storeFooterPayment}</small></footer></aside>
+      <aside className="customer-chat-history">
+        <button type="button" onClick={props.onNewConversation}><Plus size={15} strokeWidth={1.8} aria-hidden="true" /><span>{copy.sidebarNewConversation}</span></button>
+        <strong>{copy.sidebarHistory}</strong>
+        <div className="customer-chat-history-group">
+          <span>{copy.historyToday}</span>
+          {firstCustomerPrompt ? (
+            <p className="customer-chat-history-active" title={firstCustomerPrompt}>{firstCustomerPrompt}</p>
+          ) : (
+            <p className="customer-chat-history-empty">{copy.historyEmpty}</p>
+          )}
+        </div>
+        <footer>
+          <div className="customer-chat-footer-head"><span className="customer-chat-status-dot" aria-hidden="true" /><strong>{props.store.name}</strong></div>
+          <small>{props.store.hours}</small>
+          <small>{props.store.address} · {copy.storeFooterPayment}</small>
+        </footer>
+      </aside>
       <section className="customer-chat-conversation" aria-label={copy.chatTab}>
-        {props.status === 'unavailable' ? <div className="customer-chat-fallback" role="status"><span aria-hidden="true">⌁</span><small>{copy.unavailableBadge}</small><h1>{copy.unavailableTitle}</h1><p>{copy.unavailableBody}</p><div><button className="customer-chat-primary" type="button" onClick={props.onOpenCatalog}>{copy.continueCatalog}</button><button type="button" onClick={props.onRetry}>{copy.retry}</button></div></div> : props.messages.length === 0 ? <div className="customer-chat-welcome"><span aria-hidden="true">✧</span><h1>{copy.emptyTitle}</h1><p>{copy.emptyDescription(props.store.name)} ({copy.storeOpen} {props.store.hours}).</p>
-          <div className="customer-chat-prompts">{copy.quickPrompts.map(prompt => <button key={prompt.title} type="button" onClick={() => props.onPrompt(prompt.title)}><strong>✧ {prompt.title}</strong><small>{prompt.detail}</small></button>)}</div><small className="customer-chat-official-note">{copy.officialDataNote} {props.store.name} · {copy.mockModeNote}</small></div> : <div className="customer-chat-thread" aria-live="polite">{props.messages.map(message => <Message key={message.id} message={message} storeName={props.store.name} onSelectProduct={props.onSelectProduct} onAddDraft={props.onAddDraft} />)}</div>}
-        {props.status !== 'unavailable' && <form className="customer-chat-composer rp-input-shell" onSubmit={submit}><label className="customer-chat-sr-only" htmlFor="customer-chat-input">{copy.composerLabel}</label><input id="customer-chat-input" value={draft} onChange={event => setDraft(event.currentTarget.value)} placeholder={copy.composerPlaceholder} disabled={props.busy} /><button type="submit" aria-label={copy.send} disabled={!draft.trim() || props.busy}>➤</button><small>{copy.storePickup(props.store.name)} · {props.store.address}</small></form>}
+        {props.status === 'unavailable' ? <div className="customer-chat-fallback" role="status"><span aria-hidden="true"><AlertTriangle size={22} strokeWidth={1.7} /></span><small>{copy.unavailableBadge}</small><h1>{copy.unavailableTitle}</h1><p>{copy.unavailableBody}</p><div><button className="customer-chat-primary" type="button" onClick={props.onOpenCatalog}>{copy.continueCatalog}</button><button type="button" onClick={props.onRetry}>{copy.retry}</button></div></div> : props.messages.length === 0 && !props.busy ? <div className="customer-chat-welcome"><span aria-hidden="true"><Sparkles size={22} strokeWidth={1.7} /></span><h1>{copy.emptyTitle}</h1><p>{copy.emptyDescription(props.store.name)} ({copy.storeOpen} {props.store.hours}).</p>
+          <div className="customer-chat-prompts">{copy.quickPrompts.map((prompt, index) => {
+            const PromptIcon = promptIcons[index] ?? Sparkles
+            return <button key={prompt.title} type="button" onClick={() => props.onPrompt(prompt.title)}><strong><PromptIcon size={14} strokeWidth={1.8} aria-hidden="true" /><span>{prompt.title}</span></strong><small>{prompt.detail}</small></button>
+          })}</div><small className="customer-chat-official-note">{copy.officialDataNote} {props.store.name} · {copy.mockModeNote}</small></div> : <div className="customer-chat-thread" aria-live="polite">
+            {props.messages.map(message => <Message key={message.id} message={message} storeName={props.store.name} onSelectProduct={props.onSelectProduct} onAddDraft={props.onAddDraft} />)}
+            {props.busy && (
+              <article className="customer-chat-message customer-chat-message--assistant customer-chat-thinking" role="status">
+                <div className="customer-chat-message-label">
+                  <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{copy.assistant}</span>
+                </div>
+                <div className="customer-chat-thinking-body">
+                  <span className="customer-chat-dots" aria-hidden="true">
+                    <span className="customer-chat-dot" />
+                    <span className="customer-chat-dot" />
+                    <span className="customer-chat-dot" />
+                  </span>
+                  <span className="customer-chat-thinking-label">{copy.assistantThinking}</span>
+                </div>
+              </article>
+            )}
+            <div ref={threadEndRef} aria-hidden="true" />
+          </div>}
+        {props.status !== 'unavailable' && (
+          <div className="customer-chat-composer-wrap">
+            <form className="customer-chat-composer rp-input-shell" onSubmit={submit}>
+              <label className="customer-chat-sr-only" htmlFor="customer-chat-input">{copy.composerLabel}</label>
+              <input id="customer-chat-input" value={draft} onChange={event => setDraft(event.currentTarget.value)} placeholder={copy.composerPlaceholder} disabled={props.busy} />
+              <button type="submit" aria-label={copy.send} disabled={!draft.trim() || props.busy}><SendHorizontal size={16} strokeWidth={1.9} aria-hidden="true" /></button>
+            </form>
+            <small className="customer-chat-composer-note">{copy.storePickup(props.store.name)} · {props.store.address}</small>
+          </div>
+        )}
       </section>
       <Cart cartLines={props.cartLines} store={props.store} onChangeQty={props.onChangeQty} onRemoveLine={props.onRemoveLine} onContinueCheckout={props.onContinueCheckout} onOpenCatalog={props.onOpenCatalog} />
     </div>
     <div className="customer-chat-mobile-bar"><strong>{copy.viewCart(count, money(total))}</strong><button type="button" onClick={() => setCartOpen(true)}>{copy.cart}</button></div>
-    {cartOpen && <div ref={cartDrawerRef} className="customer-chat-cart-overlay" role="dialog" aria-modal="true" aria-label={copy.cartTitle} tabIndex={-1}><button type="button" aria-label={copy.closeCart} onClick={closeCart}>×</button><Cart cartLines={props.cartLines} store={props.store} onChangeQty={props.onChangeQty} onRemoveLine={props.onRemoveLine} onContinueCheckout={props.onContinueCheckout} onOpenCatalog={props.onOpenCatalog} /></div>}
+    {cartOpen && <div ref={cartDrawerRef} className="customer-chat-cart-overlay" role="dialog" aria-modal="true" aria-label={copy.cartTitle} tabIndex={-1}><button type="button" aria-label={copy.closeCart} onClick={closeCart}><X size={18} strokeWidth={1.8} aria-hidden="true" /></button><Cart cartLines={props.cartLines} store={props.store} onChangeQty={props.onChangeQty} onRemoveLine={props.onRemoveLine} onContinueCheckout={props.onContinueCheckout} onOpenCatalog={props.onOpenCatalog} /></div>}
   </main>
 }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, MapPin, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import { AuthShell, Button } from '../design'
@@ -74,6 +74,11 @@ function StoreRoutes({ api, preview, session, onSessionExpired }: { api: Custome
   const activeProductId = location.pathname.match(/\/products\/([^/]+)/)?.[1]
   const activeProduct = products.find((product) => product.id === activeProductId)
   const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [chatBusy, setChatBusy] = useState(false)
+  const chatTimer = useRef<number | null>(null)
+  useEffect(() => () => {
+    if (chatTimer.current !== null) window.clearTimeout(chatTimer.current)
+  }, [])
   const actions: StorefrontActions = {
     accountLabel: session ? copy.navAccount : undefined,
     onOpenStorePicker: () => navigate('/stores'),
@@ -93,6 +98,7 @@ function StoreRoutes({ api, preview, session, onSessionExpired }: { api: Custome
   }))
   const cartLines = cart.map((line) => ({ product: chatProducts.find((product) => product.id === line.productId)!, quantity: line.quantity }))
   function sendChat(text: string) {
+    if (chatBusy) return
     const normalized = text.toLocaleLowerCase('id')
     const matches = chatProducts.filter((product) => {
       if (product.id === 'myk-grg-2l' && !/\b2\s*l\b/.test(normalized)) return false
@@ -104,7 +110,14 @@ function StoreRoutes({ api, preview, session, onSessionExpired }: { api: Custome
     const assistantMessage: ChatMessage = matches.length
       ? { id: `assistant-${Date.now()}`, role: 'assistant', text: copy.chatFoundMatches(matches.length), productChoices: matches, draftLines }
       : { id: `assistant-${Date.now()}`, role: 'assistant', text: copy.chatNoMatch }
-    setMessages((current) => [...current, customerMessage, assistantMessage])
+    setMessages((current) => [...current, customerMessage])
+    setChatBusy(true)
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    chatTimer.current = window.setTimeout(() => {
+      setMessages((current) => [...current, assistantMessage])
+      setChatBusy(false)
+      chatTimer.current = null
+    }, reduced ? 40 : 420)
   }
   if (slug === 'harapan-barat') return <Navigate replace to={location.pathname.replace('/s/harapan-barat', '/s/sembako-barat') + location.search} />
   if (!store) return <UnknownStoreScreen onFindStore={() => navigate('/stores')} />
@@ -118,7 +131,7 @@ function StoreRoutes({ api, preview, session, onSessionExpired }: { api: Custome
     <Route path="" element={<PublicLandingScreen store={store} products={products} cart={cart} actions={actions} />} />
     <Route path="catalog" element={<StoreCatalogScreen store={store} products={products} cart={cart} actions={actions} />} />
     <Route path="products/:productId" element={activeProduct ? <ProductDetailScreen product={activeProduct} storeName={store.name} onBack={actions.onOpenCatalog} onAdd={actions.onAddToCart} /> : <UnknownStoreScreen onFindStore={actions.onOpenCatalog} />} />
-    <Route path="chat" element={<ShoppingChat store={{ name: store.name, hours: store.hoursLabel ?? '', address: store.address ?? '', isOpen: true }} messages={messages} cartLines={cartLines} onSend={sendChat} onPrompt={sendChat} onSelectProduct={(id) => setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, selectedProductId: id, draftLines: [{ product: chatProducts.find((item) => item.id === id)!, quantity: requestedQuantity(current.at(-2)?.text.toLocaleLowerCase('id') ?? '', chatProducts.find((item) => item.id === id)!) }] } : message))} onAddDraft={(lines: readonly ChatDraftLine[]) => { lines.forEach((line) => actions.onAddToCart(line.product.id, line.quantity)); setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, draftLines: undefined } : message)) }} onChangeQty={actions.onChangeCartQuantity} onRemoveLine={(id) => actions.onChangeCartQuantity(id, 0)} onContinueCheckout={actions.onCheckout} onOpenCatalog={actions.onOpenCatalog} onRetry={() => undefined} onNewConversation={() => setMessages([])} onOpenOrders={actions.onOpenOrders} onOpenAccount={actions.onOpenAccount} onSignIn={actions.onOpenAccount} />} />
+    <Route path="chat" element={<ShoppingChat store={{ name: store.name, hours: store.hoursLabel ?? '', address: store.address ?? '', isOpen: true }} messages={messages} cartLines={cartLines} busy={chatBusy} onSend={sendChat} onPrompt={sendChat} onSelectProduct={(id) => setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, selectedProductId: id, draftLines: [{ product: chatProducts.find((item) => item.id === id)!, quantity: requestedQuantity(current.at(-2)?.text.toLocaleLowerCase('id') ?? '', chatProducts.find((item) => item.id === id)!) }] } : message))} onAddDraft={(lines: readonly ChatDraftLine[]) => { lines.forEach((line) => actions.onAddToCart(line.product.id, line.quantity)); setMessages((current) => current.map((message, index) => index === current.length - 1 ? { ...message, draftLines: undefined } : message)) }} onChangeQty={actions.onChangeCartQuantity} onRemoveLine={(id) => actions.onChangeCartQuantity(id, 0)} onContinueCheckout={actions.onCheckout} onOpenCatalog={actions.onOpenCatalog} onRetry={() => undefined} onNewConversation={() => { if (chatTimer.current !== null) { window.clearTimeout(chatTimer.current); chatTimer.current = null } setChatBusy(false); setMessages([]) }} onOpenOrders={actions.onOpenOrders} onOpenAccount={actions.onOpenAccount} onSignIn={actions.onOpenAccount} />} />
     <Route path="cart" element={<CartScreen store={store} cart={cart} actions={actions} />} />
     <Route path="checkout" element={!session ? <Navigate replace to={loginPath(`/s/${slug}/checkout`)} />
       : cartState.guestLines.length ? <Navigate replace to={`/s/${slug}/merge`} />
