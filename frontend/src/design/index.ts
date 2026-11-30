@@ -1,5 +1,6 @@
 export { AppShell, AuthShell } from './shells'
 export type { IconName, NavItem } from './shells'
-export { Button, DesignProvider, PageHeader, Panel, StatusBadge } from './components'
+export { Button, DesignProvider, PageHeader, PageSkeleton, Panel, StatusBadge } from './components'
+export type { PageSkeletonProps, PageSkeletonVariant } from './PageSkeleton'
 export { Select } from './Select'
 export type { SelectOption, SelectProps } from './Select'

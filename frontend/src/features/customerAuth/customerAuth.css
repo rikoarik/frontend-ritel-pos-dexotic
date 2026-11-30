@@ -9,13 +9,20 @@
 .customer-auth-wrap {
   width: min(100%, 440px);
   display: grid;
-  gap: 16px;
+  gap: 14px;
+}
+
+.customer-auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .customer-auth-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  margin-block-end: 2px;
   color: var(--rp-text);
   text-decoration: none;
   justify-self: start;
@@ -49,9 +56,19 @@
 .customer-auth-panel header p { margin: 6px 0 0; color: var(--rp-muted); font-size: .9rem; }
 
 .customer-auth-form { display: grid; gap: 14px; }
-.customer-auth-form label { display: grid; gap: 6px; font-weight: 600; }
-.customer-auth-form input { min-inline-size: 0; inline-size: 100%; box-sizing: border-box; border: 1px solid var(--rp-border); border-radius: 8px; padding: 10px 12px; color: var(--rp-text); font: inherit; background: var(--rp-surface); }
-.customer-auth-form input:focus-visible { outline: 2px solid var(--rp-accent); outline-offset: 2px; }
+.customer-auth-form label,
+.customer-auth-field { display: grid; gap: 6px; font-weight: 600; }
+.customer-auth-form input { min-inline-size: 0; inline-size: 100%; min-block-size: 42px; box-sizing: border-box; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius); padding: 10px 12px; color: var(--rp-text); font: inherit; background: var(--rp-surface); }
+.customer-auth-form input:focus-visible { outline: none; border-color: var(--rp-accent); }
+.customer-auth-form .rp-login-password > input.rp-field { padding-inline-end: 48px; }
+.customer-auth-form .rp-login-password > .rp-icon-control {
+  display: inline-grid; place-items: center;
+  inline-size: 40px; block-size: 40px; padding: 0;
+  border: 0; border-radius: var(--rp-radius);
+  background: transparent; color: var(--rp-muted);
+}
+.customer-auth-form .rp-login-password > .rp-icon-control:hover { color: var(--rp-text); }
+.customer-auth-hint { color: var(--rp-muted); font-size: .82rem; font-weight: 400; margin-top: -6px; }
 .customer-auth-form .rp-field { font-weight: 600; }
 .customer-auth-form .rp-button { inline-size: 100%; min-block-size: 42px; }
 .customer-auth-form-actions { display: grid; gap: 10px; }
@@ -60,12 +77,14 @@
 .customer-auth-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 8px 16px;
   margin-block-start: 4px;
   font-size: .88rem;
 }
 
-.customer-auth-links a { color: var(--rp-accent); font-weight: 600; }
+.customer-auth-links a { color: var(--rp-accent); font-weight: 600; text-decoration: none; }
+.customer-auth-links a:hover { text-decoration: underline; }
 
 .customer-auth-error {
   margin: 0;
@@ -97,9 +116,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  justify-self: start;
-  color: var(--rp-muted);
-  font-size: .88rem;
+  min-block-size: 44px;
+  padding-inline: 2px;
+  color: var(--rp-text-secondary);
+  font-size: .9rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -107,9 +128,8 @@
 
 .customer-auth-boundary {
   margin: 0;
-  padding: 10px 12px;
-  border: 1px dashed var(--rp-border);
-  border-radius: var(--rp-radius);
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--rp-border);
   color: var(--rp-muted);
   font-size: .78rem;
   line-height: 1.5;

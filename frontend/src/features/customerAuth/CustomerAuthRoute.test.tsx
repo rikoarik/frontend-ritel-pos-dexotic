@@ -28,6 +28,20 @@ describe('customer auth forms', () => {
     expect(onSignIn.mock.calls[0][0].customerId).toBe('siti-aminah')
     expect(screen.getByTestId('location')).toHaveTextContent('/s/sembako-barat/checkout')
   })
+  it('toggles password visibility via accessible icon button inside the field', async () => {
+    const { user } = mount('/customer/login')
+    const passwordInput = screen.getByLabelText(copy.password) as HTMLInputElement
+    expect(passwordInput.type).toBe('password')
+
+    const toggle = screen.getByRole('button', { name: copy.showPassword })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    expect(toggle.querySelector('svg')).toBeInTheDocument()
+
+    await user.click(toggle)
+    expect(passwordInput.type).toBe('text')
+    expect(screen.getByRole('button', { name: copy.hidePassword })).toHaveAttribute('aria-pressed', 'true')
+  })
+
   it('shows adapter login failures without creating a session', async () => {
     const { user, onSignIn } = mount('/customer/login')
     await user.type(screen.getByLabelText(copy.email), 'unknown@example.test')

@@ -21,6 +21,12 @@ export function CustomerAuthShell({
 }>) {
   return <main className="customer-auth-page">
     <div className="customer-auth-wrap">
+      <div className="customer-auth-topbar">
+        <Link className="customer-auth-back" to={`/s/${storeSlug}`}>
+          <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+          <span>{copy.backToStore}</span>
+        </Link>
+      </div>
       <Link className="customer-auth-brand" to={`/s/${storeSlug}`}>
         <span className="customer-auth-mark"><Store size={20} strokeWidth={1.6} aria-hidden="true" /></span>
         <span><strong>{storeName}</strong><small>{copy.storeTagline}</small></span>
@@ -33,9 +39,6 @@ export function CustomerAuthShell({
         {children}
       </section>
       {footer && <div className="customer-auth-footer">{footer}</div>}
-      <Link className="customer-auth-back" to={`/s/${storeSlug}`}>
-        <ArrowLeft size={15} aria-hidden="true" />{copy.backToStore}
-      </Link>
       <p className="customer-auth-boundary">{copy.mockBoundary}</p>
     </div>
   </main>

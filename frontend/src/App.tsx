@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { AuthShell } from './design'
+import { AuthShell, PageSkeleton } from './design'
 import type { CandidateApi, Session } from './application/contracts'
 import { createMockApi } from './application/mock'
 import type { CustomerApi, CustomerPreviewApi } from './application/contracts'
@@ -38,7 +38,7 @@ export function AppRoutes({ api }: { api: CandidateApi & CustomerPreviewApi & Cu
 
   const props = { api, session, onSignOut }
   return (
-    <Suspense fallback={<p role="status">{commonCopy.loading}</p>}>
+    <Suspense fallback={<PageSkeleton variant="page" label={commonCopy.loading} />}>
     <Routes>
       <Route path="/staff/login" element={<SignIn api={api} session={session} onSignIn={setSession} signedOut={signedOut} onClearSignedOut={() => setSignedOut(false)} />} />
       <Route path="/select-workspace" element={<SessionRequired session={session} signedOut={signedOut}><WorkspacePicker {...props} /></SessionRequired>} />

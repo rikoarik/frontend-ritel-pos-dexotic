@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Check, ChevronDown, Store as StoreIcon } from 'lucide-react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { AppShell, PageHeader, Panel } from '../design'
+import { AppShell, PageHeader, PageSkeleton, Panel } from '../design'
 import type { CandidateApi, Session } from '../application/contracts'
 import { canOpenArea, getWorkspaceArea, workspaceHome } from '../application/access'
 import type { Store } from '../application/contracts'
@@ -27,10 +27,7 @@ const StaffMobileHub = lazy(() => import('../features/admin/StaffMobileHub').the
 const StaffMobileStockLookup = lazy(() => import('../features/inventory/StaffMobileStockLookup').then(({ StaffMobileStockLookup }) => ({ default: StaffMobileStockLookup })))
 
 function LoadingScreen() {
-  return <Panel className="rp-loading-state" aria-busy="true">
-    <p role="status">{commonCopy.loading}</p>
-    <div className="rp-loading-skeleton" aria-hidden="true"><span /><span /><span /></div>
-  </Panel>
+  return <PageSkeleton variant="section" label={commonCopy.loading} />
 }
 
 export function PlatformPage({ api, session, onSignOut }: PageProps) {

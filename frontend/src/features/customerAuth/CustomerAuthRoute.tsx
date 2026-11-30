@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useId, useState, type FormEvent } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError, type CustomerApi, type CustomerSession } from '../../application/contracts'
 import { Button } from '../ui'
@@ -14,6 +15,52 @@ export type CustomerAuthRouteProps = Readonly<{
   storeSlug?: string
   storeName?: string
 }>
+
+function PasswordField({
+  label,
+  value,
+  visible,
+  minLength,
+  autoComplete,
+  onChange,
+  onToggle,
+}: Readonly<{
+  label: string
+  value: string
+  visible: boolean
+  minLength?: number
+  autoComplete: string
+  onChange: (value: string) => void
+  onToggle: () => void
+}>) {
+  const inputId = useId()
+  return (
+    <div className="customer-auth-field">
+      <label htmlFor={inputId}>{label}</label>
+      <div className="rp-login-password">
+        <input
+          className="rp-field"
+          id={inputId}
+          required
+          minLength={minLength}
+          type={visible ? 'text' : 'password'}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={e => onChange(e.currentTarget.value)}
+        />
+        <button
+          type="button"
+          className="rp-icon-control"
+          aria-label={visible ? copy.hidePassword : copy.showPassword}
+          aria-pressed={visible}
+          onClick={onToggle}
+        >
+          {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+        </button>
+      </div>
+    </div>
+  )
+}
 
 export function CustomerAuthRoute(props: CustomerAuthRouteProps) {
   const location = useLocation()
@@ -88,9 +135,27 @@ function CustomerAuthForm({ api, session, onSignIn, onSignOut, storeSlug, storeN
       </>}
       {mode !== 'reset' && <label>{copy.email}<input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.currentTarget.value)} /></label>}
       {mode !== 'recovery' && <>
-        <label>{copy.password}<input required minLength={mode === 'login' ? undefined : 8} type={visible ? 'text' : 'password'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={e => setPassword(e.currentTarget.value)} /></label>
-        {mode !== 'login' && <><small>{copy.passwordHint}</small><label>{copy.confirmPassword}<input required minLength={8} type={visible ? 'text' : 'password'} autoComplete="new-password" value={confirmPassword} onChange={e => setConfirmPassword(e.currentTarget.value)} /></label></>}
-        <Button variant="ghost" onClick={() => setVisible(value => !value)}>{visible ? copy.hidePassword : copy.showPassword}</Button>
+        <PasswordField
+          label={copy.password}
+          value={password}
+          visible={visible}
+          minLength={mode === 'login' ? undefined : 8}
+          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+          onChange={setPassword}
+          onToggle={() => setVisible(value => !value)}
+        />
+        {mode !== 'login' && <>
+          <small className="customer-auth-hint">{copy.passwordHint}</small>
+          <PasswordField
+            label={copy.confirmPassword}
+            value={confirmPassword}
+            visible={visible}
+            minLength={8}
+            autoComplete="new-password"
+            onChange={setConfirmPassword}
+            onToggle={() => setVisible(value => !value)}
+          />
+        </>}
       </>}
       {mode === 'reset' && !query.get('token') && <p className="customer-auth-notice">{copy.resetTokenHint}</p>}
       <Button primary type="submit" disabled={done || (mode === 'reset' && !query.get('token'))}>{mode === 'register' ? copy.register : mode === 'recovery' ? copy.sendReset : mode === 'reset' ? copy.savePassword : copy.signIn}</Button>

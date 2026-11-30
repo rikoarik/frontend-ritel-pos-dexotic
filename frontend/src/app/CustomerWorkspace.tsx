@@ -11,6 +11,7 @@ import type { ChatDraftLine, ChatMessage, ChatProduct } from '../features/custom
 import { rupiah } from '../features/ui'
 import type { CustomerApi, CustomerSession } from '../application/contracts/customer'
 import { useCustomerCart } from '../features/storefront/useCustomerCart'
+import { PageSkeleton } from '../design'
 import { loginPath } from '../features/customerAuth/navigation'
 import { clearStoredCustomerSession, readStoredCustomerSession, writeStoredCustomerSession } from '../features/customerAuth/sessionStore'
 import { CustomerAuthRoute } from '../features/customerAuth/CustomerAuthRoute'
@@ -123,7 +124,7 @@ function StoreRoutes({ api, preview, session, onSessionExpired }: { api: Custome
       : cartState.guestLines.length ? <Navigate replace to={`/s/${slug}/merge`} />
         : <CheckoutScreen api={api} session={session} store={store} cart={cart} onBack={actions.onOpenCart} onReload={cartState.reload} onSessionExpired={onSessionExpired} onCreated={(order) => { cartState.reload(); navigate(`/customer/orders/${encodeURIComponent(order.id)}`) }} />} />
     <Route path="merge" element={!session ? <Navigate replace to={loginPath(`/s/${slug}/checkout`)} />
-      : cartState.accountCart ? <CartMergeScreen store={store} products={products} guestLines={cartState.guestLines} accountCart={cartState.accountCart} notice={cartState.notice} onMerge={cartState.mergeGuest} onBack={actions.onOpenCart} onContinue={() => navigate(`/s/${slug}/checkout`)} /> : <p role="status">{copy.cartLoading}</p>} />
+      : cartState.accountCart ? <CartMergeScreen store={store} products={products} guestLines={cartState.guestLines} accountCart={cartState.accountCart} notice={cartState.notice} onMerge={cartState.mergeGuest} onBack={actions.onOpenCart} onContinue={() => navigate(`/s/${slug}/checkout`)} /> : <PageSkeleton variant="cart" label={copy.cartLoading} />} />
     <Route path="*" element={<UnknownStoreScreen onFindStore={actions.onOpenCatalog} />} />
   </Routes></>
 }

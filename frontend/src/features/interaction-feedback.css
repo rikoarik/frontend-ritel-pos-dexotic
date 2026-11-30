@@ -31,8 +31,3 @@
   .pos-product-card,
   .pos-quick-cash-btn { transform: none; }
 }
-
-.rp-loading-state { animation: rp-value-confirm var(--rp-motion-enter) var(--rp-motion-ease); }
-.rp-loading-skeleton { display: grid; gap: 1em; padding-block: 1em; }
-.rp-loading-skeleton span { display: block; block-size: 1em; background: var(--rp-surface-muted); border-radius: var(--rp-radius); }
-.rp-loading-skeleton span:last-child { inline-size: 60%; }

@@ -3,6 +3,7 @@ import { Badge } from '@astryxdesign/core/Badge'
 import { Button as AstryxButton } from '@astryxdesign/core/Button'
 import { Theme } from '@astryxdesign/core/theme'
 import { neutralTheme } from '@astryxdesign/theme-neutral/built'
+export { PageSkeleton } from './PageSkeleton'
 
 function extractLabel(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node)
