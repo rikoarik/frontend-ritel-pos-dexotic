@@ -22,6 +22,7 @@ function PasswordField({
   visible,
   minLength,
   autoComplete,
+  hint,
   onChange,
   onToggle,
 }: Readonly<{
@@ -30,10 +31,12 @@ function PasswordField({
   visible: boolean
   minLength?: number
   autoComplete: string
+  hint?: string
   onChange: (value: string) => void
   onToggle: () => void
 }>) {
   const inputId = useId()
+  const hintId = useId()
   return (
     <div className="customer-auth-field">
       <label htmlFor={inputId}>{label}</label>
@@ -45,6 +48,7 @@ function PasswordField({
           minLength={minLength}
           type={visible ? 'text' : 'password'}
           autoComplete={autoComplete}
+          aria-describedby={hint ? hintId : undefined}
           value={value}
           onChange={e => onChange(e.currentTarget.value)}
         />
@@ -58,6 +62,7 @@ function PasswordField({
           {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
         </button>
       </div>
+      {hint && <small id={hintId} className="customer-auth-hint">{hint}</small>}
     </div>
   )
 }
@@ -84,6 +89,7 @@ function CustomerAuthForm({ api, session, onSignIn, onSignOut, storeSlug, storeN
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [visible, setVisible] = useState(false)
+  const [confirmVisible, setConfirmVisible] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState(query.get('reset') === 'success' ? copy.resetSuccess : '')
   const [done, setDone] = useState(false)
@@ -129,10 +135,10 @@ function CustomerAuthForm({ api, session, onSignIn, onSignOut, storeSlug, storeN
     </div> : <form className="customer-auth-form customer-form" onSubmit={submit}>
       {error && <p role="alert" className="customer-auth-error">{error}</p>}
       {notice && <p role="status" className="customer-auth-notice">{notice}</p>}
-      {mode === 'register' && <>
+      {mode === 'register' && <div className="customer-auth-row">
         <label>{copy.name}<input required autoComplete="name" value={name} onChange={e => setName(e.currentTarget.value)} /></label>
         <label>{copy.phone}<input required type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.currentTarget.value)} /></label>
-      </>}
+      </div>}
       {mode !== 'reset' && <label>{copy.email}<input required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.currentTarget.value)} /></label>}
       {mode !== 'recovery' && <>
         <PasswordField
@@ -141,21 +147,21 @@ function CustomerAuthForm({ api, session, onSignIn, onSignOut, storeSlug, storeN
           visible={visible}
           minLength={mode === 'login' ? undefined : 8}
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+          hint={mode !== 'login' ? copy.passwordHint : undefined}
           onChange={setPassword}
           onToggle={() => setVisible(value => !value)}
         />
-        {mode !== 'login' && <>
-          <small className="customer-auth-hint">{copy.passwordHint}</small>
+        {mode !== 'login' && (
           <PasswordField
             label={copy.confirmPassword}
             value={confirmPassword}
-            visible={visible}
+            visible={confirmVisible}
             minLength={8}
             autoComplete="new-password"
             onChange={setConfirmPassword}
-            onToggle={() => setVisible(value => !value)}
+            onToggle={() => setConfirmVisible(value => !value)}
           />
-        </>}
+        )}
       </>}
       {mode === 'reset' && !query.get('token') && <p className="customer-auth-notice">{copy.resetTokenHint}</p>}
       <Button primary type="submit" disabled={done || (mode === 'reset' && !query.get('token'))}>{mode === 'register' ? copy.register : mode === 'recovery' ? copy.sendReset : mode === 'reset' ? copy.savePassword : copy.signIn}</Button>

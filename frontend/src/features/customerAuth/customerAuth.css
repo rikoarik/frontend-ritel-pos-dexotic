@@ -2,73 +2,78 @@
   min-block-size: 100dvh;
   display: grid;
   place-items: center;
-  padding: 32px 20px;
+  padding: 20px 16px;
   background: var(--rp-canvas);
 }
 
 .customer-auth-wrap {
-  width: min(100%, 440px);
+  width: min(100%, 464px);
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .customer-auth-topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
 }
 
 .customer-auth-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-block-end: 2px;
+  gap: 10px;
   color: var(--rp-text);
   text-decoration: none;
-  justify-self: start;
 }
 
-.customer-auth-brand > span:last-child { display: grid; gap: 2px; }
-.customer-auth-brand strong { font-size: 1rem; }
-.customer-auth-brand small { color: var(--rp-muted); font-size: .82rem; }
+.customer-auth-brand > span:last-child { display: grid; gap: 1px; }
+.customer-auth-brand strong { font-size: .96rem; }
+.customer-auth-brand small { color: var(--rp-muted); font-size: .8rem; }
 
 .customer-auth-mark {
   display: grid;
   place-items: center;
-  inline-size: 42px;
-  block-size: 42px;
-  border-radius: 12px;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 10px;
   background: var(--rp-accent);
   color: var(--rp-on-accent);
   box-shadow: var(--rp-shadow-subtle);
 }
 
 .customer-auth-panel {
-  padding: 28px;
+  padding: 24px;
   background: var(--rp-surface);
   border: 1px solid var(--rp-border);
   border-radius: 16px;
   box-shadow: var(--rp-shadow-auth);
 }
 
-.customer-auth-panel > header { margin-block-end: 20px; }
-.customer-auth-panel h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.02em; }
-.customer-auth-panel header p { margin: 6px 0 0; color: var(--rp-muted); font-size: .9rem; }
+.customer-auth-panel > header { margin-block-end: 16px; }
+.customer-auth-panel h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
+.customer-auth-panel header p { margin: 5px 0 0; color: var(--rp-muted); font-size: .88rem; }
 
-.customer-auth-form { display: grid; gap: 14px; }
+.customer-auth-form { display: grid; gap: 12px; }
+.customer-auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 .customer-auth-form label,
-.customer-auth-field { display: grid; gap: 6px; font-weight: 600; }
-.customer-auth-form input { min-inline-size: 0; inline-size: 100%; min-block-size: 42px; box-sizing: border-box; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius); padding: 10px 12px; color: var(--rp-text); font: inherit; background: var(--rp-surface); }
+.customer-auth-field { display: grid; gap: 5px; font-weight: 600; }
+.customer-auth-form input { min-inline-size: 0; inline-size: 100%; min-block-size: 40px; box-sizing: border-box; border: 1px solid var(--rp-border-control); border-radius: var(--rp-radius); padding: 9px 12px; color: var(--rp-text); font: inherit; background: var(--rp-surface); }
 .customer-auth-form input:focus-visible { outline: none; border-color: var(--rp-accent); }
-.customer-auth-form .rp-login-password > input.rp-field { padding-inline-end: 48px; }
+.customer-auth-form .rp-login-password > input.rp-field { padding-inline-end: 46px; }
 .customer-auth-form .rp-login-password > .rp-icon-control {
   display: inline-grid; place-items: center;
-  inline-size: 40px; block-size: 40px; padding: 0;
+  inline-size: 38px; block-size: 38px; padding: 0;
   border: 0; border-radius: var(--rp-radius);
   background: transparent; color: var(--rp-muted);
 }
 .customer-auth-form .rp-login-password > .rp-icon-control:hover { color: var(--rp-text); }
-.customer-auth-hint { color: var(--rp-muted); font-size: .82rem; font-weight: 400; margin-top: -6px; }
+.customer-auth-hint { color: var(--rp-muted); font-size: .8rem; font-weight: 400; margin-block-start: 1px; }
 .customer-auth-form .rp-field { font-weight: 600; }
 .customer-auth-form .rp-button { inline-size: 100%; min-block-size: 42px; }
 .customer-auth-form-actions { display: grid; gap: 10px; }
@@ -141,8 +146,11 @@
 }
 
 @media (max-width: 520px) {
-  .customer-auth-page { padding: 18px 14px; align-items: start; }
-  .customer-auth-panel { padding: 22px 18px; }
+  .customer-auth-page { padding: 14px; align-items: start; }
+  .customer-auth-panel { padding: 20px 16px; }
+  .customer-auth-row { grid-template-columns: minmax(0, 1fr); }
+  .customer-auth-form input { min-block-size: 44px; font-size: 16px; }
+  .customer-auth-form .rp-login-password > .rp-icon-control { inline-size: 44px; block-size: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

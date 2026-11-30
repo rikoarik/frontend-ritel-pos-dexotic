@@ -42,6 +42,21 @@ describe('customer auth forms', () => {
     expect(screen.getByRole('button', { name: copy.hidePassword })).toHaveAttribute('aria-pressed', 'true')
   })
 
+  it('toggles password and confirm password independently on registration', async () => {
+    const { user } = mount('/customer/register')
+    const passwordInput = screen.getByLabelText(copy.password) as HTMLInputElement
+    const confirmInput = screen.getByLabelText(copy.confirmPassword) as HTMLInputElement
+    const toggles = screen.getAllByRole('button', { name: copy.showPassword })
+    expect(toggles).toHaveLength(2)
+
+    await user.click(toggles[0])
+    expect(passwordInput.type).toBe('text')
+    expect(confirmInput.type).toBe('password')
+
+    await user.click(toggles[1])
+    expect(confirmInput.type).toBe('text')
+  })
+
   it('shows adapter login failures without creating a session', async () => {
     const { user, onSignIn } = mount('/customer/login')
     await user.type(screen.getByLabelText(copy.email), 'unknown@example.test')
