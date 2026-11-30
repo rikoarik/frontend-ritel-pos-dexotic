@@ -37,6 +37,8 @@
   --rp-notice-info-bg: #eef3ff;
   --rp-notice-info-border: #b8cafc;
   --rp-notice-info-text: #253b7a;
+  --rp-notice-success-border: #9ae6b4;
+  --rp-notice-success-text: #14532d;
   --rp-notice-warning-border: #edcf7a;
   --rp-notice-warning-text: #78350f;
   --rp-notice-danger-border: #f0b4b4;
@@ -571,4 +573,54 @@ a, button, input, select, textarea, summary { scroll-margin-block: 70px; }
 @media (prefers-reduced-motion: reduce) {
   .rp-page-skeleton { animation: none; }
   .rp-skeleton-block { background: var(--rp-surface-muted); }
+  .rp-toast { animation: none; }
 }
+
+/* Inline field validation, accessible status toast, and structured error/retry panel. */
+.rp-form-field { display: grid; align-content: start; gap: 5px; font-weight: 600; min-inline-size: 0; }
+.rp-form-field > label { display: inline-flex; align-items: center; gap: 2px; font-size: 13px; }
+.rp-field-required::after { content: ' *'; color: var(--rp-danger); }
+.rp-field-hint { color: var(--rp-muted); font-size: 12px; font-weight: 400; }
+.rp-field-error {
+  display: inline-flex; align-items: flex-start; gap: 5px;
+  color: var(--rp-danger); font-size: 12px; font-weight: 500; line-height: 1.35;
+}
+.rp-field-error svg { flex: none; margin-top: 2px; }
+.rp-form-field.rp-form-field--invalid :is(input, select, textarea) { border-color: var(--rp-danger); }
+
+.rp-toast {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 1px solid var(--rp-border); border-radius: var(--rp-radius);
+  background: var(--rp-surface); color: var(--rp-text);
+  box-shadow: var(--rp-shadow-menu); font-size: 13px; font-weight: 500;
+  animation: rp-skeleton-enter var(--rp-motion-enter) var(--rp-motion-ease);
+}
+.rp-toast--floating {
+  position: fixed; z-index: 20; inset-block-end: 20px; inset-inline-end: 20px;
+  max-inline-size: min(420px, calc(100vw - 32px));
+}
+.rp-toast--info { background: var(--rp-notice-info-bg); border-color: var(--rp-notice-info-border); color: var(--rp-notice-info-text); }
+.rp-toast--success { background: var(--rp-success-soft); border-color: var(--rp-notice-success-border); color: var(--rp-notice-success-text); }
+.rp-toast--warning { background: var(--rp-warning-soft); border-color: var(--rp-notice-warning-border); color: var(--rp-notice-warning-text); }
+.rp-toast--error { background: var(--rp-danger-soft); border-color: var(--rp-notice-danger-border); color: var(--rp-notice-danger-text); }
+.rp-toast-icon { flex: none; }
+.rp-toast-message { flex: 1; min-inline-size: 0; }
+.rp-toast-close {
+  display: inline-grid; place-items: center; flex: none;
+  min-inline-size: 32px; min-block-size: 32px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: currentColor; cursor: pointer;
+}
+.rp-toast-close:hover { opacity: var(--rp-motion-hover-opacity); }
+
+.rp-error-state {
+  display: grid; justify-items: start; gap: 12px;
+  padding: 20px; background: var(--rp-surface);
+  border: 1px solid var(--rp-notice-danger-border); border-radius: var(--rp-panel-radius);
+}
+.rp-error-state-icon {
+  display: grid; place-items: center; inline-size: 40px; block-size: 40px;
+  border-radius: 10px; background: var(--rp-danger-soft); color: var(--rp-danger);
+}
+.rp-error-state-copy { display: grid; gap: 4px; }
+.rp-error-state-copy h2 { margin: 0; font-size: 16px; font-weight: 650; color: var(--rp-text); }
+.rp-error-state-copy p { margin: 0; font-size: 13px; color: var(--rp-text-secondary); }

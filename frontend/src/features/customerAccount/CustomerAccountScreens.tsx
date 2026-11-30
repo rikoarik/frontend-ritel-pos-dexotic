@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Badge, Button, Metrics, Notice, Page, Panel, Timeline, rupiah } from '../ui'
+import { Badge, Button, FormField, Metrics, Notice, Page, Panel, Timeline, Toast, rupiah } from '../ui'
+import { isValidPhone } from '../../design'
 import { customerAccountCopy as copy } from '../../copy/customerAccount'
+import { commonCopy } from '../../copy/common'
 import { EmptyStateArtwork } from '../../design/EmptyStateArtwork'
 import type { CustomerAccountScreensProps, CustomerOrderView } from './types'
 import './customerAccount.css'
@@ -100,23 +102,38 @@ function AccountHome({ profile, membership, onSignOut, basePath }: Pick<Customer
 
 function EditProfile({ profile, onSaveProfile, basePath }: Pick<CustomerAccountScreensProps, 'profile' | 'onSaveProfile' | 'basePath'>) {
   const [name, setName] = useState(profile.name); const [phone, setPhone] = useState(profile.phone); const [address, setAddress] = useState(profile.address ?? '')
+  const [touched, setTouched] = useState<{ name?: boolean; phone?: boolean }>({})
+  const [submitted, setSubmitted] = useState(false)
   const [feedback, setFeedback] = useState('')
   const [failed, setFailed] = useState(false)
-  const submit = (event: FormEvent) => {
+  const nameError = (touched.name || submitted) && !name.trim() ? commonCopy.validation.required(copy.profile.name) : undefined
+  const phoneError = (touched.phone || submitted)
+    ? (!phone.trim() ? commonCopy.validation.required(copy.profile.phone) : !isValidPhone(phone) ? commonCopy.validation.invalidPhone : undefined)
+    : undefined
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    setSubmitted(true)
+    if (!name.trim() || !phone.trim() || !isValidPhone(phone)) {
+      event.currentTarget.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      return
+    }
     if (!onSaveProfile) return
     try { onSaveProfile({ name, phone, address }); setFailed(false); setFeedback(copy.profile.saved) }
     catch { setFailed(true); setFeedback(copy.profile.failed) }
   }
   return <Page title={copy.profile.title}>
-    <Panel title={copy.profile.title}><form className="customer-form" onSubmit={submit}>
-      <label>{copy.profile.name}<input required value={name} onChange={e => setName(e.currentTarget.value)} /></label>
+    <Panel title={copy.profile.title}><form className="customer-form" noValidate onSubmit={submit}>
+      <FormField label={copy.profile.name} error={nameError}>
+        {(fieldProps) => <input {...fieldProps} required value={name} onBlur={() => setTouched(current => ({ ...current, name: true }))} onChange={e => setName(e.currentTarget.value)} />}
+      </FormField>
       <label>{copy.profile.email}<input type="email" value={profile.email} readOnly aria-describedby="customer-email-policy" /></label>
       <small id="customer-email-policy">{copy.profile.emailImmutable}</small>
-      <label>{copy.profile.phone}<input required type="tel" value={phone} onChange={e => setPhone(e.currentTarget.value)} /></label>
+      <FormField label={copy.profile.phone} error={phoneError}>
+        {(fieldProps) => <input {...fieldProps} required type="tel" value={phone} onBlur={() => setTouched(current => ({ ...current, phone: true }))} onChange={e => setPhone(e.currentTarget.value)} />}
+      </FormField>
       <label>{copy.labels.address}<textarea value={address} onChange={e => setAddress(e.currentTarget.value)} /></label>
       <div className="customer-form-actions"><Button type="submit" primary disabled={!onSaveProfile}>{copy.profile.save}</Button><Link className="customer-inline-link" to={path(basePath, 'account')}>{copy.profile.cancel}</Link></div>
-      {feedback && <p role={failed ? 'alert' : 'status'}>{feedback}</p>}
+      {feedback && <Toast tone={failed ? 'error' : 'success'} message={feedback} onDismiss={() => setFeedback('')} closeLabel={commonCopy.feedback.closeToast} />}
       {!onSaveProfile && <Notice>{copy.profile.locked}</Notice>}
     </form></Panel>
   </Page>

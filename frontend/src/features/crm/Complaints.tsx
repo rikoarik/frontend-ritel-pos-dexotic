@@ -6,6 +6,7 @@ import { useModalFocus } from '../../design/useModalFocus'
 import {
   Badge,
   Button,
+  FormField,
   LinkButton,
   Notice,
   Page,
@@ -14,6 +15,7 @@ import {
   Select,
   Table,
   Tabs,
+  Toast,
   useFilter,
   workspace,
 } from '../ui'
@@ -119,10 +121,21 @@ export function ComplaintDetail({ data, scope, session, api, refresh, item }: Cr
   const customer = data.customers.find((person) => person.id === item.customerId)
   const [visibility, setVisibility] = useState<'Publik' | 'Internal'>('Internal')
   const [message, setMessage] = useState('')
+  const [messageTouched, setMessageTouched] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [sheetOpen, setSheetOpen] = useState(false)
   const mobile = useSyncExternalStore(subscribeMobile, isMobile, isServer)
+
+  const messageLabel =
+    visibility === commonCopy.statuses.public
+      ? crmCopy.complaints.publicOption
+      : crmCopy.complaints.internalOption
+  const messageError =
+    (submitted || messageTouched) && !message.trim()
+      ? commonCopy.validation.required(messageLabel)
+      : undefined
 
   const closeSheet = useCallback(() => setSheetOpen(false), [])
   useEffect(() => {
@@ -134,9 +147,19 @@ export function ComplaintDetail({ data, scope, session, api, refresh, item }: Cr
     event.preventDefault()
     setError('')
     setSuccess('')
+    setSubmitted(true)
+    if (!message.trim()) {
+      const form = event.currentTarget
+      queueMicrotask(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      })
+      return
+    }
     try {
       api.appendComplaintFollowUp(session, scope, item.id, { message, visibility })
       setMessage('')
+      setMessageTouched(false)
+      setSubmitted(false)
       setSuccess(crmCopy.complaints.savedStatus)
       setSheetOpen(false)
       refresh()
@@ -160,7 +183,7 @@ export function ComplaintDetail({ data, scope, session, api, refresh, item }: Cr
         }
       >
         <Breadcrumb to={workspace(scope.storeId, 'complaints')} label={crmCopy.complaints.breadcrumbRoot} current={item.id} />
-        {success && <p role="status">{success}</p>}
+        {success && <Toast tone="success" message={success} onDismiss={() => setSuccess('')} closeLabel={commonCopy.feedback.closeToast} />}
         <div className="feature-toolbar">
           <Badge tone={complaintStatusTone(item.status)}>{item.status}</Badge>
           {item.channel && <Badge tone="info">{item.channel}</Badge>}
@@ -203,7 +226,7 @@ export function ComplaintDetail({ data, scope, session, api, refresh, item }: Cr
                     : crmCopy.complaints.followUpTitle}
                 </h2>
               </header>
-              <form className="feature-form" onSubmit={save}>
+              <form className="feature-form" noValidate onSubmit={save}>
                 <div className="rp-field">
                   <label htmlFor={visibilitySelectId}>{crmCopy.complaints.visibilityLabel}</label>
                   <Select
@@ -222,17 +245,18 @@ export function ComplaintDetail({ data, scope, session, api, refresh, item }: Cr
                   {crmCopy.complaints.statusLabel}
                   <input className="feature-input" value={item.status} readOnly />
                 </label>
-                <label>
-                  {visibility === commonCopy.statuses.public
-                    ? crmCopy.complaints.publicOption
-                    : crmCopy.complaints.internalOption}
-                  <textarea
-                    className="feature-input"
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.currentTarget.value)}
-                  />
-                </label>
+                <FormField label={messageLabel} error={messageError} required>
+                  {(fieldProps) => (
+                    <textarea
+                      {...fieldProps}
+                      className="feature-input"
+                      required
+                      value={message}
+                      onBlur={() => setMessageTouched(true)}
+                      onChange={(e) => setMessage(e.currentTarget.value)}
+                    />
+                  )}
+                </FormField>
                 <Notice tone="warning">
                   <strong>{crmCopy.complaints.noStockCashTitle}</strong>
                   <p>{crmCopy.complaints.noStockCashDescription}</p>

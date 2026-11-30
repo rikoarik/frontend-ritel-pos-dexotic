@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { type Customer } from '../../application/contracts'
 import { commonCopy, crmCopy } from '../../copy'
-import { Badge, Button, LinkButton, Metrics, Notice, number, Panel, rupiah, Tabs, workspace } from '../ui'
+import { Badge, Button, FormField, LinkButton, Metrics, Notice, number, Panel, rupiah, Tabs, Toast, workspace } from '../ui'
 import { CustomerNotesTab, PurchaseHistoryTab, SupportChatsTab } from './CustomerRelationsTabs'
 import { Pricing } from './Members'
 import { Breadcrumb, contact, customerBadge, initials, memberPath, requestPath, type CrmContext } from './presentation'
@@ -11,24 +11,45 @@ import { Breadcrumb, contact, customerBadge, initials, memberPath, requestPath, 
 function EditProfile({ customer, api, session, scope, refresh }: CrmContext & { customer: Customer }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const [name, setName] = useState(customer.name)
+  const [serviceNote, setServiceNote] = useState(customer.serviceNote ?? '')
+  const [reason, setReason] = useState('')
+  const [touched, setTouched] = useState({ name: false, reason: false })
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
+  const nameError =
+    touched.name && !name.trim() && !error
+      ? commonCopy.validation.required(crmCopy.editProfile.nameLabel)
+      : undefined
+  const reasonError =
+    touched.reason && !reason.trim() && !error
+      ? commonCopy.validation.required(crmCopy.editProfile.reasonLabel)
+      : undefined
+
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
+    const formEl = event.currentTarget
     try {
       api.updateCustomer(session, scope, customer.id, {
-        name: String(form.get('name') ?? ''),
-        serviceNote: String(form.get('serviceNote') ?? ''),
-        reason: String(form.get('reason') ?? ''),
+        name,
+        serviceNote,
+        reason,
       })
       setError('')
+      setTouched({ name: false, reason: false })
       setSuccess(crmCopy.editProfile.savedStatus)
       dialog.current?.close()
       refresh()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : crmCopy.editProfile.saveErrorFallback)
+      queueMicrotask(() => {
+        if (!name.trim()) {
+          formEl.querySelector<HTMLElement>('input[name="name"]')?.focus()
+        } else if (!reason.trim()) {
+          formEl.querySelector<HTMLElement>('input[name="reason"]')?.focus()
+        }
+      })
     }
   }
 
@@ -44,18 +65,24 @@ function EditProfile({ customer, api, session, scope, refresh }: CrmContext & { 
         type="button"
         className="feature-button"
         onClick={() => {
+          setName(customer.name)
+          setServiceNote(customer.serviceNote ?? '')
+          setReason('')
+          setTouched({ name: false, reason: false })
           setError('')
           setSuccess('')
-          dialog.current?.querySelector('form')?.reset()
           dialog.current?.showModal()
         }}
       >
         {crmCopy.editProfile.triggerAction}
       </button>
       {success && (
-        <span role="status" className="crm-profile-feedback">
-          {success}
-        </span>
+        <Toast
+          tone="success"
+          message={success}
+          onDismiss={() => setSuccess('')}
+          closeLabel={commonCopy.feedback.closeToast}
+        />
       )}
       <dialog
         ref={dialog}
@@ -78,23 +105,52 @@ function EditProfile({ customer, api, session, scope, refresh }: CrmContext & { 
             <X size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
-        <form className="feature-form crm-dialog-body" onSubmit={save}>
-          <label>
-            <span className="crm-required-label">{crmCopy.editProfile.nameLabel}</span>
-            <input className="feature-input" name="name" defaultValue={customer.name} required />
-          </label>
+        <form className="feature-form crm-dialog-body" noValidate onSubmit={save}>
+          <FormField label={crmCopy.editProfile.nameLabel} error={nameError} required>
+            {(fieldProps) => (
+              <input
+                {...fieldProps}
+                className="feature-input"
+                name="name"
+                value={name}
+                onBlur={() => setTouched((current) => ({ ...current, name: true }))}
+                onChange={(event) => {
+                  setName(event.currentTarget.value)
+                  if (error) setError('')
+                }}
+                required
+              />
+            )}
+          </FormField>
           <div className="crm-dialog-readonly">
             <span>{crmCopy.editProfile.maskedContactLabel}</span>
             <output className="feature-input">{contact(customer)}</output>
           </div>
           <label>
             {crmCopy.editProfile.serviceNoteLabel}
-            <textarea className="feature-input" name="serviceNote" defaultValue={customer.serviceNote ?? ''} />
+            <textarea
+              className="feature-input"
+              name="serviceNote"
+              value={serviceNote}
+              onChange={(event) => setServiceNote(event.currentTarget.value)}
+            />
           </label>
-          <label>
-            <span className="crm-required-label">{crmCopy.editProfile.reasonLabel}</span>
-            <input className="feature-input" name="reason" required />
-          </label>
+          <FormField label={crmCopy.editProfile.reasonLabel} error={reasonError} required>
+            {(fieldProps) => (
+              <input
+                {...fieldProps}
+                className="feature-input"
+                name="reason"
+                value={reason}
+                onBlur={() => setTouched((current) => ({ ...current, reason: true }))}
+                onChange={(event) => {
+                  setReason(event.currentTarget.value)
+                  if (error) setError('')
+                }}
+                required
+              />
+            )}
+          </FormField>
           <Notice>{crmCopy.editProfile.membershipNotice}</Notice>
           {error && <Notice tone="error">{error}</Notice>}
           <div className="feature-actions crm-dialog-actions">

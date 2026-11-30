@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { ApiError, type CustomerApi, type CustomerAccountView, type CustomerOrderView as ApiOrder, type CustomerSession } from '../../application/contracts'
 import { customerAccountCopy as copy } from '../../copy/customerAccount'
 import { customerAuthCopy } from '../../copy/customerAuth'
-import { Button, Notice, Page } from '../ui'
+import { commonCopy } from '../../copy/common'
+import { ErrorState, Notice, Page } from '../ui'
 import { CustomerAccountScreens } from './CustomerAccountScreens'
 import type { CustomerAccountSection } from './types'
 
@@ -51,10 +52,10 @@ function AccountRouteContent({ api, session, onSignOut, onSessionExpired }: Cust
   if (!session || expired) return <Page title={copy.account.title}>
     <Notice>{copy.sessionExpired}</Notice><Link to={`/customer/login?next=${encodeURIComponent(location.pathname)}`}>{copy.navigation.signIn}</Link>
   </Page>
-  if (!snapshot || failure) return <Page title={copy.account.title}>{navigation}<Notice tone="error">{copy.loadFailed}</Notice><Button onClick={() => {
+  if (!snapshot || failure) return <Page title={copy.account.title}>{navigation}<ErrorState title={commonCopy.feedback.loadErrorTitle} description={copy.loadFailed} actionLabel={copy.retry} onRetry={() => {
     try { setSnapshot(load(api, session, section)); setFailure(null) }
     catch (error) { setFailure(error) }
-  }}>{copy.retry}</Button></Page>
+  }} /></Page>
   const allowed = /^(?:account(?:\/(?:edit|history|membership|security))?|orders(?:\/history|\/[^/]+(?:\/(?:receipt|support))?)?)$/.test(section)
   if (!allowed) return <Page title={copy.account.title}>{navigation}<Notice>{copy.orders.unavailable}</Notice></Page>
 

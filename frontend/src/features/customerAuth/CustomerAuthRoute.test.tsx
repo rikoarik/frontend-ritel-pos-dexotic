@@ -95,6 +95,48 @@ describe('customer auth forms', () => {
   })
 })
 
+describe('customer auth live validation', () => {
+  it('validates login email on blur, clears live on valid input, and focuses first invalid field on submit', async () => {
+    const { user } = mount('/customer/login')
+    const emailInput = screen.getByLabelText(/Email/)
+    await user.type(emailInput, 'bukan-email')
+    fireEvent.blur(emailInput)
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByText(copy.emailInvalid)).toHaveAttribute('role', 'alert')
+
+    await user.clear(emailInput)
+    await user.type(emailInput, 'siti@wargamandiri.id')
+    expect(emailInput).not.toHaveAttribute('aria-invalid')
+    expect(screen.queryByText(copy.emailInvalid)).not.toBeInTheDocument()
+
+    await user.clear(emailInput)
+    await user.click(screen.getByRole('button', { name: copy.signIn }))
+    expect(emailInput).toHaveFocus()
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('shows immediate confirm-password mismatch and short password validation on register', async () => {
+    const { user } = mount('/customer/register')
+    const passwordInput = screen.getByLabelText(new RegExp(`^${copy.password}`))
+    const confirmInput = screen.getByLabelText(new RegExp(`^${copy.confirmPassword}`))
+    await user.type(passwordInput, '1234')
+    fireEvent.blur(passwordInput)
+    expect(passwordInput).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByText(copy.passwordTooShort)).toHaveAttribute('role', 'alert')
+
+    await user.type(passwordInput, '5678')
+    expect(passwordInput).not.toHaveAttribute('aria-invalid')
+
+    await user.type(confirmInput, 'different')
+    expect(confirmInput).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByText(copy.passwordMismatch)).toHaveAttribute('role', 'alert')
+
+    await user.clear(confirmInput)
+    await user.type(confirmInput, '12345678')
+    expect(confirmInput).not.toHaveAttribute('aria-invalid')
+  })
+})
+
 describe('customer return navigation', () => {
   it.each(['https://evil.test', '//evil.test', '/workspace/081/pos', '/s/../workspace/081', '/customer/recovery', '/s/\\evil.test', '/s/%5cevil.test', '/s/%00'])('rejects unsafe return target %s', target => {
     expect(safeCustomerNext(target, '/customer/account')).toBe('/customer/account')

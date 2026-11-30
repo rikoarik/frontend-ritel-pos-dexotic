@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -38,6 +38,25 @@ describe('FE-00 auth, shell routing, and access isolation', () => {
 
     await signInUi('bagus@platform.test', 'wrong-password')
     expect(screen.getByRole('alert')).toHaveTextContent('Email atau kata sandi belum sesuai.')
+  })
+
+  it('validates staff login fields live on blur and change and focuses first invalid input on empty submit', async () => {
+    renderApp(['/staff/login'])
+    const user = userEvent.setup()
+    const emailInput = screen.getByLabelText('Email')
+    await user.type(emailInput, 'bukan-email')
+    fireEvent.blur(emailInput)
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByText('Format email belum valid (contoh: nama@usaha.id).')).toHaveAttribute('role', 'alert')
+
+    await user.clear(emailInput)
+    await user.type(emailInput, 'bagus@platform.test')
+    expect(emailInput).not.toHaveAttribute('aria-invalid')
+
+    await user.clear(emailInput)
+    await user.click(screen.getByRole('button', { name: /^Masuk$/ }))
+    expect(emailInput).toHaveFocus()
+    expect(emailInput).toHaveAttribute('aria-invalid', 'true')
   })
 
   it('aligns Platform sidebar to RC 1.1 (11 links, no sidebar Akun) and navigates via header AccountMenu', async () => {

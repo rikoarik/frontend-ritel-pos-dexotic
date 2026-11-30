@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ApiError, type CandidateApi, type PosData, type Session, type StoreScope } from '../../application/contracts'
 import { commonCopy } from '../../copy/common'
 import { posCopy } from '../../copy/pos'
-import { Button, LinkButton, Metrics, Notice, Page, Panel, rupiah, workspace } from '../ui'
+import { Button, FormField, LinkButton, Metrics, Notice, Page, Panel, rupiah, workspace } from '../ui'
 import { integerInputText, parseNonNegativeInt, QUICK_OPENING_CASH } from './presentation'
 
 export function ShiftOpenScreen({
@@ -21,9 +21,13 @@ export function ShiftOpenScreen({
 }>) {
   const navigate = useNavigate()
   const [openingCashText, setOpeningCashText] = useState('300000')
+  const [cashTouched, setCashTouched] = useState(false)
   const [note, setNote] = useState('')
   const [error, setError] = useState('')
   const previousShift = data.closedShifts[0] ?? null
+  const cashError = cashTouched && parseNonNegativeInt(openingCashText) === null
+    ? posCopy.shiftOpen.invalidOpeningCash
+    : undefined
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -87,20 +91,23 @@ export function ShiftOpenScreen({
               </strong>
             </div>
 
-            <form className="feature-form" onSubmit={handleSubmit}>
-              <label>
-                {posCopy.shiftOpen.openingCashLabel}
-                <input
-                  className="feature-input rp-numeric"
-                  type="number"
-                  min={0}
-                  step={1}
-                  inputMode="numeric"
-                  value={openingCashText}
-                  placeholder={posCopy.shiftOpen.openingCashPlaceholder}
-                  onChange={(event) => setOpeningCashText(integerInputText(event.currentTarget))}
-                />
-              </label>
+            <form className="feature-form" noValidate onSubmit={handleSubmit}>
+              <FormField label={posCopy.shiftOpen.openingCashLabel} error={cashError}>
+                {(fieldProps) => (
+                  <input
+                    {...fieldProps}
+                    className="feature-input rp-numeric"
+                    type="number"
+                    min={0}
+                    step={1}
+                    inputMode="numeric"
+                    value={openingCashText}
+                    placeholder={posCopy.shiftOpen.openingCashPlaceholder}
+                    onBlur={() => setCashTouched(true)}
+                    onChange={(event) => { setOpeningCashText(integerInputText(event.currentTarget)); setError('') }}
+                  />
+                )}
+              </FormField>
 
               <div className="pos-quick-cash" role="group" aria-label={posCopy.shiftOpen.quickCashAria}>
                 {QUICK_OPENING_CASH.map((amount) => (

@@ -48,6 +48,7 @@
 .feature-metric dd { font-size: 22px; font-weight: 680; overflow-wrap: anywhere; }
 .feature-metric dd.feature-metric-detail { color: var(--feature-muted); font-size: 12px; font-weight: 400; }
 .feature-notice { background: var(--rp-notice-info-bg); border: 1px solid var(--rp-notice-info-border); border-radius: 8px; color: var(--rp-notice-info-text); padding: 12px; font-size: 13px; }
+.feature-notice--success { background: var(--rp-success-soft); border-color: var(--rp-notice-success-border); color: var(--rp-notice-success-text); }
 .feature-notice--warning { background: var(--rp-warning-soft); border-color: var(--rp-notice-warning-border); color: var(--rp-notice-warning-text); }
 .feature-notice--error { background: var(--rp-danger-soft); border-color: var(--rp-notice-danger-border); color: var(--rp-notice-danger-text); }
 .feature-badge { display: inline-flex; flex-shrink: 0; white-space: nowrap; align-items: center; min-height: 22px; border-radius: 999px; padding: 1px 8px; background: var(--feature-well); color: var(--rp-text-secondary); font-size: 11px; font-weight: 550; }

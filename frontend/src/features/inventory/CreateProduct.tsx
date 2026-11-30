@@ -9,7 +9,8 @@ import {
 } from '../../application/contracts'
 import { commonCopy } from '../../copy/common'
 import { inventoryCopy } from '../../copy/inventory'
-import { Button, LinkButton, Notice, Page, Panel, Select, workspace } from '../ui'
+import { parseIntegerInRange } from '../../design'
+import { Button, FormField, LinkButton, Notice, Page, Panel, Select, workspace } from '../ui'
 import { unitCodes } from './presentation'
 
 export function CreateProduct({
@@ -37,10 +38,47 @@ export function CreateProduct({
   const [minStock, setMinStock] = useState('10')
   const [published, setPublished] = useState(true)
   const [error, setError] = useState('')
+  const [touched, setTouched] = useState({ sku: false, name: false, price: false, minStock: false })
+  const [submitted, setSubmitted] = useState(false)
+
+  const skuError =
+    (submitted || touched.sku) && !sku.trim()
+      ? commonCopy.validation.required(inventoryCopy.createProduct.skuLabel)
+      : undefined
+  const nameError =
+    (submitted || touched.name) && !name.trim()
+      ? commonCopy.validation.required(inventoryCopy.createProduct.nameLabel)
+      : undefined
+  const parsedPrice = parseIntegerInRange(price, 1)
+  const priceError =
+    submitted || touched.price
+      ? !price.trim()
+        ? commonCopy.validation.required(inventoryCopy.createProduct.priceLabel)
+        : parsedPrice === null
+          ? commonCopy.validation.positiveInt(inventoryCopy.createProduct.priceLabel)
+          : undefined
+      : undefined
+  const parsedMinStock = parseIntegerInRange(minStock, 0)
+  const minStockError =
+    submitted || touched.minStock
+      ? !minStock.trim()
+        ? commonCopy.validation.required(inventoryCopy.createProduct.minStockLabel)
+        : parsedMinStock === null
+          ? commonCopy.validation.nonNegativeInt(inventoryCopy.createProduct.minStockLabel)
+          : undefined
+      : undefined
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setError('')
+    setSubmitted(true)
+    if (!sku.trim() || !name.trim() || parsedPrice === null || parsedMinStock === null) {
+      const form = event.currentTarget
+      queueMicrotask(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      })
+      return
+    }
     try {
       const created = api.createProduct(session, scope, {
         sku,
@@ -48,9 +86,9 @@ export function CreateProduct({
         name,
         category,
         unit,
-        price: Number.parseInt(price, 10),
+        price: parsedPrice,
         privateHpp: privateHpp ? Number.parseInt(privateHpp, 10) : 0,
-        minStock: Number.parseInt(minStock, 10),
+        minStock: parsedMinStock,
         published,
       })
       onMutate()
@@ -80,18 +118,21 @@ export function CreateProduct({
 
       <div className="feature-split">
         <Panel title={inventoryCopy.createProduct.formTitle}>
-          <form className="feature-form" onSubmit={handleSubmit}>
+          <form className="feature-form" noValidate onSubmit={handleSubmit}>
             <div className="inv-form-grid">
-              <label>
-                {inventoryCopy.createProduct.skuLabel}
-                <input
-                  className="feature-input rp-mono"
-                  placeholder={inventoryCopy.createProduct.skuPlaceholder}
-                  value={sku}
-                  onChange={(event) => setSku(event.currentTarget.value)}
-                  required
-                />
-              </label>
+              <FormField label={inventoryCopy.createProduct.skuLabel} error={skuError} required>
+                {(fieldProps) => (
+                  <input
+                    {...fieldProps}
+                    className="feature-input rp-mono"
+                    placeholder={inventoryCopy.createProduct.skuPlaceholder}
+                    value={sku}
+                    onBlur={() => setTouched((current) => ({ ...current, sku: true }))}
+                    onChange={(event) => setSku(event.currentTarget.value)}
+                    required
+                  />
+                )}
+              </FormField>
               <label>
                 {inventoryCopy.createProduct.barcodeLabel}
                 <input
@@ -103,16 +144,19 @@ export function CreateProduct({
               </label>
             </div>
 
-            <label>
-              {inventoryCopy.createProduct.nameLabel}
-              <input
-                className="feature-input"
-                placeholder={inventoryCopy.createProduct.namePlaceholder}
-                value={name}
-                onChange={(event) => setName(event.currentTarget.value)}
-                required
-              />
-            </label>
+            <FormField label={inventoryCopy.createProduct.nameLabel} error={nameError} required>
+              {(fieldProps) => (
+                <input
+                  {...fieldProps}
+                  className="feature-input"
+                  placeholder={inventoryCopy.createProduct.namePlaceholder}
+                  value={name}
+                  onBlur={() => setTouched((current) => ({ ...current, name: true }))}
+                  onChange={(event) => setName(event.currentTarget.value)}
+                  required
+                />
+              )}
+            </FormField>
 
             <div className="inv-form-grid">
               <label>
@@ -138,18 +182,21 @@ export function CreateProduct({
             </div>
 
             <div className="inv-form-grid">
-              <label>
-                {inventoryCopy.createProduct.priceLabel}
-                <input
-                  className="feature-input rp-numeric"
-                  type="number"
-                  min={1}
-                  step={1}
-                  value={price}
-                  onChange={(event) => setPrice(event.currentTarget.value)}
-                  required
-                />
-              </label>
+              <FormField label={inventoryCopy.createProduct.priceLabel} error={priceError} required>
+                {(fieldProps) => (
+                  <input
+                    {...fieldProps}
+                    className="feature-input rp-numeric"
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={price}
+                    onBlur={() => setTouched((current) => ({ ...current, price: true }))}
+                    onChange={(event) => setPrice(event.currentTarget.value)}
+                    required
+                  />
+                )}
+              </FormField>
               {data.canViewPrivateHpp && (
                 <label>
                   {inventoryCopy.createProduct.hppLabel}
@@ -165,18 +212,21 @@ export function CreateProduct({
               )}
             </div>
 
-            <label>
-              {inventoryCopy.createProduct.minStockLabel}
-              <input
-                className="feature-input rp-numeric"
-                type="number"
-                min={0}
-                step={1}
-                value={minStock}
-                onChange={(event) => setMinStock(event.currentTarget.value)}
-                required
-              />
-            </label>
+            <FormField label={inventoryCopy.createProduct.minStockLabel} error={minStockError} required>
+              {(fieldProps) => (
+                <input
+                  {...fieldProps}
+                  className="feature-input rp-numeric"
+                  type="number"
+                  min={0}
+                  step={1}
+                  value={minStock}
+                  onBlur={() => setTouched((current) => ({ ...current, minStock: true }))}
+                  onChange={(event) => setMinStock(event.currentTarget.value)}
+                  required
+                />
+              )}
+            </FormField>
 
             <div className="inv-switch-row">
               <div>

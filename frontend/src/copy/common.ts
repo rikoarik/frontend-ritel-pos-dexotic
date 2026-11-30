@@ -156,4 +156,18 @@ export const commonCopy = {
     summary: (shown: number, total: number, entity: string) => `Menampilkan ${shown} dari ${total} ${entity}`,
     pageOne: 'Halaman 1 dari 1',
   },
+  validation: {
+    required: (label: string) => `${label} wajib diisi.`,
+    invalidEmail: 'Format email belum valid (contoh: nama@usaha.id).',
+    invalidPhone: 'Nomor telepon harus berisi 8–15 digit angka.',
+    minLength: (label: string, min: number) => `${label} minimal ${min} karakter.`,
+    positiveInt: (label: string) => `${label} harus berupa angka bulat lebih dari 0.`,
+    nonNegativeInt: (label: string) => `${label} harus berupa angka bulat minimal 0.`,
+  },
+  feedback: {
+    retry: 'Coba Lagi',
+    closeToast: 'Tutup notifikasi',
+    loadErrorTitle: 'Data belum dapat dimuat',
+    loadErrorBody: 'Periksa koneksi Anda lalu coba muat ulang data ini.',
+  },
 } as const

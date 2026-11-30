@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { commonCopy } from '../copy'
-import { Button as DesignButton, Select, StatusBadge } from '../design'
-import type { SelectOption } from '../design'
+import { Button as DesignButton, ErrorState, FormField, Select, StatusBadge, Toast } from '../design'
+import type { FeedbackTone, SelectOption } from '../design'
 import './features.css'
 
-export { Select }
-export type { SelectOption }
+export { ErrorState, FormField, Select, Toast }
+export type { FeedbackTone, SelectOption }
 
 const integer = new Intl.NumberFormat('id-ID')
 export const number = (value: number) => integer.format(value)
@@ -33,8 +33,8 @@ export function Panel({ title, description, actions, children }: Readonly<{ titl
   </section>
 }
 
-export function Notice({ children, tone = 'info' }: Readonly<{ children: ReactNode; tone?: 'info' | 'warning' | 'error' }>) {
-  return <div className={`feature-notice feature-notice--${tone}`} role={tone === 'error' ? 'alert' : undefined}>{children}</div>
+export function Notice({ children, tone = 'info' }: Readonly<{ children: ReactNode; tone?: 'info' | 'success' | 'warning' | 'error' }>) {
+  return <div className={`feature-notice feature-notice--${tone}`} role={tone === 'error' ? 'alert' : tone === 'success' ? 'status' : undefined}>{children}</div>
 }
 
 export function Badge({ children, tone = 'neutral' }: Readonly<{ children: ReactNode; tone?: 'neutral' | 'success' | 'warning' | 'info' | 'danger' }>) {
@@ -53,11 +53,12 @@ export function LinkButton({ to, children, primary = false }: Readonly<{ to: str
 }
 
 export function Button({
-  children, onClick, disabled, primary, variant, type = 'button', title, 'aria-label': ariaLabel,
+  children, onClick, disabled, loading, primary, variant, type = 'button', title, 'aria-label': ariaLabel,
 }: Readonly<{
   children: ReactNode
   onClick?: () => void
   disabled?: boolean
+  loading?: boolean
   primary?: boolean
   variant?: 'primary' | 'secondary' | 'ghost' | 'destructive'
   type?: 'button' | 'submit'
@@ -65,7 +66,7 @@ export function Button({
   'aria-label'?: string
 }>) {
   const resolvedVariant = variant ?? (primary ? 'primary' : 'secondary')
-  return <DesignButton aria-label={ariaLabel} type={type} className={`feature-button ${resolvedVariant === 'primary' ? 'feature-button--primary' : ''}`} variant={resolvedVariant} onClick={onClick} disabled={disabled} title={title}>{children}</DesignButton>
+  return <DesignButton aria-label={ariaLabel} type={type} className={`feature-button ${resolvedVariant === 'primary' ? 'feature-button--primary' : ''}`} variant={resolvedVariant} onClick={onClick} disabled={disabled} loading={loading} title={title}>{children}</DesignButton>
 }
 
 export function Table({ columns, rows, empty = commonCopy.empty.data }: Readonly<{ columns: readonly string[]; rows: readonly { id: string; cells: readonly ReactNode[] }[]; empty?: string }>) {

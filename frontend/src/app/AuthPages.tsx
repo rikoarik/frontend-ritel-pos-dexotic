@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
-import { AuthShell, Button, StatusBadge } from '../design'
+import { AuthShell, Button, FormField, isValidEmail, StatusBadge } from '../design'
 import { safeReturnPath, workspaceHome } from '../application/access'
 import { ApiError } from '../application/contracts'
 import type { CandidateApi, Session } from '../application/contracts'
@@ -23,8 +23,13 @@ export function SignIn({
   signedOut: boolean
   onClearSignedOut: () => void
 }) {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [touched, setTouched] = useState<{ email?: boolean; password?: boolean }>({})
+  const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const formId = useId()
   const location = useLocation()
 
   useEffect(() => {
@@ -36,11 +41,27 @@ export function SignIn({
     return <Navigate replace to={returnPath ?? defaultLanding(session)} />
   }
 
+  const emailError = (touched.email || submitted)
+    ? (!email.trim() ? commonCopy.validation.required(commonCopy.auth.emailLabel) : !isValidEmail(email) ? commonCopy.validation.invalidEmail : undefined)
+    : undefined
+  const passwordError = (touched.password || submitted)
+    ? (!password ? commonCopy.validation.required(commonCopy.auth.passwordLabel) : undefined)
+    : undefined
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
+    setSubmitted(true)
+    setError('')
+    const hasEmailErr = !email.trim() || !isValidEmail(email)
+    const hasPassErr = !password
+    if (hasEmailErr || hasPassErr) {
+      queueMicrotask(() => {
+        document.getElementById(formId)?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      })
+      return
+    }
     try {
-      const nextSession = api.authenticate(String(form.get('email') ?? ''), String(form.get('password') ?? ''))
+      const nextSession = api.authenticate(email, password)
       onSignIn(nextSession)
     } catch (cause) {
       if (!(cause instanceof ApiError)) throw cause
@@ -50,26 +71,48 @@ export function SignIn({
 
   return (
     <AuthShell title={commonCopy.auth.signInTitle} description={commonCopy.auth.signInDescription}>
-      <form onSubmit={submit} className="rp-stack">
-        <label className="rp-field">
-          {commonCopy.auth.emailLabel}
-          <input type="email" name="email" placeholder={commonCopy.auth.emailPlaceholder} autoComplete="username" required />
-        </label>
-        <div className="rp-field">
-          <label htmlFor="login-password">{commonCopy.auth.passwordLabel}</label>
-          <div className="rp-login-password">
-            <input className="rp-field" id="login-password" type={showPassword ? 'text' : 'password'} name="password" autoComplete="current-password" required />
-            <button
-              type="button"
-              className="rp-icon-control"
-              aria-label={showPassword ? commonCopy.auth.hidePasswordAria : commonCopy.auth.showPasswordAria}
-              aria-pressed={showPassword}
-              onClick={() => setShowPassword((value) => !value)}
-            >
-              {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
-            </button>
-          </div>
-        </div>
+      <form id={formId} onSubmit={submit} className="rp-stack" noValidate>
+        <FormField label={commonCopy.auth.emailLabel} error={emailError} className="rp-field">
+          {(fieldProps) => (
+            <input
+              {...fieldProps}
+              type="email"
+              name="email"
+              placeholder={commonCopy.auth.emailPlaceholder}
+              autoComplete="username"
+              value={email}
+              onBlur={() => setTouched((current) => ({ ...current, email: true }))}
+              onChange={(event) => { setEmail(event.currentTarget.value); setError('') }}
+              required
+            />
+          )}
+        </FormField>
+        <FormField label={commonCopy.auth.passwordLabel} error={passwordError} className="rp-field">
+          {(fieldProps) => (
+            <div className="rp-login-password">
+              <input
+                {...fieldProps}
+                className="rp-field"
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                autoComplete="current-password"
+                value={password}
+                onBlur={() => setTouched((current) => ({ ...current, password: true }))}
+                onChange={(event) => { setPassword(event.currentTarget.value); setError('') }}
+                required
+              />
+              <button
+                type="button"
+                className="rp-icon-control"
+                aria-label={showPassword ? commonCopy.auth.hidePasswordAria : commonCopy.auth.showPasswordAria}
+                aria-pressed={showPassword}
+                onClick={() => setShowPassword((value) => !value)}
+              >
+                {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+              </button>
+            </div>
+          )}
+        </FormField>
         {error && <p role="alert" className="rp-login-error">{error}</p>}
         <Button type="submit" variant="primary">{commonCopy.actions.signIn}</Button>
       </form>

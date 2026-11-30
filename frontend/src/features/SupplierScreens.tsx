@@ -3,13 +3,15 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import type { Supplier, WorkspaceScreenProps } from '../application/contracts'
 import { suppliersCopy } from '../copy/suppliers'
+import { commonCopy } from '../copy/common'
 import { receivingCopy } from '../copy/receiving'
 import { supplierReturnsCopy } from '../copy/supplierReturns'
+import { isValidEmail, isValidPhone } from '../design'
 import { SupplierDirectory } from './suppliers/SupplierDirectory'
 import { SupplierProfile } from './suppliers/SupplierProfile'
 import { ReceivingDetail, ReceivingDraft, ReceivingList } from './receiving/ReceivingViews'
 import { SupplierReturnRequest, SupplierReturnsHistory } from './supplierReturns/SupplierReturns'
-import { Button, LinkButton, Notice, Page, Panel, workspace } from './ui'
+import { Button, FormField, LinkButton, Notice, Page, Panel, workspace } from './ui'
 import './suppliers.css'
 import './receiving/receiving.css'
 
@@ -68,10 +70,17 @@ function SupplierForm({ supplier, storeId, onSave }: { supplier?: Supplier; stor
   const [phone, setPhone] = useState(supplier?.phone === '—' ? '' : supplier?.phone ?? '')
   const [email, setEmail] = useState(supplier?.email === '—' ? '' : supplier?.email ?? '')
   const [address, setAddress] = useState(supplier?.address === '—' ? '' : supplier?.address ?? '')
+  const [touched, setTouched] = useState<{ name?: boolean; phone?: boolean; email?: boolean }>({})
+  const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
   const [confirmLeave, setConfirmLeave] = useState(false)
   const leaveDialog = useRef<HTMLDialogElement>(null)
   const leaveTrigger = useRef<HTMLButtonElement>(null)
+  const nameError = (touched.name || submitted) && !name.trim() ? commonCopy.validation.required(suppliersCopy.form.name) : undefined
+  const phoneError = (touched.phone || submitted)
+    ? (!phone.trim() ? commonCopy.validation.required(suppliersCopy.form.phone) : !isValidPhone(phone) ? commonCopy.validation.invalidPhone : undefined)
+    : undefined
+  const emailError = (touched.email || submitted) && email.trim() && !isValidEmail(email) ? commonCopy.validation.invalidEmail : undefined
   const dirty = name !== (supplier?.name ?? '') || contactName !== (supplier?.contactName ?? '') || phone !== (supplier?.phone === '—' ? '' : supplier?.phone ?? '') || email !== (supplier?.email === '—' ? '' : supplier?.email ?? '') || address !== (supplier?.address === '—' ? '' : supplier?.address ?? '')
   useEffect(() => {
     if (confirmLeave) leaveDialog.current?.showModal()
@@ -82,11 +91,26 @@ function SupplierForm({ supplier, storeId, onSave }: { supplier?: Supplier; stor
     else navigate(workspace(storeId, 'suppliers'))
   }
   return <Page title={supplier ? suppliersCopy.form.editTitle : suppliersCopy.form.createTitle} description={suppliersCopy.form.description}>
-    <Panel><form className="supplier-form" onSubmit={(event) => { event.preventDefault(); setError(''); try { onSave({ code: supplier?.code ?? '', name, contactName, phone, email, address, notes: '', status: supplier?.status ?? 'Aktif' }) } catch (reason) { setError(reason instanceof Error ? reason.message : 'Perubahan belum tersimpan.') } }}>
-      <label>{suppliersCopy.form.name}<input className="feature-input" required value={name} onChange={(e) => setName(e.currentTarget.value)} /></label>
+    <Panel><form className="supplier-form" noValidate onSubmit={(event) => {
+      event.preventDefault()
+      setSubmitted(true)
+      setError('')
+      if (!name.trim() || !phone.trim() || !isValidPhone(phone) || (email.trim() && !isValidEmail(email))) {
+        event.currentTarget.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+        return
+      }
+      try { onSave({ code: supplier?.code ?? '', name, contactName, phone, email, address, notes: '', status: supplier?.status ?? 'Aktif' }) } catch (reason) { setError(reason instanceof Error ? reason.message : 'Perubahan belum tersimpan.') }
+    }}>
+      <FormField label={suppliersCopy.form.name} error={nameError}>
+        {(fieldProps) => <input {...fieldProps} className="feature-input" required value={name} onBlur={() => setTouched((c) => ({ ...c, name: true }))} onChange={(e) => setName(e.currentTarget.value)} />}
+      </FormField>
       <label>{suppliersCopy.form.contactName}<input className="feature-input" value={contactName} onChange={(e) => setContactName(e.currentTarget.value)} /></label>
-      <label>{suppliersCopy.form.phone}<input className="feature-input" required value={phone} onChange={(e) => setPhone(e.currentTarget.value)} /></label>
-      <label>{suppliersCopy.form.email}<input className="feature-input" type="email" value={email} onChange={(e) => setEmail(e.currentTarget.value)} /></label>
+      <FormField label={suppliersCopy.form.phone} error={phoneError}>
+        {(fieldProps) => <input {...fieldProps} className="feature-input" required value={phone} onBlur={() => setTouched((c) => ({ ...c, phone: true }))} onChange={(e) => setPhone(e.currentTarget.value)} />}
+      </FormField>
+      <FormField label={suppliersCopy.form.email} error={emailError}>
+        {(fieldProps) => <input {...fieldProps} className="feature-input" type="email" value={email} onBlur={() => setTouched((c) => ({ ...c, email: true }))} onChange={(e) => setEmail(e.currentTarget.value)} />}
+      </FormField>
       <label>{suppliersCopy.form.address}<textarea className="feature-input" value={address} onChange={(e) => setAddress(e.currentTarget.value)} /></label>
       <div className="feature-actions"><Button type="submit" primary disabled={!name.trim() || !phone.trim()}>{suppliersCopy.form.save}</Button><button ref={leaveTrigger} className="feature-button" type="button" onClick={cancelEdit}>{suppliersCopy.form.cancel}</button></div>
       {error && <Notice tone="error">{error}</Notice>}
